@@ -42,4 +42,6 @@ data class WidgetSettings(
     val unit: CountdownUnit = CountdownUnit.DAYS,
     val affix: AffixStyle = AffixStyle.UNIT,
     val details: WidgetDetails = WidgetDetails.DATE,
+    val extras: Set<ExtraUnit> = emptySet(),
+    val extrasPlacement: ExtrasPlacement = ExtrasPlacement.RIGHT,
 )

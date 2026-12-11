@@ -2,6 +2,7 @@ package com.aryankinha.until.domain
 
 import com.aryankinha.until.data.Countdown
 import com.aryankinha.until.data.CountdownUnit
+import com.aryankinha.until.data.ExtraUnit
 import com.aryankinha.until.data.WidgetDetails
 import java.time.Duration
 import java.time.LocalDate
@@ -73,9 +74,40 @@ fun countdownAmount(
     now: ZonedDateTime = ZonedDateTime.now(),
 ): Long = when (unit) {
     CountdownUnit.DAYS -> ChronoUnit.DAYS.between(now.toLocalDate(), countdown.date)
+    CountdownUnit.WEEKS -> ChronoUnit.WEEKS.between(now.toLocalDate(), countdown.date)
     CountdownUnit.MONTHS -> ChronoUnit.MONTHS.between(now.toLocalDate(), countdown.date)
     CountdownUnit.HOURS -> Duration.between(now.toInstant(), endInstant(countdown, now.zone)).toHours()
     CountdownUnit.MINUTES -> Duration.between(now.toInstant(), endInstant(countdown, now.zone)).toMinutes()
+}
+
+/** Total value for a secondary unit. Seconds are live and have no total here. */
+fun extraAmount(
+    countdown: Countdown,
+    extra: ExtraUnit,
+    now: ZonedDateTime = ZonedDateTime.now(),
+): Long? = extra.primaryUnit()?.let { countdownAmount(countdown, it, now) }
+
+/** Format a secondary total with its small unit suffix. No grouping: at 10 dp
+ * the comma is noise, and the compact form keeps the rail narrow. */
+fun formatExtraValue(
+    extra: ExtraUnit,
+    amount: Long,
+    locale: Locale = Locale.getDefault(),
+): String = NumberFormat.getIntegerInstance(locale)
+    .apply { isGroupingUsed = false }
+    .format(abs(amount)) + extra.suffix
+
+/**
+ * The residual within the current 24-hour cycle, in milliseconds. Used by the
+ * widget's live hh:mm:ss secondary clock so it stays compact.
+ */
+fun liveTimeResidualMillis(
+    countdown: Countdown,
+    now: ZonedDateTime = ZonedDateTime.now(),
+): Long {
+    val remaining = Duration.between(now.toInstant(), endInstant(countdown, now.zone)).toMillis()
+    if (remaining <= 0L) return 0L
+    return remaining % 86_400_000L
 }
 
 private fun endInstant(countdown: Countdown, zone: ZoneId) =
@@ -121,6 +153,7 @@ fun unitDescription(amount: Long, unit: CountdownUnit): String {
     val n = abs(amount)
     val word = when (unit) {
         CountdownUnit.DAYS -> if (n == 1L) "day" else "days"
+        CountdownUnit.WEEKS -> if (n == 1L) "week" else "weeks"
         CountdownUnit.HOURS -> if (n == 1L) "hour" else "hours"
         CountdownUnit.MINUTES -> if (n == 1L) "minute" else "minutes"
         CountdownUnit.MONTHS -> if (n == 1L) "month" else "months"

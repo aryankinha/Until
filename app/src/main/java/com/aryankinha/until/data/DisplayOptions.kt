@@ -3,6 +3,7 @@ package com.aryankinha.until.data
 /** What the large numeral counts. */
 enum class CountdownUnit(val key: String, val label: String, val suffix: String) {
     DAYS("days", "Days", "d"),
+    WEEKS("weeks", "Weeks", "w"),
     HOURS("hours", "Hours", "h"),
     MINUTES("minutes", "Minutes", "min"),
     MONTHS("months", "Months", "mo");
@@ -37,5 +38,42 @@ enum class WidgetDetails(val key: String, val label: String) {
     companion object {
         fun from(key: String?): WidgetDetails =
             entries.firstOrNull { it.key == key } ?: DATE
+    }
+}
+
+/** Optional secondary metrics shown in a compact cluster. */
+enum class ExtraUnit(
+    val key: String,
+    val label: String,
+    val suffix: String,
+    val letter: String,
+) {
+    WEEKS("weeks", "Weeks", "w", "W"),
+    DAYS("days", "Days", "d", "D"),
+    HOURS("hours", "Hours", "h", "H"),
+    MINUTES("minutes", "Minutes", "min", "M"),
+    SECONDS("seconds", "Seconds", "s", "S");
+
+    fun primaryUnit(): CountdownUnit? = when (this) {
+        WEEKS -> CountdownUnit.WEEKS
+        DAYS -> CountdownUnit.DAYS
+        HOURS -> CountdownUnit.HOURS
+        MINUTES -> CountdownUnit.MINUTES
+        SECONDS -> null
+    }
+
+    companion object {
+        fun from(key: String?): ExtraUnit? = entries.firstOrNull { it.key == key }
+    }
+}
+
+enum class ExtrasPlacement(val key: String, val label: String) {
+    RIGHT("right", "Right"),
+    BELOW("below", "Below"),
+    CORNER("corner", "Corner");
+
+    companion object {
+        fun from(key: String?): ExtrasPlacement =
+            entries.firstOrNull { it.key == key } ?: RIGHT
     }
 }

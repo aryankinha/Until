@@ -2,11 +2,15 @@ package com.aryankinha.until
 
 import com.aryankinha.until.data.Countdown
 import com.aryankinha.until.data.CountdownUnit
+import com.aryankinha.until.data.ExtraUnit
 import com.aryankinha.until.data.WidgetDetails
 import com.aryankinha.until.domain.dayNumber
 import com.aryankinha.until.domain.dayPrefix
 import com.aryankinha.until.domain.countdownAmount
 import com.aryankinha.until.domain.daysBetween
+import com.aryankinha.until.domain.extraAmount
+import com.aryankinha.until.domain.formatExtraValue
+import com.aryankinha.until.domain.liveTimeResidualMillis
 import com.aryankinha.until.domain.formatWidgetDetails
 import com.aryankinha.until.domain.formatDayCount
 import com.aryankinha.until.domain.sortForDisplay
@@ -97,6 +101,22 @@ class DaysTest {
                 is24Hour = false,
             )
         )
+    }
+
+    @Test
+    fun countsWeeksAndFormatsSecondaryMetrics() {
+        val now = ZonedDateTime.of(2026, 12, 11, 12, 0, 0, 0, ZoneId.of("Asia/Kolkata"))
+        val event = Countdown(
+            title = "End Game",
+            date = LocalDate.of(2027, 5, 28),
+            time = LocalTime.of(18, 30),
+        )
+        assertEquals(24, countdownAmount(event, CountdownUnit.WEEKS, now))
+        assertEquals(24L, extraAmount(event, ExtraUnit.WEEKS, now))
+        assertEquals(168L, extraAmount(event, ExtraUnit.DAYS, now))
+        assertEquals("24w", formatExtraValue(ExtraUnit.WEEKS, 24))
+        assertEquals("4038h", formatExtraValue(ExtraUnit.HOURS, 4038))
+        assertEquals(23_400_000L, liveTimeResidualMillis(event, now))
     }
 
     @Test

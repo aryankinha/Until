@@ -23,6 +23,13 @@ class WidgetStore(context: Context) {
                 unit = CountdownUnit.from(o.optString("unit")),
                 affix = AffixStyle.from(o.optString("affix")),
                 details = WidgetDetails.from(o.optString("details")),
+                extras = o.optString("extras")
+                    .split(',')
+                    .mapNotNull { ExtraUnit.from(it) }
+                    .toSet(),
+                extrasPlacement = ExtrasPlacement.from(
+                    o.optString("extras_placement")
+                ),
             )
         }.getOrDefault(WidgetSettings())
     }
@@ -41,6 +48,8 @@ class WidgetStore(context: Context) {
                 .put("unit", settings.unit.key)
                 .put("affix", settings.affix.key)
                 .put("details", settings.details.key)
+                .put("extras", settings.extras.joinToString(",") { it.key })
+                .put("extras_placement", settings.extrasPlacement.key)
         )
         prefs.edit().putString(KEY_WIDGETS, all.toString()).apply()
     }
