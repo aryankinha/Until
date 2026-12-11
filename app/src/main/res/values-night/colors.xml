@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="until_background">#0C0C0B</color>
+    <color name="ic_launcher_background">#F7F6F2</color>
+    <color name="widget_ink">#FFF3F2ED</color>
+    <color name="widget_muted">#B3F3F2ED</color>
+    <color name="widget_faint">#99F3F2ED</color>
+</resources>
