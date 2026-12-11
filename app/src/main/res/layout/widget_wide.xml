@@ -29,59 +29,158 @@
             android:includeFontPadding="false" />
 
         <LinearLayout
-            android:id="@+id/widget_value_row"
+            android:id="@+id/widget_primary_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="start"
-            android:baselineAligned="true">
+            android:gravity="start|center_vertical"
+            android:baselineAligned="false">
 
-            <TextView
-                android:id="@+id/widget_prefix"
+            <LinearLayout
+                android:id="@+id/widget_value_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="start"
+                android:baselineAligned="true">
+
+                <TextView
+                    android:id="@+id/widget_prefix"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:fontFamily="@font/inter_display_medium"
+                    android:fontFeatureSettings="tnum"
+                    android:textSize="11sp"
+                    android:textColor="@color/widget_muted"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/widget_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_display_medium"
+                    android:fontFeatureSettings="tnum"
+                    android:textSize="50sp"
+                    android:letterSpacing="-0.04"
+                    android:textColor="@color/widget_ink"
+                    android:maxLines="1"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/widget_suffix"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textSize="15sp"
+                    android:textColor="@color/widget_muted"
+                    android:maxLines="1"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_extras_side"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:fontFamily="@font/inter_display_medium"
-                android:fontFeatureSettings="tnum"
-                android:textSize="22sp"
-                android:textColor="@color/widget_muted"
-                android:includeFontPadding="false" />
+                android:layout_marginStart="12dp"
+                android:orientation="vertical"
+                android:gravity="end"
+                android:visibility="gone">
 
-            <TextView
-                android:id="@+id/widget_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_display_medium"
-                android:fontFeatureSettings="tnum"
-                android:textSize="52sp"
-                android:letterSpacing="-0.045"
-                android:textColor="@color/widget_ink"
-                android:maxLines="1"
-                android:includeFontPadding="false" />
+                <TextView
+                    android:id="@+id/widget_extras_side_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_medium"
+                    android:gravity="end"
+                    android:textSize="9sp"
+                    android:textColor="@color/widget_faint"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="3"
+                    android:includeFontPadding="false" />
 
-            <TextView
-                android:id="@+id/widget_suffix"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:fontFamily="@font/inter_medium"
-                android:textSize="15sp"
-                android:textColor="@color/widget_muted"
-                android:maxLines="1"
-                android:includeFontPadding="false" />
+                <Chronometer
+                    android:id="@+id/widget_extras_side_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:fontFeatureSettings="tnum"
+                    android:textSize="9sp"
+                    android:textColor="@color/widget_faint"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/widget_date"
+        <LinearLayout
+            android:id="@+id/widget_footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/inter_medium"
-            android:textSize="10sp"
-            android:letterSpacing="0.1"
-            android:textColor="@color/widget_faint"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:includeFontPadding="false" />
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:gravity="start|center_vertical">
+
+            <TextView
+                android:id="@+id/widget_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_medium"
+                android:textSize="10sp"
+                android:letterSpacing="0.1"
+                android:textColor="@color/widget_faint"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/widget_footer_spacer"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/widget_extras_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="start"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_extras_bottom_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_medium"
+                    android:textSize="9sp"
+                    android:textColor="@color/widget_faint"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/widget_extras_bottom_separator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" · "
+                    android:textSize="9sp"
+                    android:textColor="@color/widget_faint"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+
+                <Chronometer
+                    android:id="@+id/widget_extras_bottom_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_medium"
+                    android:fontFeatureSettings="tnum"
+                    android:textSize="9sp"
+                    android:textColor="@color/widget_faint"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
 import android.text.format.DateFormat
 import android.util.TypedValue
 import android.view.Gravity
@@ -19,18 +20,24 @@ import com.aryankinha.until.data.AffixStyle
 import com.aryankinha.until.data.Countdown
 import com.aryankinha.until.data.CountdownStore
 import com.aryankinha.until.data.CountdownUnit
+import com.aryankinha.until.data.ExtraUnit
+import com.aryankinha.until.data.ExtrasPlacement
 import com.aryankinha.until.data.WidgetAlign
 import com.aryankinha.until.data.WidgetBackground
 import com.aryankinha.until.data.WidgetDetails
 import com.aryankinha.until.data.WidgetSettings
 import com.aryankinha.until.data.WidgetStore
 import com.aryankinha.until.domain.countdownAmount
+import com.aryankinha.until.domain.extraAmount
+import com.aryankinha.until.domain.formatExtraValue
+import com.aryankinha.until.domain.liveTimeResidualMillis
 import com.aryankinha.until.domain.formatCountValue
 import com.aryankinha.until.domain.formatWidgetDetails
 import com.aryankinha.until.domain.sortForDisplay
 import com.aryankinha.until.domain.today
 import com.aryankinha.until.domain.unitDescription
 import com.aryankinha.until.ui.theme.Tone
+import java.time.ZonedDateTime
 import java.util.Locale
 import kotlin.math.abs
 
@@ -122,10 +129,12 @@ object WidgetRenderer {
         val locale = Locale.getDefault()
         val is24Hour = DateFormat.is24HourFormat(context)
 
+        val now = ZonedDateTime.now()
         val countdown = resolveCountdown(context, settings)
-        val amount = countdown?.let { countdownAmount(it, settings.unit) }
+        val amount = countdown?.let { countdownAmount(it, settings.unit, now) }
         val past = (amount ?: 0L) < 0
         val valueText = amount?.let { formatCountValue(it, locale) } ?: "—"
+        val digits = amount?.let { abs(it).toString().length } ?: 1
         val titleText = countdown?.title?.uppercase(locale) ?: "UNTIL"
         val showTitle = settings.showTitle || countdown == null
         val detailsText = countdown?.let {
@@ -148,8 +157,52 @@ object WidgetRenderer {
             else -> "" to unitSuffix(settings.unit, past)
         }
 
+        val effectivePlacement = when {
+            kind == KIND_SQUARE -> ExtrasPlacement.CORNER
+            kind == KIND_WIDE && settings.extrasPlacement == ExtrasPlacement.BELOW ->
+                ExtrasPlacement.RIGHT
+            kind == KIND_LARGE && settings.extrasPlacement == ExtrasPlacement.CORNER ->
+                ExtrasPlacement.RIGHT
+            else -> settings.extrasPlacement
+        }
+        val maxExtras = if (kind == KIND_SQUARE) 1 else 3
+        val selectedExtras = settings.extras
+            .filter { it.primaryUnit() != settings.unit }
+            .sortedBy { it.ordinal }
+            .take(maxExtras)
+        val hasExtras = selectedExtras.isNotEmpty() && kind != KIND_COMPACT && !past
+        val showSideExtras = hasExtras && effectivePlacement == ExtrasPlacement.RIGHT
+        val showCornerExtras = hasExtras && effectivePlacement == ExtrasPlacement.CORNER
+        val splitFooter = showCornerExtras && kind != KIND_SQUARE
+        val showBelowExtras = hasExtras &&
+            effectivePlacement == ExtrasPlacement.BELOW &&
+            kind == KIND_LARGE
+        val staticExtras = selectedExtras
+            .filter { it != ExtraUnit.SECONDS }
+            .mapNotNull { extra ->
+                countdown?.let { c ->
+                    extraAmount(c, extra, now)?.let { formatExtraValue(extra, it, locale) }
+                }
+            }
+        val stackText = staticExtras.joinToString("\n")
+        val inlineText = staticExtras.joinToString(" · ")
+        val showLiveSeconds = hasExtras &&
+            selectedExtras.contains(ExtraUnit.SECONDS) &&
+            countdown != null &&
+            !past
+
+        // A six-digit square count cannot keep the unit in the hero without
+        // dropping below the 20 dp floor; the unit joins the eyebrow instead.
+        val compactValueUnit = kind == KIND_SQUARE && digits >= 6 && suffixText.isNotEmpty()
+        val labelText = if (compactValueUnit) {
+            "$titleText · ${suffixText.uppercase(locale)}"
+        } else {
+            titleText
+        }
+        val showSuffix = suffixText.isNotEmpty() && !compactValueUnit
+
         val views = RemoteViews(context.packageName, layout)
-        views.setTextViewText(R.id.widget_label, titleText)
+        views.setTextViewText(R.id.widget_label, labelText)
         views.setViewVisibility(
             R.id.widget_label,
             if (showTitle) View.VISIBLE else View.GONE
@@ -163,7 +216,7 @@ object WidgetRenderer {
         views.setTextViewText(R.id.widget_suffix, suffixText)
         views.setViewVisibility(
             R.id.widget_suffix,
-            if (suffixText.isEmpty()) View.GONE else View.VISIBLE
+            if (showSuffix) View.VISIBLE else View.GONE
         )
 
         val accent = resolveAccent(settings.colorKey, countdown, night, ink)
@@ -182,12 +235,142 @@ object WidgetRenderer {
         }
 
         if (kind != KIND_COMPACT) {
-            val detailsVisible = detailsText != null
+            val squareWithExtras = kind == KIND_SQUARE && hasExtras
+            val detailsVisible = detailsText != null && !squareWithExtras
+            views.setViewVisibility(
+                R.id.widget_footer,
+                if (detailsVisible || showCornerExtras) View.VISIBLE else View.GONE
+            )
             views.setTextViewText(R.id.widget_date, detailsText.orEmpty())
             views.setViewVisibility(
                 R.id.widget_date,
                 if (detailsVisible) View.VISIBLE else View.GONE
             )
+            // When extras are present the date steps up so it outranks them; the
+            // default (no extras) stays pixel-identical to v1.1.
+            views.setTextColor(
+                R.id.widget_date,
+                context.getColor(
+                    if (hasExtras) R.color.widget_muted else R.color.widget_faint
+                )
+            )
+            views.setViewVisibility(
+                R.id.widget_footer_spacer,
+                if (splitFooter) View.VISIBLE else View.GONE
+            )
+
+            views.setViewVisibility(
+                R.id.widget_extras_side,
+                if (showSideExtras) View.VISIBLE else View.GONE
+            )
+            views.setTextViewText(R.id.widget_extras_side_text, stackText)
+            views.setViewVisibility(
+                R.id.widget_extras_side_text,
+                if (showSideExtras && stackText.isNotEmpty()) View.VISIBLE else View.GONE
+            )
+            views.setViewVisibility(
+                R.id.widget_extras_side_clock,
+                if (showSideExtras && showLiveSeconds) View.VISIBLE else View.GONE
+            )
+
+            views.setViewVisibility(
+                R.id.widget_extras_bottom,
+                if (showCornerExtras) View.VISIBLE else View.GONE
+            )
+            views.setTextViewText(R.id.widget_extras_bottom_text, inlineText)
+            views.setViewVisibility(
+                R.id.widget_extras_bottom_text,
+                if (showCornerExtras && inlineText.isNotEmpty()) View.VISIBLE else View.GONE
+            )
+            views.setViewVisibility(
+                R.id.widget_extras_bottom_separator,
+                if (showCornerExtras && inlineText.isNotEmpty() && showLiveSeconds) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+            )
+            views.setViewVisibility(
+                R.id.widget_extras_bottom_clock,
+                if (showCornerExtras && showLiveSeconds) View.VISIBLE else View.GONE
+            )
+
+            if (kind == KIND_LARGE) {
+                views.setViewVisibility(
+                    R.id.widget_extras_below,
+                    if (showBelowExtras) View.VISIBLE else View.GONE
+                )
+                views.setTextViewText(R.id.widget_extras_below_text, inlineText)
+                views.setViewVisibility(
+                    R.id.widget_extras_below_text,
+                    if (showBelowExtras && inlineText.isNotEmpty()) View.VISIBLE else View.GONE
+                )
+                views.setViewVisibility(
+                    R.id.widget_extras_below_separator,
+                    if (showBelowExtras && inlineText.isNotEmpty() && showLiveSeconds) {
+                        View.VISIBLE
+                    } else {
+                        View.GONE
+                    }
+                )
+                views.setViewVisibility(
+                    R.id.widget_extras_below_clock,
+                    if (showBelowExtras && showLiveSeconds) View.VISIBLE else View.GONE
+                )
+            }
+
+            val clockBase = if (showLiveSeconds && countdown != null) {
+                SystemClock.elapsedRealtime() + liveTimeResidualMillis(countdown, now)
+            } else {
+                0L
+            }
+            val clockIds = buildList {
+                add(R.id.widget_extras_side_clock)
+                add(R.id.widget_extras_bottom_clock)
+                if (kind == KIND_LARGE) add(R.id.widget_extras_below_clock)
+            }
+            clockIds.forEach { clockId ->
+                views.setChronometer(clockId, clockBase, "%s", showLiveSeconds)
+                views.setChronometerCountDown(clockId, true)
+            }
+
+            val extrasTextSize = when {
+                showCornerExtras && kind == KIND_SQUARE -> 10f
+                showCornerExtras -> 9.5f
+                kind == KIND_SQUARE -> (9.5f * settings.scale.factor).coerceAtMost(10.5f)
+                else -> (10f * settings.scale.factor).coerceAtMost(11f)
+            }
+            listOf(
+                R.id.widget_extras_side_text,
+                R.id.widget_extras_bottom_text,
+                R.id.widget_extras_side_clock,
+                R.id.widget_extras_bottom_clock,
+            ).forEach { textId ->
+                views.setTextViewTextSize(
+                    textId,
+                    TypedValue.COMPLEX_UNIT_DIP,
+                    extrasTextSize
+                )
+            }
+            if (kind == KIND_LARGE) {
+                listOf(
+                    R.id.widget_extras_below_text,
+                    R.id.widget_extras_below_clock,
+                ).forEach { textId ->
+                    views.setTextViewTextSize(
+                        textId,
+                        TypedValue.COMPLEX_UNIT_DIP,
+                        extrasTextSize
+                    )
+                }
+            }
+            if (kind == KIND_SQUARE && hasExtras) {
+                // On 2x2 the extras line is the only secondary line, so it can
+                // carry the date's old weight instead of dropping to faint.
+                val squareExtrasColor = context.getColor(R.color.widget_muted)
+                views.setTextColor(R.id.widget_extras_bottom_text, squareExtrasColor)
+                views.setTextColor(R.id.widget_extras_bottom_clock, squareExtrasColor)
+            }
         }
 
         val compactWide = kind == KIND_COMPACT && widthDp >= 200
@@ -205,16 +388,20 @@ object WidgetRenderer {
             kind == KIND_WIDE -> 11f
             else -> 12f
         }
-        val digits = amount?.let { abs(it).toString().length } ?: 1
         val fit = when {
             digits <= 3 -> 1f
             digits == 4 -> 0.8f
             else -> 0.7f
         }
-        val hasAffix = prefixText.isNotEmpty() || suffixText.isNotEmpty()
+        val hasAffix = prefixText.isNotEmpty() || showSuffix
         val affixFit = if (hasAffix) 0.95f else 1f
         val scale = settings.scale.factor
-        val valueSize = valueBase * scale * fit * affixFit
+        val rawValueSize = valueBase * scale * fit * affixFit
+        val valueSize = if (kind == KIND_SQUARE && digits >= 5) {
+            rawValueSize.coerceAtLeast(20f)
+        } else {
+            rawValueSize
+        }
         views.setTextViewTextSize(
             R.id.widget_value,
             TypedValue.COMPLEX_UNIT_DIP,
@@ -245,8 +432,12 @@ object WidgetRenderer {
             views.setTextViewTextSize(
                 R.id.widget_date,
                 TypedValue.COMPLEX_UNIT_DIP,
-                (if (kind == KIND_SQUARE) 9.5f else 10f) * scale
-                    .coerceAtMost(1.12f)
+                if (showCornerExtras) {
+                    9.5f
+                } else {
+                    (if (kind == KIND_SQUARE) 9.5f else 10f) *
+                        scale.coerceAtMost(1.12f)
+                }
             )
         }
 
@@ -257,8 +448,29 @@ object WidgetRenderer {
         }
         if (kind != KIND_COMPACT) {
             views.setInt(R.id.widget_label, "setGravity", gravity)
-            views.setInt(R.id.widget_value_row, "setGravity", gravity)
+            views.setInt(
+                R.id.widget_primary_row,
+                "setGravity",
+                gravity or Gravity.CENTER_VERTICAL
+            )
+            views.setInt(
+                R.id.widget_value_row,
+                "setGravity",
+                gravity or Gravity.CENTER_VERTICAL
+            )
             views.setInt(R.id.widget_date, "setGravity", gravity)
+            views.setInt(
+                R.id.widget_footer,
+                "setGravity",
+                (if (splitFooter) Gravity.START else gravity) or Gravity.CENTER_VERTICAL
+            )
+            if (kind == KIND_LARGE) {
+                views.setInt(
+                    R.id.widget_extras_below,
+                    "setGravity",
+                    gravity or Gravity.CENTER_VERTICAL
+                )
+            }
         } else {
             views.setInt(R.id.widget_container, "setGravity", Gravity.CENTER_VERTICAL)
         }

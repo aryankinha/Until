@@ -6,7 +6,9 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import com.aryankinha.until.data.CountdownStore
 import com.aryankinha.until.data.CountdownUnit
+import com.aryankinha.until.data.ExtraUnit
 import com.aryankinha.until.data.WidgetStore
 import java.time.ZonedDateTime
 
@@ -30,27 +32,66 @@ object WidgetScheduler {
         }
         val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
         val store = WidgetStore(context)
-        val units = ids.map { store.get(it).unit }
+        val settings = ids.map { store.get(it) }
+        val needsMinute = settings.any {
+            it.unit == CountdownUnit.MINUTES || it.extras.contains(ExtraUnit.MINUTES)
+        }
+        val needsHour = settings.any {
+            it.unit == CountdownUnit.HOURS || it.extras.contains(ExtraUnit.HOURS)
+        }
         val now = ZonedDateTime.now()
+        val clockRebase = clockRebaseAt(context, settings, now)
         val next = when {
-            units.any { it == CountdownUnit.MINUTES } ->
-                now.withSecond(0).withNano(0).plusMinutes(1)
-            units.any { it == CountdownUnit.HOURS } ->
-                now.withSecond(0).withNano(0).plusMinutes(5)
-            else -> now.toLocalDate()
-                .plusDays(1)
-                .atStartOfDay(now.zone)
-                .plusSeconds(15)
+            needsMinute -> now.withSecond(0).withNano(0).plusMinutes(1)
+                .toInstant().toEpochMilli()
+            needsHour -> now.withSecond(0).withNano(0).plusMinutes(5)
+                .toInstant().toEpochMilli()
+            clockRebase != null -> clockRebase
+            else -> midnight(now)
         }
         val pendingIntent = midnightIntent(context)
         runCatching {
             alarmManager.setAndAllowWhileIdle(
                 AlarmManager.RTC_WAKEUP,
-                next.toInstant().toEpochMilli(),
+                next,
                 pendingIntent
             )
         }
     }
+
+    /**
+     * The live seconds clock counts the residual to the event's time of day, so it
+     * must re-base when that time passes as well as at midnight. Without a
+     * minute/hour tick, the widget would otherwise sit at 00:00:00 until the next
+     * daily refresh.
+     */
+    private fun clockRebaseAt(
+        context: Context,
+        settings: List<com.aryankinha.until.data.WidgetSettings>,
+        now: ZonedDateTime,
+    ): Long? {
+        val store = CountdownStore(context)
+        return settings
+            .asSequence()
+            .filter { ExtraUnit.SECONDS in it.extras }
+            .mapNotNull { widget -> widget.countdownId?.let(store::find) }
+            .filter { countdown -> !countdown.date.isBefore(now.toLocalDate()) }
+            .mapNotNull { countdown -> countdown.time }
+            .map { time ->
+                var candidate = now.toLocalDate().atTime(time).atZone(now.zone)
+                if (!candidate.isAfter(now)) candidate = candidate.plusDays(1)
+                candidate.plusSeconds(5).toInstant().toEpochMilli()
+            }
+            .minOrNull()
+            ?.let { minOf(it, midnight(now)) }
+    }
+
+    private fun midnight(now: ZonedDateTime): Long = now.toLocalDate()
+        .plusDays(1)
+        .atStartOfDay(now.zone)
+        .plusSeconds(15)
+        .toInstant()
+        .toEpochMilli()
 
     fun cancel(context: Context) {
         val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
