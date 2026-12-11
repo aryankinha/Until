@@ -1,0 +1,17 @@
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# OS noise
+.DS_Store
+
+# Extracted font sources; the bundled fonts and licence live in app/src/main
+fonts/
