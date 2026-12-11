@@ -2,7 +2,7 @@
 
 A quiet countdown for Android. One date, one number, and only the context you choose.
 
-Until shows days, hours, minutes or months until the dates that matter — in the app and as a native home-screen widget that feels like part of the wallpaper, not an app advertisement. A fixed `D–` is gone: the number can stand alone, take a small unit suffix, or use an `In`, `D–` or `None` prefix.
+Until shows days, weeks, hours, minutes or months until the dates that matter — in the app and as a native home-screen widget that feels like part of the wallpaper, not an app advertisement. A fixed `D–` is gone: the number can stand alone, take a small unit suffix, or use an `In`, `D–` or `None` prefix. Optional secondary metrics put the same count in other units, quietly.
 
 ## Design
 
@@ -21,18 +21,23 @@ The research and token specification are in [`docs/01-design-research.md`](docs/
 
 | Widget configuration | Time picker |
 | --- | --- |
-| ![Widget configuration](artifacts/phone/13-v11-config.png) | ![Time picker](artifacts/v11-time-picker.png) |
+| ![Widget configuration](artifacts/v12-extras-right.png) | ![Time picker](artifacts/v11-time-picker.png) |
+
+| Secondary metrics, Right | 2×2 with live seconds |
+| --- | --- |
+| ![Extras right](artifacts/v12-extras-right.png) | ![Extras square](artifacts/v12-extras-square.png) |
 
 ## What it does
 
 - Create, edit and delete countdowns with an event name, date, optional time and accent.
-- Count in **Days, Hours, Minutes or Months**. Days and months are calendar-based; hours and minutes use the event time if set, otherwise the end of the event's day.
+- Count in **Days, Weeks, Hours, Minutes or Months**. Days, weeks and months are calendar-based; hours and minutes use the event time if set, otherwise the end of the event's day.
+- **Secondary metrics** (off by default): show up to three other units — weeks, days, hours, minutes or seconds — as a quiet right rail, a split bottom-corner line, or a line below the number. The primary unit is excluded. A 2×2 shows one and replaces the details line; a 2×1 shows none. Seconds is a live residual clock; the rest are totals.
 - **Show or hide the title.**
 - **Prefix**: Unit (default — the number with a small `d`/`h`/`min`/`mo` suffix), None, In, or the optional `D–` style for day counts.
 - **Details**: None, Date, Month, Time, or Date + time. The metadata line uses a shorter date on 2×2 widgets so it never truncates awkwardly.
 - Widget backgrounds: None, Frost (default) or Paper. Frost is a white tint in light mode and a 30% black scrim in dark mode, so the ink text stays readable on both light and dark wallpapers.
 - Alignment on larger widgets, and text size S/M/L.
-- The widget updates at local midnight for days/months, every 5 minutes for hours, and every minute for minutes (only for those opt-in formats). Date/time/timezone/theme/reboot/package-replace broadcasts and every app launch also refresh and re-arm it. The value is always recomputed from the event data, so a missed tick self-heals.
+- The widget updates at local midnight for days/weeks/months, every 5 minutes for hours, and every minute for minutes (including when those units are extras); a seconds extra ticks without extra wakeups. Only for those opt-in formats. Date/time/timezone/theme/reboot/package-replace broadcasts and every app launch also refresh and re-arm it. The value is always recomputed from the event data, so a missed tick self-heals.
 - Local storage only: no account, backend, sync, analytics, ads or unnecessary permissions. Only permission: `RECEIVE_BOOT_COMPLETED`.
 - No fixed `D–` in the app either: the home rows show `168 d`, and the detail reads `168 days`, with the unit in the event accent.
 
@@ -41,14 +46,14 @@ The research and token specification are in [`docs/01-design-research.md`](docs/
 The ready-to-sideload APK is at the project root:
 
 ```
-Until-1.1.apk
+Until-1.2.apk
 ```
 
 ```bash
-adb install -r Until-1.1.apk
+adb install -r Until-1.2.apk
 ```
 
-Version 2 / 1.1 above installs over 1.0 without clearing data. The release is signed with the local Android debug key, appropriate for personal sideloading (not a Play Store upload key). Minimum Android 8.0 (API 26), target API 36.
+Version 3 / 1.2 above installs over 1.1 without clearing data. The release is signed with the local Android debug key, appropriate for personal sideloading (not a Play Store upload key). Minimum Android 8.0 (API 26), target API 36.
 
 To build it yourself:
 
@@ -71,7 +76,7 @@ Checks:
 
 - `testDebugUnitTest` — calendar days, DST, ordering, hours/minutes to a timed event, widget detail formats, prefix/number parts. All pass.
 - `lintDebug` — zero errors.
-- `assembleRelease` — succeeds; version 1.1 installed over 1.0 on the phone, preserving data.
+- `assembleRelease` — succeeds; version 1.2 installs over 1.1 without clearing data.
 - End-to-end: create/edit/delete, time picker and clearing, title on/off, prefix Unit/None/In, formats Days/Hours/Minutes/Months, details Date/Month/Time/Date + time, background None/Frost/Paper, accent, alignment, S/M/L, live preview updates, 4×2 ↔ 2×2 resize, widget tap, midnight rollover, and a **minute tick** on a minutes-formatted widget (observed 160,634 → 160,633 with the next alarm scheduled a minute out).
 - A sub-day formatting crash (DateTimeException on a ZonedDateTime/Instant mix) was caught during emulator testing and fixed before the release; the regression is covered by a unit test.
 

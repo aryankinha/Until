@@ -14,6 +14,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +48,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,6 +60,8 @@ import com.aryankinha.until.data.AppRepository
 import com.aryankinha.until.data.AffixStyle
 import com.aryankinha.until.data.Countdown
 import com.aryankinha.until.data.CountdownUnit
+import com.aryankinha.until.data.ExtraUnit
+import com.aryankinha.until.data.ExtrasPlacement
 import com.aryankinha.until.data.WidgetAlign
 import com.aryankinha.until.data.WidgetBackground
 import com.aryankinha.until.data.WidgetDetails
@@ -173,6 +178,13 @@ private fun WidgetConfigScreen(
         WidgetRenderer.build(context, settings, size.first, size.second, appWidgetId)
     }
     val compactWidget = size.second < 90
+    val squareWidget = !compactWidget && size.first < 200
+    val wideWidget = !compactWidget && !squareWidget && size.second < 170
+    val maxExtras = when {
+        compactWidget -> 0
+        squareWidget -> 1
+        else -> 3
+    }
     val selectedHasTime = selected?.time != null
 
     BackHandler { onCancel() }
@@ -333,6 +345,9 @@ private fun WidgetConfigScreen(
                 onSelect = { unit ->
                     settings = settings.copy(
                         unit = unit,
+                        extras = settings.extras
+                            .filterNot { it.primaryUnit() == unit }
+                            .toSet(),
                         affix = if (unit != CountdownUnit.DAYS &&
                             settings.affix == AffixStyle.D_DAY
                         ) AffixStyle.UNIT else settings.affix
@@ -367,26 +382,74 @@ private fun WidgetConfigScreen(
             Hairline()
 
             if (!compactWidget) {
-                MenuConfigRow(
-                    label = "Details",
-                    value = settings.details.label,
-                    options = WidgetDetails.entries.map { it to it.label },
-                    selected = settings.details,
-                    optionEnabled = { detail ->
-                        selectedHasTime || (detail != WidgetDetails.TIME &&
-                            detail != WidgetDetails.DATE_TIME)
-                    },
-                    onSelect = { settings = settings.copy(details = it) },
-                )
-                if (!selectedHasTime) {
-                    Text(
-                        text = "Time details need an event time. Add one in Until.",
-                        style = UntilType.rowMeta,
-                        color = colors.tertiary,
-                        modifier = Modifier.padding(bottom = 12.dp),
+                if (squareWidget && settings.extras.isNotEmpty()) {
+                    ConfigRow("Details") {
+                        Text(
+                            text = "Hidden by extras",
+                            style = UntilType.option.copy(fontWeight = FontWeight.Medium),
+                            color = colors.tertiary,
+                        )
+                    }
+                } else {
+                    MenuConfigRow(
+                        label = "Details",
+                        value = settings.details.label,
+                        options = WidgetDetails.entries.map { it to it.label },
+                        selected = settings.details,
+                        optionEnabled = { detail ->
+                            selectedHasTime || (detail != WidgetDetails.TIME &&
+                                detail != WidgetDetails.DATE_TIME)
+                        },
+                        onSelect = { settings = settings.copy(details = it) },
                     )
+                    if (!selectedHasTime) {
+                        Text(
+                            text = "Time details need an event time. Add one in Until.",
+                            style = UntilType.rowMeta,
+                            color = colors.tertiary,
+                            modifier = Modifier.padding(bottom = 12.dp),
+                        )
+                    }
                 }
                 Hairline()
+
+                ExtrasInline(
+                    selected = settings.extras,
+                    primaryUnit = settings.unit,
+                    max = maxExtras,
+                    onToggle = { extra ->
+                        val selectedExtras = settings.extras
+                        settings = settings.copy(
+                            extras = if (extra in selectedExtras) {
+                                selectedExtras - extra
+                            } else if (selectedExtras.size < maxExtras) {
+                                selectedExtras + extra
+                            } else {
+                                selectedExtras
+                            },
+                        )
+                    },
+                )
+                Hairline()
+
+                if (!squareWidget) {
+                    val placements = if (wideWidget) {
+                        listOf(ExtrasPlacement.RIGHT, ExtrasPlacement.CORNER)
+                    } else {
+                        listOf(ExtrasPlacement.RIGHT, ExtrasPlacement.BELOW)
+                    }
+                    ConfigRow("Placement") {
+                        UnderlineOptions(
+                            options = placements.map { it to it.label },
+                            selected = settings.extrasPlacement,
+                            enabled = settings.extras.isNotEmpty(),
+                            onSelect = {
+                                settings = settings.copy(extrasPlacement = it)
+                            },
+                        )
+                    }
+                    Hairline()
+                }
             }
 
             ConfigRow("Background") {
@@ -562,6 +625,82 @@ private fun <T> MenuConfigRow(
                         open = false
                     },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExtrasInline(
+    selected: Set<ExtraUnit>,
+    primaryUnit: CountdownUnit,
+    max: Int,
+    onToggle: (ExtraUnit) -> Unit,
+) {
+    val colors = LocalUntilColors.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 14.dp, bottom = 6.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SectionLabel("Extras")
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = "${selected.size}/$max",
+                style = UntilType.rowMeta,
+                color = colors.tertiary,
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.fillMaxWidth()) {
+            ExtraUnit.entries.forEach { extra ->
+                val isSelected = extra in selected
+                val isPrimary = extra.primaryUnit() == primaryUnit
+                val enabled = isSelected || (!isPrimary && selected.size < max)
+                QuietClickable(
+                    onClick = { onToggle(extra) },
+                    enabled = enabled,
+                    role = androidx.compose.ui.semantics.Role.Checkbox,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .semantics { contentDescription = extra.label },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(
+                            text = extra.letter,
+                            style = UntilType.option.copy(
+                                fontWeight = if (isSelected) {
+                                    FontWeight.Medium
+                                } else {
+                                    FontWeight.Normal
+                                }
+                            ),
+                            color = when {
+                                isSelected -> colors.text
+                                enabled -> colors.tertiary
+                                else -> colors.tertiary.copy(alpha = 0.4f)
+                            },
+                            modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                        Box(
+                            Modifier
+                                .height(1.dp)
+                                .width(16.dp)
+                                .background(
+                                    if (isSelected) colors.text else Color.Transparent
+                                )
+                        )
+                    }
+                }
             }
         }
     }

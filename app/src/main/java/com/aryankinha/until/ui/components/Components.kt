@@ -344,6 +344,7 @@ fun <T> UnderlineOptions(
     selected: T,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     val colors = LocalUntilColors.current
     Row(
@@ -359,6 +360,7 @@ fun <T> UnderlineOptions(
                     .heightIn(min = 48.dp)
                     .selectable(
                         selected = isSelected,
+                        enabled = enabled,
                         interactionSource = interaction,
                         indication = null,
                         role = Role.RadioButton,
@@ -372,7 +374,11 @@ fun <T> UnderlineOptions(
                     style = UntilType.option.copy(
                         fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal
                     ),
-                    color = if (isSelected) colors.text else colors.secondary,
+                    color = when {
+                        !enabled -> colors.tertiary.copy(alpha = 0.4f)
+                        isSelected -> colors.text
+                        else -> colors.secondary
+                    },
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 7.dp, start = 2.dp, end = 2.dp),
                 )
@@ -380,7 +386,9 @@ fun <T> UnderlineOptions(
                     Modifier
                         .height(1.dp)
                         .fillMaxWidth()
-                        .background(if (isSelected) colors.text else Color.Transparent)
+                        .background(
+                            if (enabled && isSelected) colors.text else Color.Transparent
+                        )
                 )
             }
         }
