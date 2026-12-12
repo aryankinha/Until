@@ -15,3 +15,9 @@ captures/
 
 # Extracted font sources; the bundled fonts and licence live in app/src/main
 fonts/
+
+# Play upload key — never commit
+keystore.properties
+keystore/
+*.jks
+*.keystore
