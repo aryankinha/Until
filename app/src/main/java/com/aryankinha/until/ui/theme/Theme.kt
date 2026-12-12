@@ -55,7 +55,7 @@ val LightColors = UntilColors(
     raised = Color(0xFFFFFFFF),
     text = Color(0xFF171714),
     secondary = Color(0xFF5B5852),
-    tertiary = Color(0xFF6F6B64),
+    tertiary = Color(0xFF66625A),
     hairline = Color(0x1A171714),
     fill = Color(0x0F171714),
     accent = Color(0xFF171714),
@@ -72,7 +72,7 @@ val DarkColors = UntilColors(
     raised = Color(0xFF1D1D1C),
     text = Color(0xFFF3F2ED),
     secondary = Color(0xFFABA7A0),
-    tertiary = Color(0xFF8A867E),
+    tertiary = Color(0xFF95918A),
     hairline = Color(0x1FFFFFFF),
     fill = Color(0x14FFFFFF),
     accent = Color(0xFFF3F2ED),
@@ -198,8 +198,8 @@ object UntilType {
     val eyebrow = TextStyle(
         fontFamily = Inter,
         fontWeight = FontWeight.Medium,
-        fontSize = 10.sp,
-        lineHeight = 14.sp,
+        fontSize = 11.sp,
+        lineHeight = 15.sp,
         letterSpacing = (0.13).em,
     )
 

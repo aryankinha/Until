@@ -25,14 +25,15 @@ fun Appear(
     content: @Composable () -> Unit,
 ) {
     var visible by remember { mutableStateOf(false) }
+    val reduceMotion = !android.animation.ValueAnimator.areAnimatorsEnabled()
     LaunchedEffect(Unit) {
-        if (delayMillis > 0) delay(delayMillis.toLong())
+        if (!reduceMotion && delayMillis > 0) delay(delayMillis.toLong())
         visible = true
     }
     val progress by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = tween(
-            durationMillis = 320,
+            durationMillis = if (reduceMotion) 0 else 320,
             easing = CubicBezierEasing(0.22f, 0.61f, 0.36f, 1f),
             delayMillis = 0,
         ),

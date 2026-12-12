@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
@@ -40,6 +41,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -50,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.aryankinha.until.domain.dayNumber
 import com.aryankinha.until.ui.theme.LocalUntilColors
 import com.aryankinha.until.ui.theme.Tone
+import com.aryankinha.until.ui.Haptics
 import com.aryankinha.until.ui.theme.UntilType
 
 @Composable
@@ -80,6 +83,7 @@ fun TextAction(
     val base = if (enabled) color else LocalUntilColors.current.tertiary
     Box(
         modifier
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(
                 interactionSource = interaction,
@@ -106,6 +110,7 @@ fun PrimaryButton(
     enabled: Boolean = true,
 ) {
     val colors = LocalUntilColors.current
+    val view = LocalView.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -124,7 +129,10 @@ fun PrimaryButton(
                 indication = null,
                 enabled = enabled,
                 role = Role.Button,
-                onClick = onClick,
+                onClick = {
+                    Haptics.key(view)
+                    onClick()
+                },
             )
             .height(52.dp),
         contentAlignment = Alignment.Center,
@@ -146,6 +154,7 @@ fun ModalTopBar(
     saveLabel: String = "Save",
 ) {
     val colors = LocalUntilColors.current
+    val view = LocalView.current
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -166,7 +175,10 @@ fun ModalTopBar(
         )
         TextAction(
             text = saveLabel,
-            onClick = onSave,
+            onClick = {
+                if (saveEnabled) Haptics.confirm(view)
+                onSave()
+            },
             enabled = saveEnabled,
             modifier = Modifier.align(Alignment.CenterEnd),
         )
@@ -354,9 +366,9 @@ fun <T> UnderlineOptions(
         options.forEach { (value, label) ->
             val isSelected = value == selected
             val interaction = remember { MutableInteractionSource() }
-            Column(
+            Box(
                 Modifier
-                    .width(IntrinsicSize.Max)
+                    .widthIn(min = 48.dp)
                     .heightIn(min = 48.dp)
                     .selectable(
                         selected = isSelected,
@@ -364,32 +376,38 @@ fun <T> UnderlineOptions(
                         interactionSource = interaction,
                         indication = null,
                         role = Role.RadioButton,
-                    ) { onSelect(value) }
-                    .padding(top = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+                    ) { onSelect(value) },
+                contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = label,
-                    style = UntilType.option.copy(
-                        fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal
-                    ),
-                    color = when {
-                        !enabled -> colors.tertiary.copy(alpha = 0.4f)
-                        isSelected -> colors.text
-                        else -> colors.secondary
-                    },
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(bottom = 7.dp, start = 2.dp, end = 2.dp),
-                )
-                Box(
+                Column(
                     Modifier
-                        .height(1.dp)
-                        .fillMaxWidth()
-                        .background(
-                            if (enabled && isSelected) colors.text else Color.Transparent
-                        )
-                )
+                        .width(IntrinsicSize.Max)
+                        .padding(top = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text(
+                        text = label,
+                        style = UntilType.option.copy(
+                            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal
+                        ),
+                        color = when {
+                            !enabled -> colors.tertiary.copy(alpha = 0.4f)
+                            isSelected -> colors.text
+                            else -> colors.secondary
+                        },
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(bottom = 7.dp, start = 2.dp, end = 2.dp),
+                    )
+                    Box(
+                        Modifier
+                            .height(1.dp)
+                            .fillMaxWidth()
+                            .background(
+                                if (enabled && isSelected) colors.text else Color.Transparent
+                            )
+                    )
+                }
             }
         }
     }

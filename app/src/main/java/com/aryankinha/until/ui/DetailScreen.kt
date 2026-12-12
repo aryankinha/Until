@@ -98,7 +98,7 @@ fun DetailScreen(
             Column {
                 Text(
                     text = countdown.title.uppercase(),
-                    style = UntilType.eyebrow.copy(letterSpacing = 0.14.sp),
+                    style = UntilType.eyebrow,
                     color = colors.tertiary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

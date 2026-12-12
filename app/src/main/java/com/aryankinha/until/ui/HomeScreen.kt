@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -81,8 +82,8 @@ fun HomeScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(84.dp)
-                            .padding(end = 2.dp),
+                            .heightIn(min = 84.dp)
+                            .padding(top = 12.dp, bottom = 12.dp, end = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f).padding(end = 16.dp)) {
@@ -106,7 +107,7 @@ fun HomeScreen(
                         }
                         DayCount(
                             days = days,
-                            suffix = "d",
+                            suffix = if (past) "d ago" else "d",
                             color = if (past) colors.secondary else colors.text,
                             suffixColor = colors.tertiary,
                         )

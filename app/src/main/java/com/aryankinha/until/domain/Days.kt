@@ -74,10 +74,25 @@ fun countdownAmount(
     now: ZonedDateTime = ZonedDateTime.now(),
 ): Long = when (unit) {
     CountdownUnit.DAYS -> ChronoUnit.DAYS.between(now.toLocalDate(), countdown.date)
-    CountdownUnit.WEEKS -> ChronoUnit.WEEKS.between(now.toLocalDate(), countdown.date)
-    CountdownUnit.MONTHS -> ChronoUnit.MONTHS.between(now.toLocalDate(), countdown.date)
+    CountdownUnit.WEEKS -> wholeFutureUnit(now, countdown, ChronoUnit.WEEKS)
+    CountdownUnit.MONTHS -> wholeFutureUnit(now, countdown, ChronoUnit.MONTHS)
     CountdownUnit.HOURS -> Duration.between(now.toInstant(), endInstant(countdown, now.zone)).toHours()
     CountdownUnit.MINUTES -> Duration.between(now.toInstant(), endInstant(countdown, now.zone)).toMinutes()
+}
+
+/**
+ * Whole weeks/months for a future date never read zero: a date six days out is
+ * "1 w", not "0 w". Past dates keep their signed whole-unit value, and today is 0.
+ * We bump only the zero case rather than ceiling every value, so eight days is
+ * still "1 w" and does not jump to "2 w".
+ */
+private fun wholeFutureUnit(
+    now: ZonedDateTime,
+    countdown: Countdown,
+    unit: ChronoUnit,
+): Long {
+    val value = unit.between(now.toLocalDate(), countdown.date)
+    return if (value == 0L && countdown.date.isAfter(now.toLocalDate())) 1L else value
 }
 
 /** Total value for a secondary unit. Seconds are live and have no total here. */

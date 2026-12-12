@@ -40,6 +40,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,7 +50,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -153,6 +159,41 @@ class WidgetConfigActivity : ComponentActivity() {
         Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
 }
 
+private val WidgetSettingsSaver = listSaver<WidgetSettings, Any>(
+    save = { s ->
+        listOf(
+            s.countdownId ?: "",
+            s.background.key,
+            s.align.key,
+            s.scale.key,
+            s.colorKey,
+            s.showTitle,
+            s.unit.key,
+            s.affix.key,
+            s.details.key,
+            s.extras.joinToString(",") { it.key },
+            s.extrasPlacement.key,
+        )
+    },
+    restore = { v ->
+        WidgetSettings(
+            countdownId = (v[0] as String).takeIf { it.isNotEmpty() },
+            background = WidgetBackground.from(v[1] as String),
+            align = WidgetAlign.from(v[2] as String),
+            scale = WidgetScale.from(v[3] as String),
+            colorKey = v[4] as String,
+            showTitle = v[5] as Boolean,
+            unit = CountdownUnit.from(v[6] as String),
+            affix = AffixStyle.from(v[7] as String),
+            details = WidgetDetails.from(v[8] as String),
+            extras = (v[9] as String).split(",")
+                .mapNotNull(ExtraUnit::from)
+                .toSet(),
+            extrasPlacement = ExtrasPlacement.from(v[10] as String),
+        )
+    },
+)
+
 @Composable
 private fun WidgetConfigScreen(
     appWidgetId: Int,
@@ -164,22 +205,35 @@ private fun WidgetConfigScreen(
 ) {
     val colors = LocalUntilColors.current
     val context = androidx.compose.ui.platform.LocalContext.current
-    var settings by remember { mutableStateOf(initial) }
-    var menuOpen by remember { mutableStateOf(false) }
+    val configuration = LocalConfiguration.current
+    var settings by rememberSaveable(stateSaver = WidgetSettingsSaver) {
+        mutableStateOf(initial)
+    }
+    var menuOpen by rememberSaveable { mutableStateOf(false) }
     val selected = countdowns.firstOrNull { it.id == settings.countdownId }
 
     val size = remember(appWidgetId) {
         val options = AppWidgetManager.getInstance(context).getAppWidgetOptions(appWidgetId)
-        val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
-        val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
-        (if (width <= 0) 250 else width) to (if (height <= 0) 110 else height)
+        val width = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+        )
+        val height = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+        )
+        val screenWidth = configuration.screenWidthDp
+        val capWidth = (screenWidth - 48).coerceAtLeast(200)
+        (if (width <= 0) 250 else width).coerceAtMost(capWidth) to
+            (if (height <= 0) 110 else height).coerceAtMost(360)
     }
     val previewViews = remember(settings, size) {
         WidgetRenderer.build(context, settings, size.first, size.second, appWidgetId)
     }
     val compactWidget = size.second < 90
     val squareWidget = !compactWidget && size.first < 200
-    val wideWidget = !compactWidget && !squareWidget && size.second < 170
+    val wideWidget = !compactWidget && !squareWidget &&
+        size.second < size.first * 0.85f
     val maxExtras = when {
         compactWidget -> 0
         squareWidget -> 1
@@ -671,7 +725,11 @@ private fun ExtrasInline(
                         Modifier
                             .fillMaxWidth()
                             .height(48.dp)
-                            .semantics { contentDescription = extra.label },
+                            .semantics {
+                                contentDescription = extra.label
+                                stateDescription = if (isSelected) "Selected" else "Not selected"
+                                toggleableState = ToggleableState(isSelected)
+                            },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
