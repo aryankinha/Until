@@ -46,4 +46,4 @@ The AAB in the repository is `Until-1.2.1.aab` (versionCode 4, versionName 1.2.1
 
 ## Important: phone signature
 
-The phone currently has the debug-signed 1.2 (versionCode 3). A Play install is signed by Google's app signing key, so it will not update over that build. Uninstall Until on the phone before installing from Play. Local countdowns may be lost; Android backup may restore them, but do not rely on it.
+The phone currently has the debug-signed 1.2 (versionCode 3). A Play install is signed by Google's app signing key, so it will not update over that build — or over the upload-key-signed `Until-1.2.1.apk`. Uninstall Until on the phone before installing from Play. Local countdowns may be lost; Android backup may restore them, but do not rely on it.

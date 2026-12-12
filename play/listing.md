@@ -11,7 +11,7 @@ Until — Countdown Widget
 ## Short description (80 max)
 
 ```
-A quiet countdown widget for the dates that matter.
+A quiet countdown widget for the dates that matter
 ```
 
 54 characters.
