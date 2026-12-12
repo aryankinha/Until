@@ -57,7 +57,7 @@ Version 4 / 1.2.1 is signed with the dedicated Play upload key, not the debug ke
 
 ## Play Store
 
-The Play bundle is `Until-1.2.1.aab` (versionCode 4), signed with the upload key and 16 KB aligned. The privacy policy is published at <https://aryankinha.github.io/Until/privacy.html>.
+The Play bundle is `Until-1.2.1.aab` (versionCode 4), signed with the upload key. The local APK passes 16 KB page-size alignment. The privacy policy is published at <https://aryankinha.github.io/Until/privacy.html>.
 
 Everything that can be prepared outside Play Console is in [`play/`](play/): listing copy, 512 px icon, 1024×500 feature graphic, four phone screenshots, data-safety and content-rating answers, signing notes, and the publishing checklist. The remaining steps need the developer account: $25 registration, identity and device verification, the 12-tester/14-day closed test for new personal accounts, production access, and rollout.
 

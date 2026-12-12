@@ -4,7 +4,7 @@
 
 - [x] Dedicated upload key + Play-ready release signing (`play/SIGNING.md`)
 - [x] Version bumped to 1.2.1 / versionCode 4
-- [x] AAB built: `Until-1.2.1.aab` (signed, 16 KB aligned)
+- [x] AAB built: `Until-1.2.1.aab` (signed); the local APK passes 16 KB alignment
 - [x] Local APK: `Until-1.2.1.apk`
 - [x] Privacy policy page: `docs/privacy.html`
 - [x] Play icon 512×512: `play/icon-512.png`
