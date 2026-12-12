@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="250dp"
     android:layout_height="110dp"
-    android:background="@drawable/widget_bg_paper">
+    android:background="@drawable/widget_bg_frost">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,7 +24,8 @@
             android:letterSpacing="0.1"
             android:textColor="@color/widget_muted"
             android:maxLines="1"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,11 +39,12 @@
                 android:fontFamily="@font/inter_display_medium"
                 android:fontFeatureSettings="tnum"
                 android:text="168"
-                android:textSize="52sp"
+                android:textSize="50sp"
                 android:letterSpacing="-0.045"
                 android:textColor="@color/widget_ink"
                 android:maxLines="1"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -53,7 +55,8 @@
                 android:textSize="15sp"
                 android:textColor="@color/widget_muted"
                 android:maxLines="1"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
         </LinearLayout>
 
         <TextView
@@ -62,11 +65,12 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/inter_medium"
             android:text="FRI 28 MAY 2027"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:letterSpacing="0.1"
             android:textColor="@color/widget_faint"
             android:maxLines="1"
             android:ellipsize="end"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
     </LinearLayout>
 </FrameLayout>

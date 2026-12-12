@@ -26,7 +26,8 @@
             android:textColor="@color/widget_muted"
             android:maxLines="1"
             android:ellipsize="end"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
 
         <LinearLayout
             android:id="@+id/widget_value_row"
@@ -46,7 +47,8 @@
                 android:fontFeatureSettings="tnum"
                 android:textSize="7sp"
                 android:textColor="@color/widget_muted"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/widget_value"
@@ -58,7 +60,8 @@
                 android:letterSpacing="-0.03"
                 android:textColor="@color/widget_ink"
                 android:maxLines="1"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/widget_suffix"
@@ -69,7 +72,8 @@
                 android:textSize="6sp"
                 android:textColor="@color/widget_muted"
                 android:maxLines="1"
-                android:includeFontPadding="false" />
+                android:includeFontPadding="false"
+            android:importantForAccessibility="no" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

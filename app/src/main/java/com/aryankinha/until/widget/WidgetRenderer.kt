@@ -87,8 +87,14 @@ object WidgetRenderer {
     fun update(context: Context, appWidgetId: Int) {
         val manager = AppWidgetManager.getInstance(context)
         val options = runCatching { manager.getAppWidgetOptions(appWidgetId) }.getOrDefault(Bundle())
-        val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
-        val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+        val width = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+        )
+        val height = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+        )
         update(context, appWidgetId, width, height)
     }
 
@@ -104,8 +110,14 @@ object WidgetRenderer {
         val options = runCatching {
             AppWidgetManager.getInstance(context).getAppWidgetOptions(appWidgetId)
         }.getOrDefault(Bundle())
-        val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
-        val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+        val widthDp = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+        )
+        val heightDp = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+        )
         return build(context, settings, widthDp, heightDp, appWidgetId)
     }
 
@@ -117,6 +129,12 @@ object WidgetRenderer {
         appWidgetId: Int,
     ): RemoteViews {
         val kind = kindFor(widthDp, heightDp)
+        val responsive = when (kind) {
+            KIND_COMPACT -> 1f
+            KIND_SQUARE -> (widthDp / 110f).coerceIn(1f, 1.25f)
+            KIND_WIDE -> (widthDp / 250f).coerceIn(1f, 1.45f)
+            else -> (widthDp / 250f).coerceIn(1f, 1.25f)
+        }
         val layout = when (kind) {
             KIND_COMPACT -> R.layout.widget_compact
             KIND_SQUARE -> R.layout.widget_square
@@ -145,7 +163,7 @@ object WidgetRenderer {
                 is24Hour,
                 shortDate = kind == KIND_SQUARE,
             )
-        }
+        } ?: "TAP TO CHOOSE"
 
         val (prefixText, suffixText) = when {
             countdown == null -> "" to ""
@@ -222,6 +240,8 @@ object WidgetRenderer {
         val accent = resolveAccent(settings.colorKey, countdown, night, ink)
         val countdownTone = countdown?.let { Tone.from(it.colorKey) }
         val hasVisibleAccent = when {
+            // A tinted accent on the translucent Frost surface can fall to 3:1.
+            settings.background == WidgetBackground.FROST -> false
             settings.colorKey == "auto" -> countdownTone != null && countdownTone != Tone.Ink
             settings.colorKey == "ink" || settings.colorKey == "paper" -> false
             else -> true
@@ -251,7 +271,11 @@ object WidgetRenderer {
             views.setTextColor(
                 R.id.widget_date,
                 context.getColor(
-                    if (hasExtras) R.color.widget_muted else R.color.widget_faint
+                    if (settings.background == WidgetBackground.FROST || hasExtras) {
+                        R.color.widget_muted
+                    } else {
+                        R.color.widget_faint
+                    }
                 )
             )
             views.setViewVisibility(
@@ -335,10 +359,9 @@ object WidgetRenderer {
             }
 
             val extrasTextSize = when {
-                showCornerExtras && kind == KIND_SQUARE -> 10f
-                showCornerExtras -> 9.5f
-                kind == KIND_SQUARE -> (9.5f * settings.scale.factor).coerceAtMost(10.5f)
-                else -> (10f * settings.scale.factor).coerceAtMost(11f)
+                showCornerExtras -> 11f
+                kind == KIND_SQUARE -> 11f
+                else -> (11f * responsive.coerceAtMost(1.2f)).coerceAtMost(13f)
             }
             listOf(
                 R.id.widget_extras_side_text,
@@ -364,7 +387,22 @@ object WidgetRenderer {
                     )
                 }
             }
-            if (kind == KIND_SQUARE && hasExtras) {
+            if (settings.background == WidgetBackground.FROST) {
+                // Faint text on a translucent surface is below 4.5:1 over a dark
+                // wallpaper; use muted for every secondary line on Frost.
+                val frostSecondary = context.getColor(R.color.widget_muted)
+                listOf(
+                    R.id.widget_extras_side_text,
+                    R.id.widget_extras_side_clock,
+                    R.id.widget_extras_bottom_text,
+                    R.id.widget_extras_bottom_clock,
+                    R.id.widget_date,
+                ).forEach { views.setTextColor(it, frostSecondary) }
+                if (kind == KIND_LARGE) {
+                    views.setTextColor(R.id.widget_extras_below_text, frostSecondary)
+                    views.setTextColor(R.id.widget_extras_below_clock, frostSecondary)
+                }
+            } else if (kind == KIND_SQUARE && hasExtras) {
                 // On 2x2 the extras line is the only secondary line, so it can
                 // carry the date's old weight instead of dropping to faint.
                 val squareExtrasColor = context.getColor(R.color.widget_muted)
@@ -376,15 +414,15 @@ object WidgetRenderer {
         val compactWide = kind == KIND_COMPACT && widthDp >= 200
         val valueBase = when {
             compactWide -> 24f
-            kind == KIND_COMPACT -> 16f
+            kind == KIND_COMPACT -> 18f
             kind == KIND_SQUARE -> 25f
             kind == KIND_WIDE -> 50f
             else -> 58f
         }
         val labelBase = when {
-            compactWide -> 10f
-            kind == KIND_COMPACT -> 8.5f
-            kind == KIND_SQUARE -> 10f
+            compactWide -> 11f
+            kind == KIND_COMPACT -> 11f
+            kind == KIND_SQUARE -> 11f
             kind == KIND_WIDE -> 11f
             else -> 12f
         }
@@ -396,7 +434,7 @@ object WidgetRenderer {
         val hasAffix = prefixText.isNotEmpty() || showSuffix
         val affixFit = if (hasAffix) 0.95f else 1f
         val scale = settings.scale.factor
-        val rawValueSize = valueBase * scale * fit * affixFit
+        val rawValueSize = valueBase * scale * fit * affixFit * responsive
         val valueSize = if (kind == KIND_SQUARE && digits >= 5) {
             rawValueSize.coerceAtLeast(20f)
         } else {
@@ -410,14 +448,9 @@ object WidgetRenderer {
         views.setTextViewTextSize(
             R.id.widget_prefix,
             TypedValue.COMPLEX_UNIT_DIP,
-            valueSize * 0.42f
+            (valueSize * 0.36f).coerceIn(11f, 24f)
         )
-        val suffixSize = when (kind) {
-            KIND_COMPACT -> (valueSize * 0.32f).coerceAtLeast(7.5f)
-            KIND_SQUARE -> (valueSize * 0.32f).coerceAtLeast(9.5f)
-            KIND_WIDE -> (valueSize * 0.32f).coerceAtLeast(11f)
-            else -> (valueSize * 0.32f).coerceAtLeast(12f)
-        }
+        val suffixSize = (valueSize * 0.30f).coerceIn(11f, 20f)
         views.setTextViewTextSize(
             R.id.widget_suffix,
             TypedValue.COMPLEX_UNIT_DIP,
@@ -426,17 +459,17 @@ object WidgetRenderer {
         views.setTextViewTextSize(
             R.id.widget_label,
             TypedValue.COMPLEX_UNIT_DIP,
-            (labelBase * scale).coerceAtMost(labelBase + 2f)
+            (labelBase * scale * responsive.coerceAtMost(1.2f)).coerceIn(11f, 16f)
         )
         if (kind != KIND_COMPACT) {
             views.setTextViewTextSize(
                 R.id.widget_date,
                 TypedValue.COMPLEX_UNIT_DIP,
-                if (showCornerExtras) {
-                    9.5f
+                if (showCornerExtras || kind == KIND_SQUARE) {
+                    11f
                 } else {
-                    (if (kind == KIND_SQUARE) 9.5f else 10f) *
-                        scale.coerceAtMost(1.12f)
+                    (11f * scale.coerceAtMost(1.12f) * responsive.coerceAtMost(1.2f))
+                        .coerceIn(11f, 13f)
                 }
             )
         }
@@ -482,9 +515,16 @@ object WidgetRenderer {
         }
         views.setInt(R.id.widget_root, "setBackgroundResource", background)
 
-        val tapIntent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            countdown?.let { putExtra(MainActivity.EXTRA_COUNTDOWN_ID, it.id) }
+        val tapIntent = if (countdown == null) {
+            Intent(context, WidgetConfigActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+            }
+        } else {
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra(MainActivity.EXTRA_COUNTDOWN_ID, countdown.id)
+            }
         }
         val pendingIntent = PendingIntent.getActivity(
             context,
@@ -497,7 +537,7 @@ object WidgetRenderer {
         val description = if (countdown != null && amount != null) {
             "${countdown.title}, ${unitDescription(amount, settings.unit)}. Tap to open Until."
         } else {
-            "Countdown widget. Tap to add a countdown."
+            "Countdown widget. Tap to choose a countdown."
         }
         views.setContentDescription(R.id.widget_root, description)
 
@@ -524,7 +564,9 @@ object WidgetRenderer {
         return when {
             h < 90 -> KIND_COMPACT
             w < 200 -> KIND_SQUARE
-            h < 170 -> KIND_WIDE
+            // A 4x2 on a 5x4 launcher is ~361x217, taller than the old 170 dp
+            // cutoff but still clearly landscape. Use the aspect ratio, not height.
+            h < w * 0.85f -> KIND_WIDE
             else -> KIND_LARGE
         }
     }

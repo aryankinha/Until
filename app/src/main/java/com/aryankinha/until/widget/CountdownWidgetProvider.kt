@@ -23,9 +23,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         newOptions: android.os.Bundle,
     ) {
-        val width = newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-        val height = newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
-        WidgetRenderer.update(context, appWidgetId, width, height)
+        WidgetRenderer.update(context, appWidgetId)
     }
 
     override fun onRestored(
