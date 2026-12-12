@@ -1,0 +1,5 @@
+First Play release.
+• Countdowns in days, weeks, hours, minutes or months.
+• Optional secondary metrics: weeks, days, hours, minutes or seconds.
+• Right, corner or below placement; live seconds clock.
+• Four widget sizes; local-only, no ads or tracking.
