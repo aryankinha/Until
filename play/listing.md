@@ -36,7 +36,7 @@ Until is a small personal tool for the dates you don't want to miss.
 
 - Category: **Productivity**
 - Tags: `countdown`, `widget`, `timer`, `reminder`
-- Contact email: **[your support email]**
+- Contact email: `aryankinha2@gmail.com` (from git config; replace if you prefer a dedicated address)
 - Website: `https://github.com/aryankinha/Until`
 - Privacy policy: `https://aryankinha.github.io/Until/privacy.html`
 
@@ -64,4 +64,4 @@ First Play release.
 
 ## Contact email
 
-Play requires a monitored support email. Add one before submitting; the privacy policy uses the GitHub issue tracker as a public contact, but the store listing needs an address.
+The listing uses `aryankinha2@gmail.com`, the address in the repository's git config. Play requires a monitored address; change it here and in Play Console if you want a dedicated support inbox. The privacy policy also links to the GitHub issue tracker.
