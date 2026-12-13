@@ -12,9 +12,9 @@ enum class WidgetBackground(val key: String, val label: String) {
 }
 
 enum class WidgetAlign(val key: String, val label: String) {
-    START("start", "Left"),
+    START("start", "Start"),
     CENTER("center", "Center"),
-    END("end", "Right");
+    END("end", "End");
 
     companion object {
         fun from(key: String?): WidgetAlign = entries.firstOrNull { it.key == key } ?: START
@@ -45,3 +45,41 @@ data class WidgetSettings(
     val extras: Set<ExtraUnit> = emptySet(),
     val extrasPlacement: ExtrasPlacement = ExtrasPlacement.RIGHT,
 )
+
+/** Three starting points in the widget configurator. They set composition only;
+ * countdown, unit, background, alignment, scale, colour and placement are kept. */
+enum class WidgetPreset(val key: String, val label: String) {
+    NUMBER("number", "Number"),
+    LABEL("label", "Label"),
+    DATE("date", "Date"),
+}
+
+fun WidgetSettings.applyPreset(preset: WidgetPreset): WidgetSettings = when (preset) {
+    WidgetPreset.NUMBER -> copy(
+        showTitle = false,
+        affix = AffixStyle.NONE,
+        details = WidgetDetails.NONE,
+        extras = emptySet(),
+    )
+    WidgetPreset.LABEL -> copy(
+        showTitle = true,
+        affix = AffixStyle.UNIT,
+        details = WidgetDetails.NONE,
+        extras = emptySet(),
+    )
+    WidgetPreset.DATE -> copy(
+        showTitle = true,
+        affix = AffixStyle.UNIT,
+        details = WidgetDetails.DATE,
+        extras = emptySet(),
+    )
+}
+
+fun WidgetSettings.matchesPreset(preset: WidgetPreset): Boolean = when (preset) {
+    WidgetPreset.NUMBER -> !showTitle && affix == AffixStyle.NONE &&
+        details == WidgetDetails.NONE && extras.isEmpty()
+    WidgetPreset.LABEL -> showTitle && affix == AffixStyle.UNIT &&
+        details == WidgetDetails.NONE && extras.isEmpty()
+    WidgetPreset.DATE -> showTitle && affix == AffixStyle.UNIT &&
+        details == WidgetDetails.DATE && extras.isEmpty()
+}

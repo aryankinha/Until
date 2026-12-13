@@ -151,8 +151,14 @@ object WidgetRenderer {
         val countdown = resolveCountdown(context, settings)
         val amount = countdown?.let { countdownAmount(it, settings.unit, now) }
         val past = (amount ?: 0L) < 0
-        val valueText = amount?.let { formatCountValue(it, locale) } ?: "—"
+        val isToday = countdown != null && amount == 0L
+        val valueText = when {
+            amount == null -> "—"
+            isToday -> "TODAY"
+            else -> formatCountValue(amount, locale)
+        }
         val digits = amount?.let { abs(it).toString().length } ?: 1
+        val fitDigits = if (isToday) 4 else digits
         val titleText = countdown?.title?.uppercase(locale) ?: "UNTIL"
         val showTitle = settings.showTitle || countdown == null
         val detailsText = countdown?.let {
@@ -166,7 +172,7 @@ object WidgetRenderer {
         } ?: "TAP TO CHOOSE"
 
         val (prefixText, suffixText) = when {
-            countdown == null -> "" to ""
+            countdown == null || isToday -> "" to ""
             settings.affix == AffixStyle.UNIT -> "" to unitSuffix(settings.unit, past)
             settings.affix == AffixStyle.NONE -> "" to ""
             settings.affix == AffixStyle.IN -> (if (past) "Since" else "In") to ""
@@ -223,7 +229,7 @@ object WidgetRenderer {
         views.setTextViewText(R.id.widget_label, labelText)
         views.setViewVisibility(
             R.id.widget_label,
-            if (showTitle) View.VISIBLE else View.GONE
+            if (showTitle && kind != KIND_COMPACT) View.VISIBLE else View.GONE
         )
         views.setTextViewText(R.id.widget_value, valueText)
         views.setTextViewText(R.id.widget_prefix, prefixText)
@@ -256,7 +262,10 @@ object WidgetRenderer {
 
         if (kind != KIND_COMPACT) {
             val squareWithExtras = kind == KIND_SQUARE && hasExtras
-            val detailsVisible = detailsText != null && !squareWithExtras
+            // A 110 dp design-baseline 2x2 cannot hold TODAY + a date; the real
+            // 130x220 launcher card can. Hide the date only in the tiny box.
+            val hideTodayDetails = isToday && kind == KIND_SQUARE && heightDp < 150
+            val detailsVisible = detailsText != null && !squareWithExtras && !hideTodayDetails
             views.setViewVisibility(
                 R.id.widget_footer,
                 if (detailsVisible || showCornerExtras) View.VISIBLE else View.GONE
@@ -414,7 +423,7 @@ object WidgetRenderer {
         val compactWide = kind == KIND_COMPACT && widthDp >= 200
         val valueBase = when {
             compactWide -> 24f
-            kind == KIND_COMPACT -> 18f
+            kind == KIND_COMPACT -> if (heightDp < 70) 24f else 36f
             kind == KIND_SQUARE -> 25f
             kind == KIND_WIDE -> 50f
             else -> 58f
@@ -427,18 +436,18 @@ object WidgetRenderer {
             else -> 12f
         }
         val fit = when {
-            digits <= 3 -> 1f
-            digits == 4 -> 0.8f
+            fitDigits <= 3 -> 1f
+            fitDigits == 4 -> 0.8f
             else -> 0.7f
         }
         val hasAffix = prefixText.isNotEmpty() || showSuffix
         val affixFit = if (hasAffix) 0.95f else 1f
         val scale = settings.scale.factor
         val rawValueSize = valueBase * scale * fit * affixFit * responsive
-        val valueSize = if (kind == KIND_SQUARE && digits >= 5) {
-            rawValueSize.coerceAtLeast(20f)
-        } else {
-            rawValueSize
+        val valueSize = when {
+            isToday && kind == KIND_SQUARE -> rawValueSize.coerceAtMost(if (widthDp < 120) 16f else 20f)
+            kind == KIND_SQUARE && digits >= 5 -> rawValueSize.coerceAtLeast(20f)
+            else -> rawValueSize
         }
         views.setTextViewTextSize(
             R.id.widget_value,
@@ -534,7 +543,9 @@ object WidgetRenderer {
         )
         views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
 
-        val description = if (countdown != null && amount != null) {
+        val description = if (countdown != null && amount != null && isToday) {
+            "${countdown.title}, today. Tap to open Until."
+        } else if (countdown != null && amount != null) {
             "${countdown.title}, ${unitDescription(amount, settings.unit)}. Tap to open Until."
         } else {
             "Countdown widget. Tap to choose a countdown."
@@ -545,7 +556,7 @@ object WidgetRenderer {
     }
 
     private fun unitSuffix(unit: CountdownUnit, past: Boolean): String =
-        if (past) "${unit.suffix} ago" else unit.suffix
+        if (past) "${unit.suffix} since" else unit.suffix
 
     private fun resolveCountdown(context: Context, settings: WidgetSettings): Countdown? {
         val store = CountdownStore(context)
@@ -558,18 +569,8 @@ object WidgetRenderer {
         return store.find(id)
     }
 
-    private fun kindFor(widthDp: Int, heightDp: Int): Int {
-        val w = if (widthDp <= 0) 250 else widthDp
-        val h = if (heightDp <= 0) 110 else heightDp
-        return when {
-            h < 90 -> KIND_COMPACT
-            w < 200 -> KIND_SQUARE
-            // A 4x2 on a 5x4 launcher is ~361x217, taller than the old 170 dp
-            // cutoff but still clearly landscape. Use the aspect ratio, not height.
-            h < w * 0.85f -> KIND_WIDE
-            else -> KIND_LARGE
-        }
-    }
+    private fun kindFor(widthDp: Int, heightDp: Int): Int =
+        WidgetGeometry.kindFor(widthDp, heightDp)
 
     private fun resolveAccent(
         key: String,

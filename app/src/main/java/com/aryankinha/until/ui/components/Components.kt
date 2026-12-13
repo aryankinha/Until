@@ -41,12 +41,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aryankinha.until.domain.dayNumber
@@ -188,6 +190,7 @@ fun ModalTopBar(
 @Composable
 fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val color = LocalUntilColors.current.text
+    val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     Box(
         modifier
             .size(48.dp)
@@ -201,7 +204,7 @@ fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(24.dp)) {
+        Canvas(Modifier.size(24.dp).scale(scaleX = mirror, scaleY = 1f)) {
             val w = size.width
             val stroke = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round)
             drawLine(
@@ -488,7 +491,7 @@ private fun SwatchSlot(
     val colors = LocalUntilColors.current
     Box(
         Modifier
-            .size(44.dp)
+            .size(48.dp)
             .semantics { contentDescription = description }
             .selectable(
                 selected = selected,

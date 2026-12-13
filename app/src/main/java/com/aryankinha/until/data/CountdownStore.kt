@@ -54,25 +54,25 @@ class CountdownStore(context: Context) {
 
     private fun load(): List<Countdown> {
         val raw = prefs.getString(KEY_COUNTDOWNS, null) ?: return emptyList()
-        return runCatching {
-            val array = JSONArray(raw)
-            buildList {
-                for (i in 0 until array.length()) {
+        val array = runCatching { JSONArray(raw) }.getOrNull() ?: return emptyList()
+        return buildList {
+            for (i in 0 until array.length()) {
+                // One malformed row must not erase every other countdown.
+                val row = runCatching {
                     val o = array.getJSONObject(i)
-                    add(
-                        Countdown(
-                            id = o.optString("id"),
-                            title = o.optString("title"),
-                            date = LocalDate.parse(o.optString("date")),
-                            time = o.optString("time")
-                                .takeIf { it.isNotBlank() && it != "null" }
-                                ?.let(LocalTime::parse),
-                            colorKey = o.optString("color", "ink"),
-                        )
+                    Countdown(
+                        id = o.optString("id"),
+                        title = o.optString("title"),
+                        date = LocalDate.parse(o.optString("date")),
+                        time = o.optString("time")
+                            .takeIf { it.isNotBlank() && it != "null" }
+                            ?.let(LocalTime::parse),
+                        colorKey = o.optString("color", "ink"),
                     )
-                }
+                }.getOrNull()
+                row?.let(::add)
             }
-        }.getOrDefault(emptyList())
+        }
     }
 
     companion object {

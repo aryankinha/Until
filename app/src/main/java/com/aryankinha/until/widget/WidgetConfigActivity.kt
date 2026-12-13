@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -71,6 +72,9 @@ import com.aryankinha.until.data.ExtrasPlacement
 import com.aryankinha.until.data.WidgetAlign
 import com.aryankinha.until.data.WidgetBackground
 import com.aryankinha.until.data.WidgetDetails
+import com.aryankinha.until.data.applyPreset
+import com.aryankinha.until.data.matchesPreset
+import com.aryankinha.until.data.WidgetPreset
 import com.aryankinha.until.data.WidgetScale
 import com.aryankinha.until.data.WidgetSettings
 import com.aryankinha.until.data.WidgetStore
@@ -313,6 +317,12 @@ private fun WidgetConfigScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
         ) {
+            PresetsRow(
+                selected = WidgetPreset.entries.firstOrNull { settings.matchesPreset(it) },
+                onSelect = { settings = settings.applyPreset(it) },
+            )
+            Hairline()
+
             Box {
                 QuietClickable(
                     onClick = { menuOpen = true },
@@ -685,6 +695,54 @@ private fun <T> MenuConfigRow(
 }
 
 @Composable
+private fun PresetsRow(
+    selected: WidgetPreset?,
+    onSelect: (WidgetPreset) -> Unit,
+) {
+    val colors = LocalUntilColors.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 6.dp)
+    ) {
+        SectionLabel("Start with")
+        Spacer(Modifier.height(2.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            WidgetPreset.entries.forEach { preset ->
+                val isSelected = preset == selected
+                QuietClickable(
+                    onClick = { onSelect(preset) },
+                    role = androidx.compose.ui.semantics.Role.RadioButton,
+                    modifier = Modifier.widthIn(min = 48.dp),
+                ) {
+                    Column(
+                        Modifier
+                            .heightIn(min = 48.dp)
+                            .padding(top = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = preset.label,
+                            style = UntilType.option,
+                            color = if (isSelected) colors.text else colors.secondary,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Box(
+                            Modifier
+                                .height(1.dp)
+                                .width(28.dp)
+                                .background(
+                                    if (isSelected) colors.text else Color.Transparent
+                                )
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun ExtrasInline(
     selected: Set<ExtraUnit>,
     primaryUnit: CountdownUnit,
@@ -727,7 +785,7 @@ private fun ExtrasInline(
                             .height(48.dp)
                             .semantics {
                                 contentDescription = extra.label
-                                stateDescription = if (isSelected) "Selected" else "Not selected"
+                                stateDescription = if (isSelected) "Selected, ${selected.size} of $max" else "Not selected, ${selected.size} of $max"
                                 toggleableState = ToggleableState(isSelected)
                             },
                         horizontalAlignment = Alignment.CenterHorizontally,

@@ -10,6 +10,8 @@ import com.aryankinha.until.data.CountdownStore
 import com.aryankinha.until.data.CountdownUnit
 import com.aryankinha.until.data.ExtraUnit
 import com.aryankinha.until.data.WidgetStore
+import com.aryankinha.until.domain.sortForDisplay
+import com.aryankinha.until.domain.today
 import java.time.ZonedDateTime
 
 /**
@@ -74,7 +76,10 @@ object WidgetScheduler {
         return settings
             .asSequence()
             .filter { ExtraUnit.SECONDS in it.extras }
-            .mapNotNull { widget -> widget.countdownId?.let(store::find) }
+            .mapNotNull { widget ->
+                widget.countdownId?.let(store::find)
+                    ?: sortForDisplay(store.countdowns.value, today()).firstOrNull()
+            }
             .filter { countdown -> !countdown.date.isBefore(now.toLocalDate()) }
             .mapNotNull { countdown -> countdown.time }
             .map { time ->

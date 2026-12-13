@@ -51,6 +51,10 @@
         </receiver>
 
         <receiver
+            android:name=".widget.PinResultReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".widget.BootReceiver"
             android:exported="false">
             <intent-filter>

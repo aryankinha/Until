@@ -15,7 +15,11 @@ class WidgetStore(context: Context) {
             val o = JSONObject(raw).optJSONObject(id.toString()) ?: return WidgetSettings()
             WidgetSettings(
                 countdownId = o.optString("countdown").takeIf { it.isNotBlank() && it != "null" },
-                background = WidgetBackground.from(o.optString("background")),
+                background = if (o.has("background")) {
+                    WidgetBackground.from(o.optString("background"))
+                } else {
+                    WidgetBackground.FROST
+                },
                 align = WidgetAlign.from(o.optString("align")),
                 scale = WidgetScale.from(o.optString("scale")),
                 colorKey = o.optString("color", "auto"),
@@ -63,6 +67,10 @@ class WidgetStore(context: Context) {
     }
 
     fun ids(): Set<Int> = readAll().keys().asSequence().mapNotNull { it.toIntOrNull() }.toSet()
+
+    /** How many placed widgets point at this countdown. */
+    fun countBoundTo(countdownId: String): Int =
+        ids().count { get(it).countdownId == countdownId }
 
     /** The countdown chosen in the app when the user asked to pin a widget. */
     data class PendingPin(val countdownId: String?)

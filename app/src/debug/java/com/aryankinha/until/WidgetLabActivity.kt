@@ -119,7 +119,7 @@ private fun WidgetLab() {
                             align = WidgetAlign.START,
                             scale = WidgetScale.MEDIUM,
                         ),
-                        widthDp = 110, heightDp = 40, caption = "2×1",
+                        widthDp = 130, heightDp = 102, caption = "2×1",
                     )
                     LabWidget(
                         settings = WidgetSettings(
@@ -128,7 +128,7 @@ private fun WidgetLab() {
                             align = WidgetAlign.START,
                             scale = WidgetScale.MEDIUM,
                         ),
-                        widthDp = 110, heightDp = 110, caption = "2×2",
+                        widthDp = 130, heightDp = 220, caption = "2×2",
                     )
                 }
                 Spacer(Modifier.height(18.dp))
@@ -139,7 +139,7 @@ private fun WidgetLab() {
                         align = WidgetAlign.START,
                         scale = WidgetScale.MEDIUM,
                     ),
-                    widthDp = 250, heightDp = 110, caption = "4×2",
+                    widthDp = 360, heightDp = 220, caption = "4×2",
                 )
                 Spacer(Modifier.height(18.dp))
                 LabWidget(
@@ -149,7 +149,7 @@ private fun WidgetLab() {
                         align = WidgetAlign.START,
                         scale = WidgetScale.MEDIUM,
                     ),
-                    widthDp = 250, heightDp = 250, caption = "4×4",
+                    widthDp = 360, heightDp = 455, caption = "4×4",
                 )
                 Spacer(Modifier.height(38.dp))
             }
@@ -167,7 +167,7 @@ private fun WidgetLab() {
                         align = WidgetAlign.CENTER,
                         scale = WidgetScale.MEDIUM,
                     ),
-                    widthDp = 110, heightDp = 110, caption = "2×2 center",
+                    widthDp = 130, heightDp = 220, caption = "2×2 center",
                 )
                 LabWidget(
                     settings = WidgetSettings(
@@ -176,7 +176,7 @@ private fun WidgetLab() {
                         align = WidgetAlign.END,
                         scale = WidgetScale.LARGE,
                     ),
-                    widthDp = 110, heightDp = 110, caption = "2×2 right L",
+                    widthDp = 130, heightDp = 220, caption = "2×2 right L",
                 )
             }
             Spacer(Modifier.height(24.dp))

@@ -1,5 +1,6 @@
 package com.aryankinha.until
 
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
@@ -14,6 +15,7 @@ import androidx.compose.runtime.setValue
 import com.aryankinha.until.ui.UntilApp
 import com.aryankinha.until.ui.theme.UntilTheme
 import com.aryankinha.until.widget.CountdownWidgetProvider
+import com.aryankinha.until.widget.PinResultReceiver
 import com.aryankinha.until.widget.WidgetRenderer
 import com.aryankinha.until.widget.WidgetScheduler
 import com.aryankinha.until.data.WidgetBackground
@@ -69,15 +71,24 @@ class MainActivity : ComponentActivity() {
                     countdownId = countdownId,
                     background = WidgetBackground.FROST,
                 )
+                val previewWidth = (resources.configuration.screenWidthDp - 48)
+                    .coerceIn(200, 360)
                 putParcelable(
                     AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,
-                    WidgetRenderer.build(this@MainActivity, previewSettings, 250, 110, 0),
+                    WidgetRenderer.build(this@MainActivity, previewSettings, previewWidth, 220, 0),
                 )
             }
+            val success = PendingIntent.getBroadcast(
+                this,
+                4302,
+                Intent(this, PinResultReceiver::class.java)
+                    .setAction(PinResultReceiver.ACTION_PINNED),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
             manager.requestPinAppWidget(
                 ComponentName(this, CountdownWidgetProvider::class.java),
                 extras,
-                null,
+                success,
             )
         } else {
             Toast.makeText(

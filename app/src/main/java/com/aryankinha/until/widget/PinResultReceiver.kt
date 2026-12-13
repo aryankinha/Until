@@ -1,0 +1,22 @@
+package com.aryankinha.until.widget
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
+
+/** The launcher calls this only after it has actually placed the pinned widget. */
+class PinResultReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != ACTION_PINNED) return
+        Toast.makeText(
+            context,
+            "Widget added. Long-press it to change settings.",
+            Toast.LENGTH_LONG,
+        ).show()
+    }
+
+    companion object {
+        const val ACTION_PINNED = "com.aryankinha.until.widget.PINNED"
+    }
+}

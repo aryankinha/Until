@@ -22,7 +22,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aryankinha.until.data.AppRepository
 import com.aryankinha.until.domain.sortForDisplay
@@ -65,6 +67,7 @@ fun UntilApp(
 ) {
     val colors = LocalUntilColors.current
     val context = LocalContext.current
+    val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
     val repository = remember { AppRepository(context) }
     val countdowns by repository.countdowns.collectAsStateWithLifecycle()
     val today = rememberToday()
@@ -105,10 +108,10 @@ fun UntilApp(
                 transitionSpec = {
                     val forward = targetState.depth > initialState.depth
                     val enter = slideInHorizontally(animationSpec = tween(320)) { width ->
-                        if (forward) width / 10 else -width / 10
+                        direction * (if (forward) width / 10 else -width / 10)
                     } + fadeIn(tween(240))
                     val exit = slideOutHorizontally(animationSpec = tween(320)) { width ->
-                        if (forward) -width / 14 else width / 14
+                        direction * (if (forward) -width / 14 else width / 14)
                     } + fadeOut(tween(180))
                     enter togetherWith exit
                 },
