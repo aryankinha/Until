@@ -600,17 +600,14 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 | P1 (release) | GitHub v1.2.1 release assets predate the design pass | Re-upload current AAB/APK |
 | P1 (release) | Play screenshots predate the design pass | Recapture home/config/widget |
 | P1 (release) | Phone still on debug-signed 1.2 | Uninstall before Play; accept data loss/backup |
-| P2 | 2×1 exact count-only / 40–56 dp steps not implemented | Needs launcher matrix |
-| P2 | Pin sheet preview is 250×110, placed widget is current size | Use actual preview or label the difference |
-| P2 | Delete dialog does not name the widgets it blanks | Add bound-widget count + rebind action |
 | P2 | Placement can show no selected option after a resize | Normalize/write back on bucket change |
 | P2 | Tall resizes (2×4) fall into the square layout | Add a tall bucket |
 | P2 | Config preview stage uses a gradient, not a flat stage | Align with design system |
 | P2 | ~50 hardcoded strings; date order not localized | Extract + localized skeletons (deferred) |
-| P2 | 58 dp config rows / 56 dp top bar can crowd at 2.0 on 320 dp | Deferred; use `heightIn`/wrap |
+| P2 | Config rows/top bar can crowd at 2.0 on 320 dp | Deferred; use `heightIn`/wrap |
+| P2 | RTL: chevron/push and Start/End labels fixed; strings/date formatting remain English/LTR | Extract strings + localized dates |
 | P2 | Edit auto-focus can steal TalkBack focus on first launch | Gate auto-focus on accessibility/touch mode |
 | P2 | Selected-day 10% tint is low contrast on its own | Add a ring or rely on numeral accent consciously |
-| P2 | RTL is declared but not implemented | Mirror chevron/push; Start/End labels |
 | P2 | Calendar cells 44 dp / ~39 dp at 320 dp | 48 dp at ≥360; documented exception |
 | P2 | Extras “Months” no smaller-extra rule | Deferred product decision |
 | P3 | No baseline profile, no minify, no benchmark | Add profile + R8 after QA |
@@ -625,11 +622,11 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 
 ### Highest value
 
-1. **Post-date states.** `Today` (accent, no number), `1 day since` (count-up), quiet archive; home “Past” section. The category’s biggest unclaimed surface.
-2. **Pin-and-confirm.** True-size preview, `requestPinAppWidget`, “Placed” confirmation, rebind fallback.
-3. **Presets above the config form.** Number only / number + label / number + date; keep “More options”.
-4. **Delete dialog that names bound widgets** and offers “Choose event”.
-5. **Exact responsive numeral clamp** + 2×1 count-only variant.
+1. **Date kinds** — Since / Every year / memorial, with a safe rollover sequence.
+2. **Export/import** — SAF JSON; local-first needs a trust exit.
+3. **Localization and RTL** — strings, plurals, localized date skeletons, calendar 48 dp.
+4. **Widget platform** — tall bucket, `SizeF` map, generated `setWidgetPreview`, complete resize metadata.
+5. **CI and instrumentation** — Compose UI tests, screenshot regression, baseline profile, R8.
 
 ### Then
 
