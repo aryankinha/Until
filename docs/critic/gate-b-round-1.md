@@ -1,0 +1,36 @@
+# Gate B — build review, round 1
+
+Critic: `until-critic` brief, run as built-in `general` with `opencode-go/glm-5.3` (different from the builder model). Read-only; only untracked screenshots under `artifacts/critic/`.
+
+Commit reviewed: `eaa1826` (version 1.3.0, versionCode 5).
+
+```
+SCORE: 9.0/10
+DIMENSIONS:
+- Product: 2/2 — All five selected features are real, shipped, and independently reproduced: Today/since/PAST (01-home-today OCR: "Today" + "PAST" + "3 d since"; widget TODAY live), presets, pin preview+toast, delete warning ("1 widget will ask you to choose another countdown"), 2×1/2×2. Every spec in docs/features/ cites research evidence (GAP-1/2, ST-2, P1.1/P1.2/P1.5); selection formula and deferred/rejected reasoning are documented.
+- Design: 2/2 — Baseline/after discipline is genuine (16 vs 38 valid PNGs, viewed via OCR + pixel-diff: 1.4–6.4% delta on same-name screens, consistent with added test events). New elements (presets row, PAST label, Today hero, 48dp preset cards) reuse existing tokens: eyebrow caps, 1dp underlines, quiet press states, no new containers. Pre-existing deviations (gradient config stage) stay honestly tracked as P2.
+- Correctness: 2/2 — Full gate reproduced twice: at 0d672e7 and re-run at eaa1826, `assembleDebug testDebugUnitTest lintDebug bundleRelease` → BUILD SUCCESSFUL; forced `testDebugUnitTest --rerun` → 13/13 (10 Days, 2 preset, 1 geometry), 0 failures; lint 0 errors / 4 benign UnusedAttribute warnings. DST, month boundaries, timed-today, weeks/months floor, and sort order all unit-tested. Stores are migration-safe: WidgetStore schema byte-identical to 1.2.1, per-row runCatching tolerance, Frost default for missing background key. The one bug I found (2×1 config classified by `size.second < 90`, offering rows a compact widget can't show) was fixed at eaa1826 via WidgetGeometry.kindFor and verified live.
+- Widget: 2/2 — Robust and battery-safe: updatePeriodMillis=0, inexact allow-while-idle midnight alarm, minute cadence only when MINUTES is chosen, live seconds via Chronometer (no per-second RemoteViews), seconds rebase capped at midnight with auto-bound fallback, self-healing renders on resume/date/time/timezone/boot. Verified live on a HEAD build: lab renders at 130×102 / 130×220 (incl. date+time two-line wrap) / 360×220 / 360×455, real config on placed widget id 9, and both QA widgets alive on launcher page 2 with settings surviving reinstall. PinResultReceiver/BootReceiver non-exported; deleted-countdown widgets show "TAP TO CHOOSE" (light+dark), no silent retargeting.
+- Accessibility: 0.5/1 — Strong: 48dp targets everywhere incl. new preset/extras controls, extras stateDescription with cap, presets got stateDescription/contentDescription at eaa1826, single-announcement widget with today/since spoken description, 2.0× (09/10/11 -2x shots verified, detail hero 1.3/1.8 steps), 320 dp (real 840×1920 shots), dark incl. v31 system corners. But: ~50 hardcoded English strings, calendar/config chevrons don't mirror in RTL (only BackButton does), alignment labels are literal "Left/Center/Right", EditScreen focus-steal — all disclosed.
+- Docs: 0.5/1 — Deep and mostly current: report synced at eaa1826 (test count corrected 8→13, fixed-feature rows cleared, honest P1/P2 tables), run state accurate, complete Play bundle (data safety "No data collected" matches code, listing, release notes, signing), no push (main ahead 9), artifacts verified as eaa1826 by identical classes.dex CRC. But: the "Start/End labels" quality-prerequisite claim is loose (labels remain Left/Center/Right; only the enum/gravity semantics are Start/End), doc-drift.md is frozen at 1.2.1, and 00-selection.md still lists "calendar 48 at ≥360" as a prerequisite while the report tracks it as a P2 known issue. Play screenshots predate 1.3.0 (disclosed).
+BLOCKING ISSUES:
+1. None — no hard caps triggered: build/tests/lint pass and were re-run at the new HEAD; no new permissions or network (aapt2 + AAB manifest strings: RECEIVE_BOOT_COMPLETED only, 0 INTERNET matches); widget/settings/countdown storage unchanged from 1.2.1 and settings survived a live reinstall; every feature has cited evidence plus reproduced screenshots; every concrete verification claim in the changelog was reproduced.
+NON-BLOCKING ISSUES:
+1. RTL polish gaps — Chevron (MonthCalendar.kt:289) and MiniChevron (WidgetConfigActivity.kt:826) don't mirror in RTL while BackButton does, and alignment labels are literal "Left/Center/Right" (WidgetConfigActivity.kt:544-546) while docs/UNTIL-SYSTEM-REPORT.md:611 claims "Start/End labels fixed" — mirror with LocalLayoutDirection like BackButton, and correct that docs line.
+2. Pending-pin TTL edge — a canceled pin sheet leaves the pending countdown for 120 s (WidgetStore.kt:88); a launcher-added unconfigured widget in that window silently adopts it (WidgetRenderer.applyPendingPin) — clear on sheet dismiss or bind only via the success callback.
+3. Docs nits — doc-drift.md header still says 1.2.1/c68cf97; 00-selection.md:36 vs the report disagree on "calendar 48 at ≥360" — refresh both at eaa1826.
+4. Test depth — WidgetGeometryTest covers 5 happy-path sizes, no boundaries (h=90, w=200, h=150); no renderer/config instrumentation — add boundary asserts; CI/UI tests already roadmapped.
+5. Tall resizes (2×4) fall into the square composition (WidgetGeometry.kindFor has no tall bucket) — disclosed P2; roadmapped.
+6. Play store screenshots in play/screenshots predate 1.3.0 — refresh before upload, as the checklist itself requires.
+VERDICT: PASS
+```
+
+## Verification trail
+
+- **Build (twice):** `./gradlew assembleDebug testDebugUnitTest lintDebug bundleRelease` → BUILD SUCCESSFUL at `0d672e7` and again at `eaa1826`; `testDebugUnitTest --rerun` → 13/13, 0 failures; lint 0 errors.
+- **Artifacts:** `aapt2 dump badging` → versionCode 5 / 1.3.0 / targetSdk 36; `zipalign -c -P 16 4` PASS; `apksigner verify` PASS (release cert, not debug-signed); root APK `classes.dex` CRC identical to a fresh `eaa1826` build; AAB strings contain no `INTERNET`. Manifest receivers: provider `exported=true` (required), `PinResultReceiver`/`BootReceiver` `exported=false`; the only manifest delta vs 1.2.1 is the non-exported `PinResultReceiver`.
+- **Live reproduction:** installed a HEAD build on the running emulator, drove the widget lab at 130×102 / 130×220 / 360×220 / 360×455, opened the real config for placed widget id 9, and found both QA widgets rendering on the launcher with settings intact after reinstall. Captures: `artifacts/critic/lab-1..5`, `config-live-id9`, `launcher-page2`.
+- **Evidence review:** all 48 baseline/after PNGs valid; OCR confirmed the claimed content of every key shot (Today/PAST, presets row, delete warning with count, pin preview + toast + placed widget, 2.0×, 320 dp, empty states); pixel-diff baseline↔after small (1.4–6.4%).
+- **The one mid-review fix:** `eaa1826`'s `compactWidget = WidgetGeometry.kindFor(...)` change is a genuine 2×1 config bug fix — at `0d672e7` the config offered Details/Extras for a 130×102 widget that renders them nowhere.
+
+The app at HEAD is shippable for its en-US scope; the residual work (RTL strings/chevrons, tall bucket, Play screenshot refresh, closed-test process) is disclosed in its own docs and does not gate the build.

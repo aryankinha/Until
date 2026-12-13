@@ -18,7 +18,7 @@ The 1.3.0 build adds the features selected by the six-agent research pass:
 - **Quality prerequisites:** 2×2 footer fixed, extras `stateDescription` includes the cap, tone swatches 48 dp, corrupt rows skip individually, missing widget background defaults to Frost, seconds rebase resolves an auto-bound widget, XML type placeholders raised, 2.0× detail hero steps, RTL chevron/push, Start/End alignment labels, and pin binding only after the launcher's success callback, with a launcher-compatible fallback and boundary tests.
 - **Docs/release:** 1.3.0 (5) AAB/APK; Play listing/release notes updated; screenshots refreshed from the 1.3.0 build.
 
-Gate A (plan) scored **8.0/10 PASS**; Gate B (build) is recorded in `docs/critic/`.
+Gate A (plan) scored **8.0/10 PASS**. Gate B (build) scored **9.5/10 PASS** after a launcher-compatibility correction to pin binding; both scorecards and the failed delta are in `docs/critic/`.
 
 This is the whole-system report: product, UI, design system, widget runtime, data, scheduling, privacy, accessibility, performance, build/release, Play readiness, testing, known issues, and the next roadmap. It is based on the code at the commit above, the audit reports in `docs/audit/`, and hands-on verification on the Pixel 8 API 36 emulator.
 
