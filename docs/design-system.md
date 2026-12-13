@@ -256,4 +256,4 @@ The system above is the target. This pass implemented the highest-impact parts a
 - **Pin:** current-size preview (min(screen−48, 360) × 220) and a placed confirmation Toast via a non-exported receiver.
 - **Delete:** names the number of bound widgets in the confirmation.
 - **2×1 / 2×2:** 2×1 is count-only (title/date hidden) with a 24/36 dp numeral by height; 2×2 date+time is two 11 dp lines.
-- **Quality:** extras cap in `stateDescription`; swatches 48 dp; corrupt-row tolerance; Frost default for old widgets; seconds rebase fallback; XML type floor 11; 2.0× detail hero steps; RTL chevron/push; Start/End alignment labels; pin binds only the confirmed widget ID.
+- **Quality:** extras cap in `stateDescription`; swatches 48 dp; corrupt-row tolerance; Frost default for old widgets; seconds rebase fallback; XML type floor 11; 2.0× detail hero steps; RTL chevron/push; Start/End alignment labels; pin binds only after the success callback: exact ID when supplied, otherwise the newest unconfigured widget.

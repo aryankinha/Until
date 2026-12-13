@@ -12,10 +12,10 @@ The 1.3.0 build adds the features selected by the six-agent research pass:
 
 - **Post-date states:** home and widget read `Today` on the day; after it, `N d since`; a `PAST` section separates history. No automatic deletion, no schema change.
 - **Widget presets:** `START WITH` Number / Label / Date above the existing live preview; pure settings mapping.
-- **Pin flow:** the sheet previews the current-size card (not 250×110); a success callback shows “Widget added” only after the launcher places it.
+- **Pin flow:** the sheet previews the current-size card (not 250×110); a success callback shows “Widget added” only after the launcher places it. Binding uses the callback's `EXTRA_APPWIDGET_ID` when present; Pixel launchers omit it, so the confirmed callback binds the newest unconfigured widget once, and a cancelled sheet never binds.
 - **Delete binding warning:** the dialog names how many placed widgets will ask for another countdown.
 - **2×1 count-only + 2×2 date/time:** the short strip hides title/date and fills with the count; the 2×2 date/time wraps to two 11 dp lines.
-- **Quality prerequisites:** 2×2 footer fixed, extras `stateDescription` includes the cap, tone swatches 48 dp, corrupt rows skip individually, missing widget background defaults to Frost, seconds rebase resolves an auto-bound widget, XML type placeholders raised, 2.0× detail hero steps, RTL chevron/push, Start/End alignment labels, and pin binding only after the launcher's success callback (with boundary tests).
+- **Quality prerequisites:** 2×2 footer fixed, extras `stateDescription` includes the cap, tone swatches 48 dp, corrupt rows skip individually, missing widget background defaults to Frost, seconds rebase resolves an auto-bound widget, XML type placeholders raised, 2.0× detail hero steps, RTL chevron/push, Start/End alignment labels, and pin binding only after the launcher's success callback, with a launcher-compatible fallback and boundary tests.
 - **Docs/release:** 1.3.0 (5) AAB/APK; Play listing/release notes updated; screenshots refreshed from the 1.3.0 build.
 
 Gate A (plan) scored **8.0/10 PASS**; Gate B (build) is recorded in `docs/critic/`.

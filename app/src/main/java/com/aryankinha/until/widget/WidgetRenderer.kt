@@ -59,9 +59,28 @@ object WidgetRenderer {
         )
         if (ids.isEmpty()) return
         val store = WidgetStore(context)
+        applyConfirmedPin(context, store, ids)
         ids.forEach { id ->
             manager.updateAppWidget(id, build(context, id, store.get(id)))
         }
+    }
+
+    /**
+     * Some launchers call the pin success callback without the new widget ID
+     * (Pixel launcher does). The callback is still the confirmation signal:
+     * bind the newest unconfigured widget once, and never a widget placed after
+     * a cancelled sheet.
+     */
+    private fun applyConfirmedPin(context: Context, store: WidgetStore, ids: IntArray) {
+        val pending = store.peekPendingPin() ?: return
+        if (!pending.confirmed) return
+        val configured = store.ids()
+        val freshId = ids.filterNot { configured.contains(it) }.maxOrNull() ?: return
+        val preset = pending.countdownId
+            ?: sortForDisplay(CountdownStore(context).countdowns.value, today())
+                .firstOrNull()?.id
+        store.save(freshId, WidgetSettings(countdownId = preset))
+        store.clearPendingPin()
     }
 
     /**
@@ -70,15 +89,21 @@ object WidgetRenderer {
      * never retarget an unrelated widget placed a moment later.
      */
     fun bindPinned(context: Context, appWidgetId: Int) {
-        if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) return
         val store = WidgetStore(context)
         val pending = store.peekPendingPin() ?: return
-        val preset = pending.countdownId
-            ?: sortForDisplay(CountdownStore(context).countdowns.value, today())
-                .firstOrNull()?.id
-        store.save(appWidgetId, WidgetSettings(countdownId = preset))
-        store.clearPendingPin()
-        update(context, appWidgetId)
+        if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+            val preset = pending.countdownId
+                ?: sortForDisplay(CountdownStore(context).countdowns.value, today())
+                    .firstOrNull()?.id
+            store.save(appWidgetId, WidgetSettings(countdownId = preset))
+            store.clearPendingPin()
+            update(context, appWidgetId)
+            return
+        }
+        // Reference launchers may omit EXTRA_APPWIDGET_ID. Treat the callback
+        // as confirmation and let the next update bind one fresh widget.
+        store.confirmPendingPin()
+        updateAll(context)
     }
 
     fun update(context: Context, appWidgetId: Int) {

@@ -6,7 +6,7 @@ December 2026. Version 1.3.0 (5). This section supersedes the 1.2.1 section belo
 
 - **Post-date states** — home/detail/widget `Today`, then `N days since`, and a `PAST` section. No schema change, no auto-delete. Timed Hours/Minutes keep counting to the event time; affixes are hidden with Today. Evidence: `docs/research/04-ux-behavior.md`, `01-competitors.md`, competitive GAP-2.
 - **Widget presets** — `START WITH` Number / Label / Date above the existing form; pure settings mapping, preview updates live. Evidence: `01/04`, competitive ST-2.
-- **Pin flow** — current-size preview (not 250×110) and a placed confirmation Toast from a non-exported receiver; the countdown binds only the widget ID the launcher confirms, so a cancelled sheet cannot retarget a later widget. Evidence: `03`/`06`, competitive GAP-1.
+- **Pin flow** — current-size preview (not 250×110) and a placed confirmation Toast from a non-exported receiver; the countdown binds the exact widget ID when the launcher supplies it; Pixel launchers omit the extra, so the confirmed callback binds the newest unconfigured widget once. A cancelled sheet never binds. Evidence: `03`/`06`, competitive GAP-1.
 - **Delete binding warning** — the confirmation names how many placed widgets will ask for another countdown. Evidence: `06` P1.1, `ux-flows`.
 - **2×1 count-only + 2×2 date/time** — the short strip hides title/date; 2×2 date/time wraps to two 11 dp lines. Evidence: `03`, `06`.
 - **Quality prerequisites** — extras cap in `stateDescription`, 48 dp swatches, corrupt-row tolerance, Frost default for old widgets, seconds rebase fallback, XML 11 dp floor, 2.0× detail hero steps, RTL chevron/push, Start/End alignment labels, and confirmed-pin binding.

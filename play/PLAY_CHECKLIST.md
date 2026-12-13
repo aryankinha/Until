@@ -13,7 +13,7 @@
 - [x] Listing copy: `play/listing.md`
 - [x] Data safety answers: `play/data-safety.md`
 - [x] Content rating answers: `play/content-rating.md`
-- [x] Release notes: `play/release-notes-4.txt`
+- [x] Release notes: `play/release-notes-5.txt`
 
 ## Still needs your account
 

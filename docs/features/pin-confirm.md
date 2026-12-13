@@ -14,6 +14,7 @@ As someone placing a widget, I want the preview to match the placed card and a c
 
 - Tap “Add home screen widget” → system pin sheet with a current-size preview.
 - Add → success callback → Toast “Widget added. Long-press it to change settings.”
+- Bind the callback's widget ID when supplied; Pixel launchers omit it, so a confirmed callback may bind the newest unconfigured widget once. A cancelled sheet must never bind.
 - Cancel/unsupported → existing fallback / no confirmation.
 - No custom sheet, no notification.
 

@@ -73,11 +73,21 @@ class WidgetStore(context: Context) {
         ids().count { get(it).countdownId == countdownId }
 
     /** The countdown chosen in the app when the user asked to pin a widget. */
-    data class PendingPin(val countdownId: String?)
+    data class PendingPin(val countdownId: String?, val confirmed: Boolean = false)
 
     fun setPendingPin(countdownId: String?) {
         prefs.edit()
             .putString(KEY_PENDING_PIN, countdownId ?: "")
+            .putLong(KEY_PENDING_PIN_AT, System.currentTimeMillis())
+            .putBoolean(KEY_PENDING_PIN_CONFIRMED, false)
+            .apply()
+    }
+
+    /** The launcher confirmed placement; allow one fresh widget to bind. */
+    fun confirmPendingPin() {
+        if (!prefs.contains(KEY_PENDING_PIN)) return
+        prefs.edit()
+            .putBoolean(KEY_PENDING_PIN_CONFIRMED, true)
             .putLong(KEY_PENDING_PIN_AT, System.currentTimeMillis())
             .apply()
     }
@@ -90,11 +100,18 @@ class WidgetStore(context: Context) {
             return null
         }
         val raw = prefs.getString(KEY_PENDING_PIN, "") ?: ""
-        return PendingPin(raw.ifBlank { null })
+        return PendingPin(
+            raw.ifBlank { null },
+            prefs.getBoolean(KEY_PENDING_PIN_CONFIRMED, false),
+        )
     }
 
     fun clearPendingPin() {
-        prefs.edit().remove(KEY_PENDING_PIN).remove(KEY_PENDING_PIN_AT).apply()
+        prefs.edit()
+            .remove(KEY_PENDING_PIN)
+            .remove(KEY_PENDING_PIN_AT)
+            .remove(KEY_PENDING_PIN_CONFIRMED)
+            .apply()
     }
 
     private fun readAll(): JSONObject {
@@ -107,6 +124,7 @@ class WidgetStore(context: Context) {
         private const val KEY_WIDGETS = "widgets"
         private const val KEY_PENDING_PIN = "pending_pin"
         private const val KEY_PENDING_PIN_AT = "pending_pin_at"
+        private const val KEY_PENDING_PIN_CONFIRMED = "pending_pin_confirmed"
         private const val PENDING_PIN_TTL_MS = 120_000L
     }
 }

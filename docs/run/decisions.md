@@ -14,3 +14,4 @@
 - Transparent widget background keeps its meaning; add a config warning rather than a scrim. Corrupt-row tolerance, Frost-on-missing-key, and seconds rebase for auto-bound widgets are correctness prerequisites.
 
 - Gate B round 1: **9.0/10 PASS**. Addressed non-blocking items: mirrored month/mini chevrons and Start/End labels, confirmed-pin binding via `EXTRA_APPWIDGET_ID` (no TTL race), component geometry boundary tests, and doc-drift/selection/report corrections. Play screenshot refresh remains owner-side.
+- Gate B delta re-check at `948a2f0`: **5/10 FAIL** (hard cap). The exact-ID-only binding assumed `EXTRA_APPWIDGET_ID`, which Pixel launcher omits; pinning End Game placed Today Event. Fixed by treating the success callback as confirmation and binding the newest unconfigured widget once on the next update, with the exact-ID path retained. Live re-test bound End Game; docs softened to the launcher-dependent contract.
