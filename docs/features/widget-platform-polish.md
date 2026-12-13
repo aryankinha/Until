@@ -27,11 +27,11 @@ As someone using a narrow widget, I want the count to fill the strip, not a titl
 | Surface | Default | Empty | Past/Today | Dark | 2.0× |
 |---|---|---|---|---|---|
 | 2×1 | count + d, no title/date | TAP TO CHOOSE (compact) | count + since/Today | same | floor 11, no clip |
-| 2×2 | title + count + date/time (2 lines) | TAP TO CHOOSE | Today/since | same | 11 dp, wraps |
+| 2×2 | title + count + date/time (two lines at 11 dp runtime; XML placeholder 11 sp) | TAP TO CHOOSE | Today/since | same | 11 dp, wraps |
 | 4×2/4×4 | unchanged | unchanged | feature 1 states | unchanged | unchanged |
 
 - 2×1 value base 36 (responsive 1.0) instead of 18; suffix 11–14. 3 digits + suffix must fit content width; clamp.
-- `kindFor`: compact when `w < 200 && h < 150`; square when `w < 200` (2×2/2×4); wide/large unchanged. This makes a real 2×1 compact; a 2×4 remains square for now.
+- `kindFor`: compact when `w < 200 && h < 150`; square when `w < 200` (2×2/2×4); wide/large unchanged. This makes a real 2×1 compact; a 2×4 remains square for now. The 130×102 estimate traces to `docs/audit/03-android.md` §1 (5×4 grid), not the Android platform report.
 - 2×2 date: `layout_width=match_parent`, `maxLines=2`, `ellipsize=end`, 11 sp; `formatWidgetDetails(shortDate=true)` unchanged.
 
 ## 5. Data and migration

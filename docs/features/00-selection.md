@@ -8,7 +8,7 @@ Formula: `(user value × evidence strength) / (effort × identity risk)`, each 1
 | Delete dialog names bound widgets | 4 | 5 | 1 | 1 | **20** | Selected |
 | Widget presets (Number / Label / Date) | 4 | 4 | 2 | 1 | **8** | Selected |
 | Pin true-size preview + placed confirmation | 4 | 5 | 3 | 1 | **6.67** | Selected |
-| Widget platform polish: 2×1 count-only, tall, generated preview | 3 | 4 | 3 | 1 | **4** | Selected (one feature) |
+| Widget platform polish: 2×1 count-only + 2×2 date/time | 3 | 4 | 2 | 1 | **6** | Selected |
 | Date kinds Since / Every year | 5 | 5 | 4 | 3 | 2.08 | Deferred |
 | Quiet archive flag | 4 | 5 | 2 | 2 | 5 | Merged into PAST (no flag) |
 | Export/import (SAF JSON) | 4 | 5 | 3 | 2 | 3.33 | Deferred |
@@ -28,6 +28,8 @@ Formula: `(user value × evidence strength) / (effort × identity risk)`, each 1
 3. `docs/features/widget-presets.md`
 4. `docs/features/pin-confirm.md`
 5. `docs/features/widget-platform-polish.md`
+
+Tall buckets, `SizeF` maps, and `setWidgetPreview` are deferred (API 35 + launcher matrix).
 
 ## Quality prerequisites
 

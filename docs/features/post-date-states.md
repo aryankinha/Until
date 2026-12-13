@@ -37,8 +37,14 @@ As someone whose event is today, I want the app and widget to say **Today**, and
 | 4×4 | title/count/date/extras | TAP TO CHOOSE | `TODAY` + date | `N d since` | 3 extras hidden | same | 13 dp |
 
 - Copy: `Today`, `1 day since`, `N days since`, `PAST` (uppercase eyebrow).
-- Type: `Today` uses `heroTitle` 56/64 for detail; widget value uses a smaller `TODAY` fit; past uses the normal numeral + suffix.
+- Type: `Today` uses `heroNumber.copy(fontSize = 56.sp, lineHeight = 64.sp)` in detail; widget value uses a smaller `TODAY` fit; past uses the normal numeral + suffix.
 - Color: `Today` uses ink; the date/suffix remain muted; no accent added. Past is secondary, not a warning color.
+
+## 4b. Timed events and affixes
+
+- `TODAY` replaces the hero only when the displayed amount is 0. A Hours/Minutes widget with an 18:00 event at 09:00 still counts `9 h`; the word appears only when the time-of-day residual is 0 (or the event has no time and the civil date is today).
+- When Today is active, prefix/suffix/affix are hidden; the title/date remain. `D–`/`In`/unit do not sit beside the word.
+- Past timed units keep the normal suffix (`9 h since`), not `TODAY`.
 
 ## 5. Data and migration
 

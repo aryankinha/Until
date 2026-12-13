@@ -32,7 +32,7 @@ Emulator: Pixel 8 API 36, 1080×2400, 420 dpi. Phone: OnePlus CPH2585 (do not mo
 
 ## Skills
 
-Load the relevant skill with the `skill` tool BEFORE touching code.
+Load the relevant skill with the `skill` tool BEFORE touching code. If the skill tool is unavailable or errors in a long-running session, read `.opencode/skills/<id>/SKILL.md` directly and say which file you loaded.
 
 - `until-design-system` — tokens, principles, UI pass/fail checklist.
 - `apple-widget-rulebook` — Apple HIG/WidgetKit rules with portability notes.

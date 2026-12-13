@@ -34,7 +34,7 @@ Inputs: `01-competitors.md`, `02-apple-design.md`, `03-android-platform.md`, `04
 | Delete dialog names bound widgets | 4 | 5 | 1 | 1 | 20 | **Selected** |
 | Widget presets (Number / Label / Date) | 4 | 4 | 2 | 1 | 8 | **Selected** |
 | Pin true-size preview + placed confirmation | 4 | 5 | 3 | 1 | 6.67 | **Selected** |
-| Widget platform polish: 2×1 count-only, tall bucket, generated preview | 3 | 4 | 3 | 1 | 4 | **Selected (one feature)** |
+| Widget platform polish: 2×1 count-only + 2×2 date/time | 3 | 4 | 2 | 1 | 6 | **Selected** |
 | Date kinds: Since / Every year | 5 | 5 | 4 | 3 | 2.08 | Deferred (model + rollover; larger than this run) |
 | Quiet archive with archived flag | 4 | 5 | 2 | 2 | 5 | Merged into Today/PAST without a new flag |
 | Export/import (SAF JSON) | 4 | 5 | 3 | 2 | 3.33 | Deferred (trust win; next run) |
@@ -53,7 +53,7 @@ Inputs: `01-competitors.md`, `02-apple-design.md`, `03-android-platform.md`, `04
 2. **Delete names bound widgets** — count bound widgets in the confirmation; widgets remain recoverable via config.
 3. **Widget presets** — Number / Label / Date above the existing form; pure settings mapping.
 4. **Pin true-size preview + confirmation** — current-size RemoteViews preview; success callback + Toast; no custom sheet.
-5. **Widget platform polish** — 2×1 count-only / tall bucket (as far as the launcher matrix supports), generated preview (`setWidgetPreview`, API 35+ guarded), and the 2×2 date-time fix.
+5. **Widget platform polish** — 2×1 count-only and the 2×2 date-time fix. Tall buckets, `SizeF` maps, and `setWidgetPreview` are deferred: API 35 validation and a real launcher matrix are needed; they are not safe to claim from this run.
 
 ## 5. Rejected / deferred with reasons
 
@@ -61,7 +61,12 @@ Inputs: `01-competitors.md`, `02-apple-design.md`, `03-android-platform.md`, `04
 - **Quiet archive flag:** the PAST section gives the quiet archive without a migration; a persisted archive can wait.
 - **Export/import:** high value, no permission, but a new file surface + format tests. Next run.
 - **Quick-add, multi-day, grouping, milestones, share:** lower score or identity risk; keep out.
-- **Owner decisions:** none required by the selected set. If date kinds or export are requested, log in `needs-user-decision.md` only if they would add a permission/network; they do not.
+- **Tall bucket / `SizeF` map / `setWidgetPreview`:** deferred; needs API 35 validation and real launcher evidence.
+- **Transparent widget contrast:** not solved by the renderer because “None” must remain transparent; add an explicit config warning (prerequisite), do not fake a scrim.
+- **Resize placement normalization:** deferred; document the current remap (Right/Corner) rather than adding write-back now.
+- **Details hint / months-extras ranking:** deferred; copy/product decisions, not blockers.
+- **Corrupt-row tolerance / background default / seconds rebase:** fix as small correctness prerequisites; one bad row must not wipe the list, missing background must default Frost, and an auto-bound seconds widget must still rebase.
+- **Owner decisions:** none required for the selected set. Today uses the word, not a numeral; recorded in `docs/run/decisions.md`.
 
 ## 6. Quality prerequisites (must fix during implementation)
 
@@ -72,6 +77,8 @@ From `05`/`06`, before or with the features:
 - Swatches 44→48 dp; calendar 44→48 at ≥360 dp, documented 320 exception.
 - Widget font units: standardize on dp (hero + extras + clock + empty) or sp with a safe clamp; no mixed 200% overflow.
 - RTL: back chevron/push/labels; strings extraction and localized date skeletons are a larger quality project; fix the chevron and Start/End labels if time.
+- Transparent background: add a one-line warning in config; do not add a scrim that changes “None”.
+- Correctness prerequisites: per-row JSON tolerance, Frost default when the key is absent, seconds rebase for auto-bound widgets.
 - Pin/delete empty events: config preselects the first event silently; the empty state should open with a clear choice (not silent binding).
 - Docs: correct system report §3.3 (UntilApplication), §5.3 (64 sp), 2×2 claim, and “48 dp” overstatement.
 

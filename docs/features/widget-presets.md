@@ -12,7 +12,7 @@ Presets are text actions above the existing live preview, not cards. They set th
 
 As a first-time widget user, I want three obvious starting points — **Number**, **Label**, **Date** — so I can see the widget before reading eleven rows.
 
-- Open config → preview → `START WITH` row → tap `Number` / `Label` / `Date`.
+- Open config → preview → `START WITH` row → tap `Number` / `Label` / `Date`. The row sits between the preview and the Countdown row. The row sits between the preview and the Countdown row.
 - Settings update immediately; preview changes; Save persists.
 - The form remains available below; no “More options” collapse in this pass.
 - Preset selection is derived from the current settings; no new stored field.
