@@ -120,6 +120,35 @@ class DaysTest {
     }
 
     @Test
+    fun futureWeeksAndMonthsNeverReadZero() {
+        val now = ZonedDateTime.of(2026, 12, 11, 12, 0, 0, 0, ZoneId.of("Asia/Kolkata"))
+        fun event(daysAhead: Long) = Countdown(
+            title = "Event",
+            date = now.toLocalDate().plusDays(daysAhead),
+        )
+
+        assertEquals(1L, countdownAmount(event(6), CountdownUnit.WEEKS, now))
+        assertEquals(1L, countdownAmount(event(8), CountdownUnit.WEEKS, now))
+        assertEquals(1L, countdownAmount(event(30), CountdownUnit.MONTHS, now))
+        assertEquals(1L, countdownAmount(event(45), CountdownUnit.MONTHS, now))
+        assertEquals(0L, countdownAmount(event(0), CountdownUnit.WEEKS, now))
+        assertEquals(0L, countdownAmount(event(0), CountdownUnit.MONTHS, now))
+        assertEquals(-1L, countdownAmount(event(-8), CountdownUnit.WEEKS, now))
+    }
+
+    @Test
+    fun timedTodayStillCountsToTheEventTime() {
+        val now = ZonedDateTime.of(2026, 12, 11, 9, 0, 0, 0, ZoneId.of("Asia/Kolkata"))
+        val event = Countdown(
+            title = "Dinner",
+            date = now.toLocalDate(),
+            time = LocalTime.of(18, 0),
+        )
+        assertEquals(9L, countdownAmount(event, CountdownUnit.HOURS, now))
+        assertEquals(0L, countdownAmount(event, CountdownUnit.DAYS, now))
+    }
+
+    @Test
     fun exposesThePrefixAndNumberBothSurfacesRender() {
         assertEquals("D–", dayPrefix(168))
         assertEquals("168", dayNumber(168))

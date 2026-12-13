@@ -26,10 +26,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aryankinha.until.data.Countdown
+import com.aryankinha.until.data.WidgetStore
 import com.aryankinha.until.domain.daysBetween
 import com.aryankinha.until.domain.formatDateLong
 import com.aryankinha.until.domain.formatTimeShort
@@ -54,6 +56,7 @@ fun DetailScreen(
     val colors = LocalUntilColors.current
     val context = LocalContext.current
     val is24Hour = DateFormat.is24HourFormat(context)
+    val fontScale = LocalDensity.current.fontScale
     var confirmDelete by remember { mutableStateOf(false) }
 
     if (countdown == null) {
@@ -67,6 +70,9 @@ fun DetailScreen(
 
     val days = daysBetween(today, countdown.date)
     val accent = Tone.from(countdown.colorKey).color(colors.dark)
+    val boundWidgets = remember(countdown.id) {
+        WidgetStore(context).countBoundTo(countdown.id)
+    }
 
     Box(Modifier.fillMaxSize()) {
     Column(
@@ -105,26 +111,46 @@ fun DetailScreen(
                 )
                 Spacer(Modifier.height(12.dp))
                 val digits = Math.abs(days).toString().length
-                val numberStyle = if (digits >= 4) {
-                    UntilType.heroNumber.copy(fontSize = 64.sp, lineHeight = 70.sp)
-                } else {
-                    UntilType.heroNumber
+                val heroSize = when {
+                    fontScale >= 1.8f -> if (digits >= 4) 38.sp else 44.sp
+                    fontScale >= 1.3f -> if (digits >= 4) 44.sp else 56.sp
+                    digits >= 4 -> 64.sp
+                    else -> 80.sp
                 }
-                val unitSuffix = when {
-                    days == 0L -> "days"
-                    days == 1L -> "day"
-                    days > 1L -> "days"
-                    days == -1L -> "day ago"
-                    else -> "days ago"
-                }
-                DayCount(
-                    days = days,
-                    suffix = unitSuffix,
-                    numberStyle = numberStyle,
-                    suffixStyle = UntilType.heroUnit,
-                    color = colors.text,
-                    suffixColor = accent,
+                val numberStyle = UntilType.heroNumber.copy(
+                    fontSize = heroSize,
+                    lineHeight = heroSize * 1.05f,
                 )
+                if (days == 0L) {
+                    val todaySize = when {
+                        fontScale >= 1.8f -> 40.sp
+                        fontScale >= 1.3f -> 48.sp
+                        else -> 56.sp
+                    }
+                    Text(
+                        text = "Today",
+                        style = UntilType.heroNumber.copy(
+                            fontSize = todaySize,
+                            lineHeight = todaySize * 1.08f,
+                        ),
+                        color = colors.text,
+                    )
+                } else {
+                    val unitSuffix = when {
+                        days == 1L -> "day"
+                        days > 1L -> "days"
+                        days == -1L -> "day since"
+                        else -> "days since"
+                    }
+                    DayCount(
+                        days = days,
+                        suffix = unitSuffix,
+                        numberStyle = numberStyle,
+                        suffixStyle = UntilType.heroUnit,
+                        color = colors.text,
+                        suffixColor = accent,
+                    )
+                }
                 Spacer(Modifier.height(14.dp))
                 val timeSuffix = countdown.time?.let {
                     "  ·  " + formatTimeShort(it, is24Hour = is24Hour)
@@ -181,7 +207,15 @@ fun DetailScreen(
                 Text("Delete this countdown?", style = UntilType.heroTitle.copy(fontSize = 20.sp, lineHeight = 26.sp))
             },
             text = {
-                Text("This removes the countdown from Until. It cannot be undone.", style = UntilType.body)
+                val widgetWarning = when {
+                    boundWidgets == 1 -> "\n\n1 widget will ask you to choose another countdown."
+                    boundWidgets > 1 -> "\n\n$boundWidgets widgets will ask you to choose another countdown."
+                    else -> ""
+                }
+                Text(
+                    "This removes the countdown from Until. It cannot be undone." + widgetWarning,
+                    style = UntilType.body,
+                )
             },
             confirmButton = {
                 TextButton(onClick = {

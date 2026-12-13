@@ -34,6 +34,7 @@ import com.aryankinha.until.ui.components.Hairline
 import com.aryankinha.until.ui.components.PlusButton
 import com.aryankinha.until.ui.components.PrimaryButton
 import com.aryankinha.until.ui.components.QuietClickable
+import com.aryankinha.until.ui.components.SectionLabel
 import com.aryankinha.until.ui.components.TextAction
 import com.aryankinha.until.ui.theme.LocalUntilColors
 import com.aryankinha.until.ui.theme.UntilType
@@ -50,6 +51,7 @@ fun HomeScreen(
     val colors = LocalUntilColors.current
     val context = LocalContext.current
     val is24Hour = DateFormat.is24HourFormat(context)
+    val firstPastIndex = countdowns.indexOfFirst { daysBetween(today, it.date) < 0 }
 
     if (countdowns.isEmpty()) {
         EmptyHome(today = today, onNew = onNew)
@@ -73,6 +75,13 @@ fun HomeScreen(
         itemsIndexed(countdowns, key = { _, item -> item.id }) { index, countdown ->
             val days = daysBetween(today, countdown.date)
             val past = days < 0
+            if (index == firstPastIndex) {
+                Column {
+                    Spacer(Modifier.height(14.dp))
+                    SectionLabel("Past")
+                    Spacer(Modifier.height(2.dp))
+                }
+            }
             Appear(delayMillis = 50 + index * 35) {
                 QuietClickable(
                     onClick = { onOpen(countdown.id) },
@@ -105,12 +114,20 @@ fun HomeScreen(
                                 color = colors.tertiary,
                             )
                         }
-                        DayCount(
-                            days = days,
-                            suffix = if (past) "d ago" else "d",
-                            color = if (past) colors.secondary else colors.text,
-                            suffixColor = colors.tertiary,
-                        )
+                        if (days == 0L) {
+                            Text(
+                                text = "Today",
+                                style = UntilType.rowNumber,
+                                color = colors.text,
+                            )
+                        } else {
+                            DayCount(
+                                days = days,
+                                suffix = if (past) "d since" else "d",
+                                color = if (past) colors.secondary else colors.text,
+                                suffixColor = colors.tertiary,
+                            )
+                        }
                     }
                 }
             }
