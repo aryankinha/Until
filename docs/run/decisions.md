@@ -12,3 +12,5 @@
 
 - Today uses the word `Today` as the single dominant hero, not a numeral; on a widget with a timed Hours/Minutes unit the count keeps counting to the event time, and the word appears only when the displayed amount is 0. Affixes are hidden with Today.
 - Transparent widget background keeps its meaning; add a config warning rather than a scrim. Corrupt-row tolerance, Frost-on-missing-key, and seconds rebase for auto-bound widgets are correctness prerequisites.
+
+- Gate B round 1: **9.0/10 PASS**. Addressed non-blocking items: mirrored month/mini chevrons and Start/End labels, confirmed-pin binding via `EXTRA_APPWIDGET_ID` (no TTL race), component geometry boundary tests, and doc-drift/selection/report corrections. Play screenshot refresh remains owner-side.

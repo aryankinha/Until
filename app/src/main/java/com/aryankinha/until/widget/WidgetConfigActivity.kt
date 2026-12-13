@@ -10,6 +10,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.scale
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -52,12 +53,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -541,9 +544,9 @@ private fun WidgetConfigScreen(
                 ConfigRow("Alignment") {
                     UnderlineOptions(
                         options = listOf(
-                            WidgetAlign.START to "Left",
-                            WidgetAlign.CENTER to "Center",
-                            WidgetAlign.END to "Right",
+                            WidgetAlign.START to WidgetAlign.START.label,
+                            WidgetAlign.CENTER to WidgetAlign.CENTER.label,
+                            WidgetAlign.END to WidgetAlign.END.label,
                         ),
                         selected = settings.align,
                         onSelect = { settings = settings.copy(align = it) },
@@ -828,7 +831,8 @@ private fun ExtrasInline(
 
 @Composable
 private fun MiniChevron(color: Color) {
-    Canvas(Modifier.size(12.dp)) {
+    val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    Canvas(Modifier.size(12.dp).scale(scaleX = mirror, scaleY = 1f)) {
         val w = size.width
         drawLine(
             color = color,

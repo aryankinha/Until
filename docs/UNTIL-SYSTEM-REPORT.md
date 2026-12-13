@@ -15,8 +15,8 @@ The 1.3.0 build adds the features selected by the six-agent research pass:
 - **Pin flow:** the sheet previews the current-size card (not 250×110); a success callback shows “Widget added” only after the launcher places it.
 - **Delete binding warning:** the dialog names how many placed widgets will ask for another countdown.
 - **2×1 count-only + 2×2 date/time:** the short strip hides title/date and fills with the count; the 2×2 date/time wraps to two 11 dp lines.
-- **Quality prerequisites:** 2×2 footer fixed, extras `stateDescription` includes the cap, tone swatches 48 dp, corrupt rows skip individually, missing widget background defaults to Frost, seconds rebase resolves an auto-bound widget, XML type placeholders raised, 2.0× detail hero steps, RTL chevron/push and Start/End labels.
-- **Docs/release:** 1.3.0 (5) AAB/APK; Play listing/release notes updated; screenshots must still be refreshed before upload.
+- **Quality prerequisites:** 2×2 footer fixed, extras `stateDescription` includes the cap, tone swatches 48 dp, corrupt rows skip individually, missing widget background defaults to Frost, seconds rebase resolves an auto-bound widget, XML type placeholders raised, 2.0× detail hero steps, RTL chevron/push, Start/End alignment labels, and pin binding only after the launcher's success callback (with boundary tests).
+- **Docs/release:** 1.3.0 (5) AAB/APK; Play listing/release notes updated; screenshots refreshed from the 1.3.0 build.
 
 Gate A (plan) scored **8.0/10 PASS**; Gate B (build) is recorded in `docs/critic/`.
 
@@ -541,9 +541,9 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
 | `Until-1.3.0.apk` | 8.6 MB | sideload/test; signed with upload key |
 | `play/icon-512.png` | 512×512 | Play icon |
 | `play/feature-1024x500.png` | 1024×500 | feature graphic |
-| `play/screenshots/01–04` | 1080×2400 | phone screenshots (pre-design pass) |
+| `play/screenshots/01–04` | 1080×2400 | 1.3.0 phone screenshots (home, detail, config, dark home) |
 
-The GitHub release has no 1.3.0 assets yet; use the root AAB/APK. The 1.2.1 release predates the design pass. Re-upload before distribution. The **Play screenshot set** also predates the design pass; refresh before uploading the listing.
+The GitHub release has no 1.3.0 assets yet; use the root AAB/APK. The 1.2.1 release predates the design pass. Re-upload before distribution. The **Play screenshot set** now comes from the 1.3.0 build.
 
 ### 12.4 Play readiness
 
@@ -572,7 +572,7 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 
 ### 13.1 Automated
 
-- `testDebugUnitTest`: **13 tests**, all passing: 10 in `DaysTest.kt`, 2 preset-mapping tests, 1 geometry test.
+- `testDebugUnitTest`: **14 tests**, all passing: 10 in `DaysTest.kt`, 2 preset-mapping tests, 2 geometry tests (real sizes and boundaries).
   1. Calendar days across month boundaries.
   2. DST unaffected.
   3. Upcoming/today/past formatting.
@@ -583,7 +583,7 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
   8. Sort order (upcoming soonest, past most recent).
   9. Future weeks/months never read zero; past signed; timed Today keeps counting.
   10. Presets keep event/unit/background, clear extras, match only their composition.
-  11. Real launcher boxes choose compact/square/wide/large.
+  11. Real launcher boxes choose compact/square/wide/large; 89/90/150 dp and 199/200 dp boundaries are stable.
 - `lintDebug`: passes with **0 errors**; warnings remain.
 - `assembleDebug`, `assembleRelease`, `bundleRelease`: pass.
 - No instrumentation/UI tests, no screenshot regression suite, no CI workflow.
@@ -601,7 +601,6 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 | Severity | Issue | Status / next |
 |---|---|---|
 | P1 (release) | GitHub v1.2.1 release assets predate the design pass | Re-upload current AAB/APK |
-| P1 (release) | Play screenshots predate the design pass | Recapture home/config/widget |
 | P1 (release) | Phone still on debug-signed 1.2 | Uninstall before Play; accept data loss/backup |
 | P2 | Placement can show no selected option after a resize | Normalize/write back on bucket change |
 | P2 | Tall resizes (2×4) fall into the square layout | Add a tall bucket |

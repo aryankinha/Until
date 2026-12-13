@@ -272,6 +272,7 @@ fun Chevron(
     contentDescription: String = if (direction < 0) "Previous" else "Next",
 ) {
     val colors = LocalUntilColors.current
+    val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     Box(
         modifier
             .size(48.dp)
@@ -286,7 +287,7 @@ fun Chevron(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(18.dp)) {
+        Canvas(Modifier.size(18.dp).scale(scaleX = mirror, scaleY = 1f)) {
             val w = size.width
             val color = if (enabled) colors.secondary else colors.tertiary.copy(alpha = 0.4f)
             val stroke = 1.5.dp.toPx()

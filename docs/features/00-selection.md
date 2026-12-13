@@ -33,7 +33,7 @@ Tall buckets, `SizeF` maps, and `setWidgetPreview` are deferred (API 35 + launch
 
 ## Quality prerequisites
 
-2×2 date+time fix; extras toggle/cap semantics; swatch 48; calendar 48 at ≥360; widget font units; RTL chevron/labels; correct stale docs; pin/delete empty-state choice. See synthesis §6.
+2×2 date+time fix; extras toggle/cap semantics; swatch 48; widget font units; RTL chevron/labels; correct stale docs; pin/delete empty-state choice. Calendar 48 at ≥360 remains a documented P2 exception.
 
 ## Rejected / deferred
 

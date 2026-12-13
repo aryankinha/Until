@@ -59,29 +59,26 @@ object WidgetRenderer {
         )
         if (ids.isEmpty()) return
         val store = WidgetStore(context)
-        applyPendingPin(context, store, ids)
         ids.forEach { id ->
             manager.updateAppWidget(id, build(context, id, store.get(id)))
         }
     }
 
     /**
-     * A pinned widget is created asynchronously by the launcher, and the pin
-     * flow does not run the configuration screen. Match the countdown that was
-     * on screen to any newly placed, unconfigured widget.
+     * Called from the pin success callback, with the ID the launcher just
+     * placed. Binding only after confirmation means a cancelled pin sheet can
+     * never retarget an unrelated widget placed a moment later.
      */
-    private fun applyPendingPin(context: Context, store: WidgetStore, ids: IntArray) {
+    fun bindPinned(context: Context, appWidgetId: Int) {
+        if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) return
+        val store = WidgetStore(context)
         val pending = store.peekPendingPin() ?: return
-        val configured = store.ids()
-        val fresh = ids.filterNot { configured.contains(it) }
-        if (fresh.isEmpty()) return
         val preset = pending.countdownId
             ?: sortForDisplay(CountdownStore(context).countdowns.value, today())
                 .firstOrNull()?.id
-        fresh.forEach { id ->
-            store.save(id, WidgetSettings(countdownId = preset))
-        }
+        store.save(appWidgetId, WidgetSettings(countdownId = preset))
         store.clearPendingPin()
+        update(context, appWidgetId)
     }
 
     fun update(context: Context, appWidgetId: Int) {
