@@ -49,7 +49,7 @@ This is the whole-system report: product, UI, design system, widget runtime, dat
 
 Until is a deliberately narrow Android app: one countdown list, one detail screen, one editor, and a responsive RemoteViews home-screen widget. It is built to feel like a quiet Apple widget on Android: warm paper, ink, Inter with tabular numerals, hairline rules, no cards, no shadows, one accent, and one dominant number.
 
-The current build is **1.2.1 (4)**. It is functionally complete for its scope, Play-ready in its technical packaging, and locally signed with a dedicated upload key. It is **not published on Google Play yet**: the personal developer account, identity/device verification, the 12-tester × 14-day closed test, production access, and the console upload are still owner-side steps.
+The current build is **1.3.0 (5)**. It is functionally complete for its scope, Play-ready in its technical packaging, and locally signed with a dedicated upload key. It is **not published on Google Play yet**: the personal developer account, identity/device verification, the 12-tester × 14-day closed test, production access, and the console upload are still owner-side steps.
 
 The December design pass fixed the most damaging UX defects found by the four-agent audit:
 
@@ -588,7 +588,7 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 ### 13.2 Manual
 
 - Pixel 8 API 36 emulator, 1080×2400, 420 dpi: light/dark, 1.0/2.0 font scale, 320 dp, resize, pin, empty widget, config extras, midnight/minute semantics.
-- OnePlus CPH2585, Android 16, 1080×2376, 480 dpi: v1.2 sideload and home widget; 1.2.1 not installed on the phone.
+- OnePlus CPH2585, Android 16, 1080×2376, 480 dpi: v1.2 sideload and home widget; 1.3.0 not installed on the phone.
 - Screenshots: `artifacts/audit/`, `artifacts/store-*`, `artifacts/phone/`.
 
 ---
@@ -715,7 +715,7 @@ Accounts, sync, cloud, notifications/alarms, recurring events, calendar import, 
 - `play/PLAY_CHECKLIST.md` — owner-side steps.
 - `play/icon-512.png`, `play/feature-1024x500.png`, `play/screenshots/`.
 - `play/upload-certificate.pem`; `keystore.properties.example`; `.gitignore` protects the key.
-- `Until-1.2.1.aab`, `Until-1.2.1.apk`; GitHub release v1.2.1.
+- `Until-1.3.0.aab`, `Until-1.3.0.apk`; the GitHub release still holds 1.2.1 artifacts.
 
 ---
 

@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aryankinha.until.data.AppRepository
 import com.aryankinha.until.data.WidgetAlign
 import com.aryankinha.until.data.WidgetBackground
+import com.aryankinha.until.data.WidgetDetails
 import com.aryankinha.until.data.WidgetScale
 import com.aryankinha.until.data.WidgetSettings
 import com.aryankinha.until.ui.components.TextAction
@@ -131,6 +132,17 @@ private fun WidgetLab() {
                         widthDp = 130, heightDp = 220, caption = "2×2",
                     )
                 }
+                Spacer(Modifier.height(14.dp))
+                LabWidget(
+                    settings = WidgetSettings(
+                        countdownId = first?.id,
+                        background = background,
+                        align = WidgetAlign.START,
+                        scale = WidgetScale.MEDIUM,
+                        details = WidgetDetails.DATE_TIME,
+                    ),
+                    widthDp = 130, heightDp = 220, caption = "2×2 date + time",
+                )
                 Spacer(Modifier.height(18.dp))
                 LabWidget(
                     settings = WidgetSettings(

@@ -3,7 +3,7 @@
 ## Done in this repo
 
 - [x] Dedicated upload key + Play-ready release signing (`play/SIGNING.md`)
-- [x] Version bumped to 1.2.1 / versionCode 5
+- [x] Version bumped to 1.3.0 / versionCode 5
 - [x] AAB built: `Until-1.3.0.aab` (signed); the local APK passes 16 KB alignment. Refresh the Play screenshots before upload
 - [x] Local APK: `Until-1.3.0.apk`
 - [x] Privacy policy page: `docs/privacy.html`

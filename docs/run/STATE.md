@@ -1,12 +1,12 @@
 # Until run state
 
 - Run: research → skills → features → critic gates → build
-- Current phase: 4 (implementation)
-- Critic gate A round: 1 — **8.0/10 PASS**
-- Critic gate B round: 0
+- Current phase: 5 (integration) / Gate B in flight
+- Critic gate A: **8.0/10 PASS** (round 1)
+- Critic gate B: round 1
 - Scores: Plan 8.0, Build —
-- Skills: 7; current process fallback = read SKILL.md; fresh-session discovery verified
-- Selected: post-date states; delete binding warning; presets; pin preview/confirm; 2×1/2×2 polish
-- Baseline: artifacts/baseline/
-- Next action: correctness prerequisites + post-date tests/implementation; build after each.
-- Version: 1.2.1 (4); branch main; no push allowed.
+- Version: 1.3.0 (5); AAB/APK built; 16 KB alignment pass
+- Features: Today/since/PAST; presets; pin preview+confirm; delete binding warning; 2×1 count-only + 2×2 date/time
+- QA: assembleDebug/test/lint/bundleRelease pass; after screenshots 1.0/2.0, light/dark, 320, widget lab
+- Next action: save Gate B score; fix blockers; final report.
+- Branch main; no push allowed.
