@@ -8,6 +8,27 @@
 
 This is the whole-system report: product, UI, design system, widget runtime, data, scheduling, privacy, accessibility, performance, build/release, Play readiness, testing, known issues, and the next roadmap. It is based on the code at the commit above, the audit reports in `docs/audit/`, and hands-on verification on the Pixel 8 API 36 emulator.
 
+## Contents
+
+1. [Executive summary](#1-executive-summary)
+2. [Product definition](#2-product-definition)
+3. [System architecture](#3-system-architecture)
+4. [Data model and persistence](#4-data-model-and-persistence)
+5. [Application UI](#5-application-ui)
+6. [Design system](#6-design-system)
+7. [Widget system](#7-widget-system)
+8. [Countdown semantics](#8-countdown-semantics)
+9. [Privacy, security, and permissions](#9-privacy-security-and-permissions)
+10. [Accessibility](#10-accessibility)
+11. [Performance and battery](#11-performance-and-battery)
+12. [Build, release, and signing](#12-build-release-and-signing)
+13. [Testing and QA](#13-testing-and-qa)
+14. [Known issues and technical debt](#14-known-issues-and-technical-debt)
+15. [Roadmap](#15-roadmap)
+16. [File map](#16-file-map)
+17. [Operational notes](#17-operational-notes)
+18. [Bottom line](#18-bottom-line)
+
 ---
 
 ## 1. Executive summary
