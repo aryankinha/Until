@@ -56,7 +56,7 @@ The December design pass fixed the most damaging UX defects found by the four-ag
 - Empty widgets are recoverable.
 - Large widgets use their real card size.
 - Weeks/months never read zero for a future date.
-- Text actions and underline options meet 48 dp; tone swatches and calendar rows are 44 dp (documented exceptions).
+- Text actions, underline options and tone swatches meet 48 dp; calendar rows are 44 dp (documented 320 dp exception).
 - Widget text has an 11 dp floor, contrast-safe Frost, and system corners.
 - The home list survives 2.0× font scale without overlapping rows.
 - Config edits survive rotation.
@@ -572,7 +572,7 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 
 ### 13.1 Automated
 
-- `testDebugUnitTest`: **8 tests**, all passing in `DaysTest.kt`:
+- `testDebugUnitTest`: **13 tests**, all passing: 10 in `DaysTest.kt`, 2 preset-mapping tests, 1 geometry test.
   1. Calendar days across month boundaries.
   2. DST unaffected.
   3. Upcoming/today/past formatting.
@@ -581,6 +581,9 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
   6. Weeks/secondary metrics/live residual.
   7. Prefix + number parts.
   8. Sort order (upcoming soonest, past most recent).
+  9. Future weeks/months never read zero; past signed; timed Today keeps counting.
+  10. Presets keep event/unit/background, clear extras, match only their composition.
+  11. Real launcher boxes choose compact/square/wide/large.
 - `lintDebug`: passes with **0 errors**; warnings remain.
 - `assembleDebug`, `assembleRelease`, `bundleRelease`: pass.
 - No instrumentation/UI tests, no screenshot regression suite, no CI workflow.

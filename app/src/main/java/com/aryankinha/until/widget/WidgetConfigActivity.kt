@@ -234,7 +234,7 @@ private fun WidgetConfigScreen(
     val previewViews = remember(settings, size) {
         WidgetRenderer.build(context, settings, size.first, size.second, appWidgetId)
     }
-    val compactWidget = size.second < 90
+    val compactWidget = WidgetGeometry.kindFor(size.first, size.second) == WidgetGeometry.COMPACT
     val squareWidget = !compactWidget && size.first < 200
     val wideWidget = !compactWidget && !squareWidget &&
         size.second < size.first * 0.85f
@@ -718,6 +718,10 @@ private fun PresetsRow(
                     Column(
                         Modifier
                             .heightIn(min = 48.dp)
+                            .semantics {
+                                stateDescription = if (isSelected) "Selected" else "Not selected"
+                                contentDescription = preset.label
+                            }
                             .padding(top = 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
