@@ -1,0 +1,6 @@
+Until 1.3.
+• Today, N days since, and a quiet Past section.
+• Three widget starting points: Number, Label, Date.
+• Real-size pin preview and a placed confirmation.
+• Delete tells you how many widgets will ask for another event.
+• A count-only 2×1 and a readable 2×2 date + time.

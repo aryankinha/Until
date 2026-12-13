@@ -77,7 +77,7 @@ From `05`/`06`, before or with the features:
 - Swatches 44→48 dp; calendar 44→48 at ≥360 dp, documented 320 exception.
 - Widget font units: standardize on dp (hero + extras + clock + empty) or sp with a safe clamp; no mixed 200% overflow.
 - RTL: back chevron/push/labels; strings extraction and localized date skeletons are a larger quality project; fix the chevron and Start/End labels if time.
-- Transparent background: add a one-line warning in config; do not add a scrim that changes “None”.
+- Transparent background: keep the existing “Contrast depends on your wallpaper.” warning; do not add a scrim that changes “None”.
 - Correctness prerequisites: per-row JSON tolerance, Frost default when the key is absent, seconds rebase for auto-bound widgets.
 - Pin/delete empty events: config preselects the first event silently; the empty state should open with a clear choice (not silent binding).
 - Docs: correct system report §3.3 (UntilApplication), §5.3 (64 sp), 2×2 claim, and “48 dp” overstatement.

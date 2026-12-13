@@ -240,10 +240,20 @@ The system above is the target. This pass implemented the highest-impact parts a
 - Rotation/theme-safe widget config (`rememberSaveable`); extras expose `toggleableState` and `stateDescription`.
 - Home rows use `heightIn(min = 84.dp)` + 12 dp vertical padding, so 2.0 font scale grows instead of overlapping.
 - Weeks/months never read zero for a future date; 0 only today.
-- Past home rows read “d ago”; 2×2 date + time can wrap to two lines.
+- Past home rows read “d since”; 2×2 date + time wraps to two lines at 11 dp.
 
 **Deferred**
 - The exact 40/48/56 widget steps (2×1 count-only, 2×2 40, 4×4 72) — needs a launcher matrix and a width/height clamp; the current responsive curve is the interim.
 - Delete dialog naming bound widgets; pin-and-confirm confirmation sheet; presets; post-date archive; per-instance widget sheet; undo.
 - `RemoteViews(Map<SizeF,…>)` bucket mapping; `maxResize*` values.
 - Full string extraction, RTL mirroring, calendar 48 dp exception, `maxResize` and 2×1 layout decision.
+
+
+## 12. 1.3.0 feature delta
+
+- **Today / since / Past:** `Today` replaces the hero when the displayed amount is 0; after the date, `N days since` with a `PAST` section. Affixes hidden with Today; timed Hours/Minutes keep counting to the time.
+- **Presets:** `START WITH` Number / Label / Date above the Countdown row; composition-only, preserves event/unit/background/align/scale/colour/placement.
+- **Pin:** current-size preview (min(screen−48, 360) × 220) and a placed confirmation Toast via a non-exported receiver.
+- **Delete:** names the number of bound widgets in the confirmation.
+- **2×1 / 2×2:** 2×1 is count-only (title/date hidden) with a 24/36 dp numeral by height; 2×2 date+time is two 11 dp lines.
+- **Quality:** extras cap in `stateDescription`; swatches 48 dp; corrupt-row tolerance; Frost default for old widgets; seconds rebase fallback; XML type floor 11; 2.0× detail hero steps; RTL chevron/push; Start/End labels.

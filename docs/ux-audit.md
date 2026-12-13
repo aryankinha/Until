@@ -1,4 +1,6 @@
-# Until — UX audit (current state, v1.2.1)
+# Until — UX audit (current state, v1.3.0)
+
+> **1.3.0 status (current):** P1.1 empty widget, P1.3 weeks/months zero, P1.4 text/option targets, P1.2 widget size, P1.5 type/contrast/corners, P2.1 rotation config, P2.2 2×2 date/time, P2.4 past "ago", P2.3 eyebrow, and the selected post-date/preset/pin/delete features are fixed/implemented. P1.4 is partial: calendar 44 dp and 320 dp exception remain. Strings/RTL/localization, tall bucket/SizeF, transparent scrim, config 2.0/320 and selected-day contrast remain open or deferred. See `docs/changelog-and-next-steps.md` and `docs/research/06-gap-debt.md`.
 
 Merged from `docs/audit/01-codebase.md`, `02-apple.md`, `03-android.md`, `04-competitive.md`. Screenshots: `artifacts/store-*`, `artifacts/v12b-*`, `artifacts/audit/`.
 

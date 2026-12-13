@@ -2,9 +2,23 @@
 
 **Report date:** 13 December 2026  
 **Product:** Until, a local-first countdown app and home-screen widget for Android  
-**Version:** 1.2.1 (versionCode 4)  
-**Repository:** `main` at `ec2487b` · <https://github.com/aryankinha/Until>  
+**Version:** 1.3.0 (versionCode 5)  
+**Repository:** `main` at the 1.3.0 feature commit · <https://github.com/aryankinha/Until>  
 **Project path:** `/Users/aryankinha/Downloads/Until`
+
+## 1.3.0 delta (research + feature pass)
+
+The 1.3.0 build adds the features selected by the six-agent research pass:
+
+- **Post-date states:** home and widget read `Today` on the day; after it, `N d since`; a `PAST` section separates history. No automatic deletion, no schema change.
+- **Widget presets:** `START WITH` Number / Label / Date above the existing live preview; pure settings mapping.
+- **Pin flow:** the sheet previews the current-size card (not 250×110); a success callback shows “Widget added” only after the launcher places it.
+- **Delete binding warning:** the dialog names how many placed widgets will ask for another countdown.
+- **2×1 count-only + 2×2 date/time:** the short strip hides title/date and fills with the count; the 2×2 date/time wraps to two 11 dp lines.
+- **Quality prerequisites:** 2×2 footer fixed, extras `stateDescription` includes the cap, tone swatches 48 dp, corrupt rows skip individually, missing widget background defaults to Frost, seconds rebase resolves an auto-bound widget, XML type placeholders raised, 2.0× detail hero steps, RTL chevron/push and Start/End labels.
+- **Docs/release:** 1.3.0 (5) AAB/APK; Play listing/release notes updated; screenshots must still be refreshed before upload.
+
+Gate A (plan) scored **8.0/10 PASS**; Gate B (build) is recorded in `docs/critic/`.
 
 This is the whole-system report: product, UI, design system, widget runtime, data, scheduling, privacy, accessibility, performance, build/release, Play readiness, testing, known issues, and the next roadmap. It is based on the code at the commit above, the audit reports in `docs/audit/`, and hands-on verification on the Pixel 8 API 36 emulator.
 
@@ -507,7 +521,7 @@ Published at <https://aryankinha.github.io/Until/privacy.html> (HTTP 200, GitHub
 | minSdk | 26 |
 | Compose BOM | 2025.10.01 |
 | Application id | `com.aryankinha.until` |
-| Version | 1.2.1 (4) |
+| Version | 1.3.0 (5) |
 
 ### 12.2 Commands
 
@@ -523,13 +537,13 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
 
 | Artifact | Size | Status |
 |---|---|---|
-| `Until-1.2.1.aab` | 8.2 MB | signed with upload key; current design pass |
-| `Until-1.2.1.apk` | 8.6 MB | sideload/test; signed with upload key |
+| `Until-1.3.0.aab` | 8.2 MB | signed with upload key; current feature pass |
+| `Until-1.3.0.apk` | 8.6 MB | sideload/test; signed with upload key |
 | `play/icon-512.png` | 512×512 | Play icon |
 | `play/feature-1024x500.png` | 1024×500 | feature graphic |
 | `play/screenshots/01–04` | 1080×2400 | phone screenshots (pre-design pass) |
 
-The **GitHub release v1.2.1** assets were uploaded before the design pass; the current AAB/APK at the repo root are newer. Re-upload before distribution. The **Play screenshot set** also predates the design pass; refresh before uploading the listing.
+The GitHub release has no 1.3.0 assets yet; use the root AAB/APK. The 1.2.1 release predates the design pass. Re-upload before distribution. The **Play screenshot set** also predates the design pass; refresh before uploading the listing.
 
 ### 12.4 Play readiness
 
@@ -592,15 +606,15 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 | P2 | Placement can show no selected option after a resize | Normalize/write back on bucket change |
 | P2 | Tall resizes (2×4) fall into the square layout | Add a tall bucket |
 | P2 | Config preview stage uses a gradient, not a flat stage | Align with design system |
-| P2 | ~50 hardcoded strings; date order not localized | Extract + localized skeletons |
-| P2 | 58 dp config rows / 56 dp top bar can crowd at 2.0 on 320 dp | Use `heightIn`/wrap for config and top bar |
+| P2 | ~50 hardcoded strings; date order not localized | Extract + localized skeletons (deferred) |
+| P2 | 58 dp config rows / 56 dp top bar can crowd at 2.0 on 320 dp | Deferred; use `heightIn`/wrap |
 | P2 | Edit auto-focus can steal TalkBack focus on first launch | Gate auto-focus on accessibility/touch mode |
 | P2 | Selected-day 10% tint is low contrast on its own | Add a ring or rely on numeral accent consciously |
 | P2 | RTL is declared but not implemented | Mirror chevron/push; Start/End labels |
 | P2 | Calendar cells 44 dp / ~39 dp at 320 dp | 48 dp at ≥360; documented exception |
-| P2 | Extras “Months” no smaller-extra rule | Months + Hours now reads 1 mo/740 h; product decision |
+| P2 | Extras “Months” no smaller-extra rule | Deferred product decision |
 | P3 | No baseline profile, no minify, no benchmark | Add profile + R8 after QA |
-| P3 | `screenTitle`/`heroPrefix` unused; docs drift partly remains | Delete dead tokens; regenerate spec |
+| P3 | `screenTitle`/`heroPrefix` unused; docs drift partly remains | Delete dead tokens |
 | P3 | No instrumentation/UI tests or CI | Add Compose UI tests + GitHub Actions |
 | P3 | Lint warnings | Triage; no errors |
 | P3 | Launcher icon has no monochrome layer / manifest roundIcon | Add monochrome + roundIcon |

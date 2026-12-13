@@ -3,9 +3,9 @@
 ## Done in this repo
 
 - [x] Dedicated upload key + Play-ready release signing (`play/SIGNING.md`)
-- [x] Version bumped to 1.2.1 / versionCode 4
-- [x] AAB built: `Until-1.2.1.aab` (signed); the local APK passes 16 KB alignment
-- [x] Local APK: `Until-1.2.1.apk`
+- [x] Version bumped to 1.2.1 / versionCode 5
+- [x] AAB built: `Until-1.3.0.aab` (signed); the local APK passes 16 KB alignment. Refresh the Play screenshots before upload
+- [x] Local APK: `Until-1.3.0.apk`
 - [x] Privacy policy page: `docs/privacy.html`
 - [x] Play icon 512×512: `play/icon-512.png`
 - [x] Feature graphic 1024×500: `play/feature-1024x500.png`
@@ -20,7 +20,7 @@
 - [ ] Play Console account ($25, 18+, government ID + card in your name)
 - [ ] Device verification (Play Console mobile app on the OnePlus)
 - [ ] Create the app: name **Until — Countdown Widget**, package `com.aryankinha.until`, default language en-US, free, app (not game)
-- [ ] Enrol in Play App Signing and upload `Until-1.2.1.aab`
+- [ ] Enrol in Play App Signing and upload `Until-1.3.0.aab`
 - [ ] Store listing: copy from `play/listing.md`, upload graphics, add support email, privacy URL `https://aryankinha.github.io/Until/privacy.html`
 - [ ] App content: data safety, content rating, target audience 13+, ads = no, app access = no login, trader = non-trader
 - [ ] Internal testing: optional sanity pass with the AAB
@@ -34,7 +34,7 @@
 | Item | Value |
 |---|---|
 | Package | `com.aryankinha.until` (permanent) |
-| Version | 1.2.1 (4) |
+| Version | 1.3.0 (5) |
 | Min / target SDK | 26 / 36 |
 | Size | ~8.2 MB AAB, ~8.5 MB APK |
 | Permissions | `RECEIVE_BOOT_COMPLETED` only |

@@ -25,6 +25,8 @@ Count in days, weeks, hours, minutes or months. Add optional secondary metrics �
 
 Make it yours: title on or off, a unit or D– prefix, date or time details, a Frost or Paper background, alignment and text size. A live seconds clock is available when you want it.
 
+The day itself reads Today; after it, the count becomes days since and the event moves to a quiet Past section. Nothing is deleted automatically. Three starting points (Number, Label, Date) make the widget configurator quick, and the pin sheet previews the real card before you place it.
+
 Until is local-first. No account, no ads, no analytics, no tracking, and no internet permission. Your countdowns stay on your device.
 
 A home-screen widget is included, with four sizes and a live preview in the widget settings.
@@ -55,11 +57,12 @@ Screenshots show the home list, the detail screen, the widget settings with seco
 ## Release notes (500 max)
 
 ```
-First Play release.
-• Countdowns in days, weeks, hours, minutes or months.
-• Optional secondary metrics: weeks, days, hours, minutes or seconds.
-• Right, corner or below placement; live seconds clock.
-• Four widget sizes; local-only, no ads or tracking.
+Until 1.3.
+• Today, N days since, and a quiet Past section.
+• Three widget starting points: Number, Label, Date.
+• Real-size pin preview and a placed confirmation.
+• Delete tells you how many widgets will ask for another event.
+• A count-only 2×1 and a readable 2×2 date + time.
 ```
 
 ## Contact email
