@@ -42,7 +42,7 @@ The December design pass fixed the most damaging UX defects found by the four-ag
 - Empty widgets are recoverable.
 - Large widgets use their real card size.
 - Weeks/months never read zero for a future date.
-- Touch targets meet 48 dp.
+- Text actions and underline options meet 48 dp; tone swatches and calendar rows are 44 dp (documented exceptions).
 - Widget text has an 11 dp floor, contrast-safe Frost, and system corners.
 - The home list survives 2.0× font scale without overlapping rows.
 - Config edits survive rotation.
@@ -134,7 +134,7 @@ There is no Navigation-Compose dependency. `UntilApp` keeps a saveable `mutableS
 
 ### 3.3 Application startup
 
-`UntilApplication.onCreate()` calls `WidgetRenderer.updateAll()` so a cold start refreshes every widget. `MainActivity.onResume()` refreshes widgets and re-arms the scheduler. `AppRepository.save/delete` does the same after local changes.
+`UntilApplication.onConfigurationChanged()` refreshes widgets on a theme change; `MainActivity.onResume()` refreshes widgets and re-arms the scheduler on launch/resume. `AppRepository.save/delete` does the same after local changes.
 
 ---
 
@@ -214,7 +214,7 @@ When the app asks the launcher to pin a widget, it stores a pending pin for **12
 
 - Back + Edit top bar.
 - Uppercase event eyebrow (11/15, +0.13 em).
-- Hero count: 80 sp Inter Display Medium, −5% tracking, tabular; 18 sp accent unit (`days`); 56 sp fallback for four-digit counts.
+- Hero count: 80 sp Inter Display Medium, −5% tracking, tabular; 18 sp accent unit (`days`); 64 sp fallback for four-digit counts.
 - Long date and optional time.
 - Pinned bottom actions: “Add to Home screen” and “Delete”; 1 dp hairline.
 - Delete opens a Material 3 `AlertDialog` with Cancel/Delete; copy says it cannot be undone.

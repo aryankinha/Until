@@ -1,29 +1,38 @@
 # Feature selection (Phase 3)
 
-Scoring: `(user value × evidence strength) / (effort × identity risk)`, each 1–5. Selection must satisfy the hard constraints (no network/permissions/accounts; no "not building" item). Evidence refs point to `docs/research/*`.
+Formula: `(user value × evidence strength) / (effort × identity risk)`, each 1–5. Hard constraints: no network/permission/account; no “not building” item. Full reasoning: `docs/research/00-synthesis.md` §3.
 
-## Candidate scorecard
-
-| Candidate | Value | Evidence | Effort | Identity risk | Score | Decision |
+| Candidate | Value | Evidence | Effort | Risk | Score | Decision |
 |---|---:|---:|---:|---:|---:|---|
-| Post-date states: Today / N days since / quiet archive | 5 | pending | 3 | 2 | — | — |
-| Milestones (100 d, 1 y) | 3 | pending | 2 | 3 | — | — |
-| Pin-and-confirm + true-size preview | 4 | pending | 3 | 1 | — | — |
-| Widget presets (number / +label / +date) | 4 | pending | 2 | 1 | — | — |
-| Delete dialog names bound widgets + rebind | 4 | pending | 1 | 1 | — | — |
-| 2×1 count-only + tall bucket + SizeF map | 3 | pending | 3 | 1 | — | — |
-| Quick-add | 2 | pending | 2 | 1 | — | — |
-| Local JSON export/import | 3 | pending | 3 | 2 | — | — |
-| Share-as-image | 2 | pending | 4 | 3 | — | — |
-| Android 15 generated widget preview | 2 | pending | 1 | 1 | — | — |
-| Lightweight grouping | 3 | pending | 4 | 3 | — | — |
-| Strings/RTL/localization | 4 | pending | 3 | 1 | — | — |
-| Baseline profile/R8/macrobenchmark | 2 | pending | 2 | 1 | — | — |
+| Post-date states: Today / N days since / PAST | 5 | 5 | 2 | 2 | **6.25** | Selected |
+| Delete dialog names bound widgets | 4 | 5 | 1 | 1 | **20** | Selected |
+| Widget presets (Number / Label / Date) | 4 | 4 | 2 | 1 | **8** | Selected |
+| Pin true-size preview + placed confirmation | 4 | 5 | 3 | 1 | **6.67** | Selected |
+| Widget platform polish: 2×1 count-only, tall, generated preview | 3 | 4 | 3 | 1 | **4** | Selected (one feature) |
+| Date kinds Since / Every year | 5 | 5 | 4 | 3 | 2.08 | Deferred |
+| Quiet archive flag | 4 | 5 | 2 | 2 | 5 | Merged into PAST (no flag) |
+| Export/import (SAF JSON) | 4 | 5 | 3 | 2 | 3.33 | Deferred |
+| Quick-add “in N days” | 3 | 3 | 2 | 1 | 4.5 | Deferred |
+| Multi-day events | 3 | 4 | 4 | 3 | 1 | Deferred |
+| Unit rollover / “1 year” | 3 | 3 | 2 | 2 | 2.25 | Deferred |
+| Grouping (People/Trips) | 3 | 3 | 4 | 3 | 0.75 | Rejected |
+| Milestones/badges | 2 | 3 | 2 | 2 | 1.5 | Rejected |
+| Share-as-image | 2 | 2 | 4 | 3 | 0.33 | Rejected |
+| Strings/RTL/localization | 4 | 5 | 3 | 1 | 6.67 | Quality prerequisite |
+| Accounts/sync/notifications/alarms | — | — | — | — | — | Hard reject |
 
-## Hard rejections (log, do not implement)
+## Selected specs
 
-Accounts, sync, cloud, notifications/alarms, recurring events, calendar import, weather, habits, live wallpapers, theme marketplace, icon packs, ads, paywall, widget collections, AI, lock-screen widgets. Add to `docs/research/needs-user-decision.md` only if evidence is strong.
+1. `docs/features/post-date-states.md`
+2. `docs/features/delete-rebind.md`
+3. `docs/features/widget-presets.md`
+4. `docs/features/pin-confirm.md`
+5. `docs/features/widget-platform-polish.md`
 
-## Decision log
+## Quality prerequisites
 
-Pending research synthesis. Selected features will get `docs/features/<name>.md` specs.
+2×2 date+time fix; extras toggle/cap semantics; swatch 48; calendar 48 at ≥360; widget font units; RTL chevron/labels; correct stale docs; pin/delete empty-state choice. See synthesis §6.
+
+## Rejected / deferred
+
+Date kinds, export/import, quick-add, multi-day, milestones, grouping, share — reasons in synthesis §3/§5. No owner decision is required for the selected set.
