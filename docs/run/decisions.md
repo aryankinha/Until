@@ -1,0 +1,10 @@
+# Decisions
+
+- Use OpenCode V2 syntax (`opencode.json` with ordered `permissions`, `.opencode/agents/*.md`).
+- Keep the default Build primary agent; subagents: until-researcher, until-critic, built-in general.
+- Critic model: `opencode-go/glm-5.3` (different from builder `opencode-go/deepseek-v4.1-flash`).
+- No git push, release, or Play upload.
+- Research reports may only be written under `docs/research/`; critic may only write untracked screenshots under `artifacts/critic/`.
+- Baseline captured from the current 1.2.1 debug build on the Pixel 8 API 36 emulator. The 4x2 widget and empty widget are real; 2x1/2x2/4x4 are the debug Widget Lab at 110/250 dp because only one real 4x2 widget is placed.
+- `todowrite` is not exposed in this running session despite `experimental.todo`; STATE.md is the durable tracker and is updated after every phase/critic round.
+- Custom agents were created in `.opencode/agents/`, but the currently running OpenCode process did not reload discovery (`Unknown agent: until-researcher`). Research/critic runs therefore use the built-in `general` subagent with the exact researcher/critic brief and the same file restrictions; the critic uses `opencode-go/glm-5.3` explicitly. A fresh OpenCode session will discover the custom agents.
