@@ -231,7 +231,7 @@ The system above is the target. This pass implemented the highest-impact parts a
 - Tertiary `#66625A` / `#95918A`; eyebrow 11/15; detail eyebrow tracking bug removed.
 - Widget faint 65%; light Frost 72% (`#B8FFFFFF`); night Frost 72% (`#B8000000`); `drawable-v31` + `drawable-night-v31` with `system_app_widget_background_radius`.
 - No faint and no accent on Frost; secondary text falls back to `widget_muted`.
-- Responsive widget type from the actual/max box: 2×2 base 32, 4×2 50, 4×4 58, scaled to 1.45/1.25/1.25; 11 dp floor, 11–20 dp suffix, 11–16 dp label, 11–13 dp date/extras. A 4×2 on a 5×4 launcher renders ~72 dp, not 50.
+- Responsive widget type from the actual/max box: 2×2 base 25, 4×2 50, 4×4 58, scaled to 1.45/1.25/1.25; 11 dp floor, 11–20 dp suffix, 11–16 dp label, 11–13 dp date/extras. A 4×2 on a 5×4 launcher renders ~72 dp, not 50.
 - `minResizeHeight=50dp`, `previewImage` (640×320), `configuration_optional`, static preview now Frost.
 - Empty widget opens `WidgetConfigActivity` with the widget id; “TAP TO CHOOSE”.
 - 48 dp minimum hit width for `TextAction` and `UnderlineOptions`; underline stays glyph-width.
