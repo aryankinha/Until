@@ -25,7 +25,7 @@
 - [ ] Create the app: name **Until — Countdown Widget**, package `com.aryankinha.until`, default language en-US, free, app (not game)
 - [ ] Enrol in Play App Signing and upload `Until-1.3.1.aab`
 - [ ] Store listing: copy from `play/listing.md`, upload graphics with alt text, add support email, privacy URL `https://aryankinha.github.io/Until/privacy.html`
-- [ ] Publish live privacy page (push to GitHub Pages) and re-verify the URL shows 14 December 2026 + `aryankinha2@gmail.com` before upload
+- [x] Live privacy page pushed and verified: 14 December 2026 + `aryankinha2@gmail.com` (GitHub Pages, 14 Dec 2026)
 - [ ] App content: privacy policy, data safety (no collection), content rating, target audience 13+, ads = no, app access = no login, account deletion = no account creation, other declarations no, trader = non-trader
 - [ ] Decide brand/package name before first upload; after the first upload `com.aryankinha.until` is permanent
 - [ ] Verify identity and register package names in Manage account → Android developer verification

@@ -22,7 +22,7 @@ This sheet maps each relevant Google Play requirement to Until's behavior and to
 
 | Requirement | Until | Evidence |
 |---|---|---|
-| Privacy policy online | Active HTTPS page, publicly readable, no login, non-editable, names Until and developer, states practices, contact email and issue tracker, 14 Dec 2026 date | <https://aryankinha.github.io/Until/privacy.html>; `docs/privacy.html` |
+| Privacy policy online | Active HTTPS page, publicly readable, no login, non-editable, names Until and developer, states practices, contact email and issue tracker, 14 Dec 2026 date; live page re-verified after push | <https://aryankinha.github.io/Until/privacy.html>; `docs/privacy.html` |
 | Privacy policy in app | Home → Privacy (also in the empty state) opens a local policy screen with the policy summary, contact email link, and online policy link | `ui/PrivacyScreen.kt`, `ui/HomeScreen.kt` |
 | Data safety form | **No data collected or shared**; on-device storage is not collection | `play/data-safety.md`; `docs/research/05-quality-readiness.md` |
 | Data handling | Countdowns and widget settings stay in private SharedPreferences; Android backup disclosed and controlled by the OS | `data/*.kt`, `docs/privacy.html` |
