@@ -62,8 +62,8 @@ Screenshots show the home list, the detail screen, the widget settings, the dark
 
 - **App icon:** `Until app icon: a black lowercase u on warm paper with a clay dot.`
 - **Feature graphic:** `Until wordmark with one date, one number, and a widget reading 281 days.`
-- **01-home:** `Until home list with Today Event, End Game, and a quiet Past section.`
-- **02-detail:** `Today Event detail reading Today, with the full date and time.`
+- **01-home:** `Until home list with Japan trip, Marathon, and a quiet Past section.`
+- **02-detail:** `Japan trip detail reading Today, with the date and time.`
 - **03-widget-settings:** `Widget configuration with Number, Label, and Date starting points.`
 - **04-home-dark:** `Until home list in the dark paper theme.`
 - **05-privacy:** `In-app privacy screen explaining that Until does not collect data.`

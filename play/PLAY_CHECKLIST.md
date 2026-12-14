@@ -27,7 +27,7 @@
 - [ ] Store listing: copy from `play/listing.md`, upload graphics with alt text, add support email, privacy URL `https://aryankinha.github.io/Until/privacy.html`
 - [x] Live privacy page pushed and verified: 14 December 2026 + `aryankinha2@gmail.com` (GitHub Pages, 14 Dec 2026)
 - [ ] App content: privacy policy, data safety (no collection), content rating, target audience 13+, ads = no, app access = no login, account deletion = no account creation, other declarations no, trader = non-trader
-- [ ] Decide brand/package name before first upload; after the first upload `com.aryankinha.until` is permanent
+- [ ] Decide brand/package name before first upload; see `docs/BRAND-NAME-OPTIONS.md`; after the first upload `com.aryankinha.until` is permanent
 - [ ] Verify identity and register package names in Manage account → Android developer verification
 - [ ] Internal testing: optional sanity pass with the AAB
 - [ ] Closed testing: **12 testers opted in continuously for 14 days** (personal account created after 13 Nov 2023). Recruit 15 to allow dropouts.

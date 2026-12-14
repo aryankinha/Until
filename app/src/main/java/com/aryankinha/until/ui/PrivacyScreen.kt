@@ -76,7 +76,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
 
             Appear {
                 Column {
-                    SectionLabel("Privacy", Modifier.semantics { heading() })
+                    SectionLabel("Privacy")
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = "Your data stays here.",

@@ -85,10 +85,22 @@ Full specs: `docs/features/`; scoring: `docs/features/00-selection.md`.
 | Changelog / next steps | `docs/changelog-and-next-steps.md` |
 | Run state / decisions / drift | `docs/run/` |
 | Baseline / after screenshots | `artifacts/baseline/`, `artifacts/after/` |
-| Release artifacts | `Until-1.3.0.aab`, `Until-1.3.0.apk` |
-| Play pack | `play/` (listing, checklist, signing, notes, 1.3.0 screenshots) |
+| Release artifacts | `Until-1.3.1.aab`, `Until-1.3.1.apk` |
+| Play pack | `play/` (listing, policy compliance, checklist, signing, 1.3.1 screenshots) |
+| Brand decision | `docs/BRAND-NAME-OPTIONS.md` |
 
-## 9. Residual risks and next steps
+## 9. 1.3.1 Play-readiness pass
+
+The 1.3.1 build closes the Play policy and asset gaps found while preparing the submission:
+
+- **In-app privacy:** Home → Privacy is reachable from populated and empty Home states. It contains the policy summary, heading semantics, canonical `ACTION_SENDTO` email link, online policy link, backup/device-transfer disclosure, and last-updated date. No network, account, permission, or SDK was added.
+- **Live policy:** `docs/privacy.html` was pushed; the live GitHub Pages URL was re-fetched and shows 14 December 2026, `aryankinha2@gmail.com`, and the same backup/transfer wording as the app.
+- **Store assets:** six Play screenshots are 1080×2400 24-bit RGB PNGs with no alpha, showing home, detail, widget settings, dark home, privacy, and contact; the icon and feature graphic meet their specs. Listing copy, release notes, alt text, data safety, content rating, checklist, and compliance sheet are current.
+- **Version:** 1.3.1 (6), `Until-1.3.1.aab` / `.apk`, upload-key signed, 16 KB aligned, no `INTERNET`.
+- **Critic loop:** three independent reviewers initially scored 9/10 PASS, 8.5 FAIL, 8.5 FAIL; after fixing the live deploy, account-state drift, screenshot/copy details, and re-checking, all three returned **9.5/10 PASS**. Scorecards: `docs/critic/play-readiness-round-1.md`, `play-readiness-round-2.md`.
+- **Brand decision remains owner-side:** package `com.aryankinha.until` and the upload-key subject still expose the personal name. The package and app-signing identity become permanent on first upload; options are documented in `docs/BRAND-NAME-OPTIONS.md` and should be decided before uploading.
+
+## 10. Residual risks and next steps
 
 - **Not published.** Account, identity/device verification, 12-tester × 14-day closed test, production access, and console upload remain owner-side. The GitHub release still holds 1.2.1 assets.
 - **Phone install.** The OnePlus still has debug-signed 1.2; a Play install will not update over it. Uninstall first, with possible local-data loss.
@@ -99,4 +111,4 @@ Full specs: `docs/features/`; scoring: `docs/features/00-selection.md`.
 - **Launcher ghost IDs.** The Pixel launcher sometimes allocates two IDs per pin; the newest binds correctly, while the extra can render the auto-bound first event until configured. Launcher-driven and cosmetic.
 - **Verification depth.** No Compose UI/instrumentation tests, screenshot regression suite, baseline profile, R8, or CI workflow yet.
 
-Next: date kinds and export/import; strings/RTL/localized dates; taller widget bucket and generated previews; Compose UI tests and CI; then the Play closed test.
+Next: decide the public brand/package/key before the first upload, then create the app, complete App content and listing, run the 12-tester × 14-day closed test, apply for production access, and roll out. Product roadmap: date kinds/export-import, strings/RTL/localized dates, taller widget bucket/generated previews, Compose UI tests and CI.
