@@ -1,10 +1,10 @@
-# Until — autonomous research and feature pass
+# Until — autonomous research, feature, and Play-readiness pass
 
-December 2026. Version 1.3.0 (versionCode 5). Branch `main`; local commits only, nothing pushed, released, or uploaded.
+December 2026. Current build: 1.3.1 (versionCode 6). Branch `main`; pushed to GitHub. Not uploaded to Google Play or released.
 
 ## 1. Mission
 
-Take Until — a quiet, local-first countdown for Android — through research, reusable skill encoding, evidence-based feature selection, implementation, independent critic gates, and a shippable 1.3.0 build without breaking its identity.
+Take Until — a quiet, local-first countdown for Android — through research, reusable skill encoding, evidence-based feature selection, implementation, independent critic gates, and shippable 1.3.0 / 1.3.1 builds without breaking its identity.
 
 Hard constraints held throughout: no network, accounts, analytics, ads, backend, or new permissions; `targetSdk 36`; 16 KB page-size alignment; no foreground service, exact alarms, or per-second RemoteViews updates; existing countdowns and per-widget settings survive.
 
@@ -97,7 +97,7 @@ The 1.3.1 build closes the Play policy and asset gaps found while preparing the 
 - **Live policy:** `docs/privacy.html` was pushed; the live GitHub Pages URL was re-fetched and shows 14 December 2026, `aryankinha2@gmail.com`, and the same backup/transfer wording as the app.
 - **Store assets:** six Play screenshots are 1080×2400 24-bit RGB PNGs with no alpha, showing home, detail, widget settings, dark home, privacy, and contact; the icon and feature graphic meet their specs. Listing copy, release notes, alt text, data safety, content rating, checklist, and compliance sheet are current.
 - **Version:** 1.3.1 (6), `Until-1.3.1.aab` / `.apk`, upload-key signed, 16 KB aligned, no `INTERNET`.
-- **Critic loop:** three independent reviewers initially scored 9/10 PASS, 8.5 FAIL, 8.5 FAIL; after fixing the live deploy, account-state drift, screenshot/copy details, and re-checking, all three returned **9.5/10 PASS**. Scorecards: `docs/critic/play-readiness-round-1.md`, `play-readiness-round-2.md`.
+- **Critic loop:** three independent reviewers initially scored 9/10 PASS, 8.5 FAIL, 8.5 FAIL; after fixing the live deploy, account-state drift, screenshot/copy details, and re-checking, all three returned **9.5/10 PASS**. A separate final verifier then scored the final commit **9.6/10 PASS**. Scorecards: `docs/critic/play-readiness-round-1.md`, `play-readiness-round-2.md`, `play-readiness-final-verifier.md`.
 - **Brand decision remains owner-side:** package `com.aryankinha.until` and the upload-key subject still expose the personal name. The package and app-signing identity become permanent on first upload; options are documented in `docs/BRAND-NAME-OPTIONS.md` and should be decided before uploading.
 
 ## 10. Residual risks and next steps
