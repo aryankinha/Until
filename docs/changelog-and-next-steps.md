@@ -1,3 +1,21 @@
+# Until — 1.3.1 Play-readiness pass
+
+December 2026. Version 1.3.1 (6). This section supersedes the 1.3.0 section below for the current build.
+
+## What shipped
+
+- **In-app privacy policy:** Home → Privacy now opens a local policy screen with the data practices, a direct contact email, and a link to the full online policy. It is reachable from both populated and empty Home states. No network, account, permission, or SDK was added.
+- **Policy page:** `docs/privacy.html` adds `aryankinha2@gmail.com` and updates the date to 14 December 2026.
+- **Play screenshots:** six 1080×2400 24-bit RGB PNGs (no alpha) in `play/screenshots/`: home, detail, widget settings, dark home, privacy, privacy contact.
+- **Version and docs:** 1.3.1 (6), `Until-1.3.1.aab` / `.apk`, updated listing, release notes 6, checklist, data safety, content rating, signing, system report, and feature spec.
+- **Critic loop:** independent Play-compliance, UI/accessibility, and QA/release reviewers; their findings and fixes are recorded in `docs/critic/` and `docs/run/`.
+
+## Verification
+
+`./gradlew assembleDebug testDebugUnitTest lintDebug bundleRelease` pass with 14/14 tests and lint 0 errors. Emulator Pixel 8 API 36: Home → Privacy in light/dark, 1.0×/2.0×, 320 dp, empty and populated states, contact links, back navigation. Screenshots verified RGB 1080×2400.
+
+---
+
 # Until — 1.3.0 research + feature pass
 
 December 2026. Version 1.3.0 (5). This section supersedes the 1.2.1 section below for the current build.

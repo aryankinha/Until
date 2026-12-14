@@ -1,5 +1,7 @@
 # Content rating questionnaire
 
+Last verified: 14 December 2026 · version 1.3.1 (6).
+
 Play Console → App content → Content rating. Category: **Utility** (or Productivity).
 
 Answer **No** to all of these:

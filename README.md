@@ -42,6 +42,7 @@ The research and token specification are in [`docs/01-design-research.md`](docs/
 - **Three starting points** in widget config: Number, Label, Date; the full form remains below.
 - **Pin with a real preview**, and a confirmation Toast when the launcher places it.
 - **Delete is honest**: the dialog names how many placed widgets will ask you to choose another countdown.
+- **Privacy inside the app**: Home → Privacy explains what stays on the device, with a direct contact email and the full online policy.
 - Local storage only: no account, backend, sync, analytics, ads or unnecessary permissions. Only permission: `RECEIVE_BOOT_COMPLETED`.
 - No fixed `D–` in the app either: the home rows show `168 d`, and the detail reads `168 days`, with the unit in the event accent.
 
@@ -50,20 +51,20 @@ The research and token specification are in [`docs/01-design-research.md`](docs/
 The ready-to-sideload APK is at the project root:
 
 ```
-Until-1.3.0.apk
+Until-1.3.1.apk
 ```
 
 ```bash
-adb install -r Until-1.3.0.apk
+adb install -r Until-1.3.1.apk
 ```
 
-Version 5 / 1.3.0 is signed with the dedicated Play upload key, not the debug key. It does not install over the debug-signed 1.2; uninstall the old copy first. See [`play/SIGNING.md`](play/SIGNING.md). Minimum Android 8.0 (API 26), target API 36.
+Version 6 / 1.3.1 is signed with the dedicated Play upload key, not the debug key. It does not install over the debug-signed 1.2; uninstall the old copy first. See [`play/SIGNING.md`](play/SIGNING.md). Minimum Android 8.0 (API 26), target API 36.
 
 ## Play Store
 
-The Play bundle is `Until-1.3.0.aab` (versionCode 5), signed with the upload key. The local APK passes 16 KB page-size alignment. The privacy policy is published at <https://aryankinha.github.io/Until/privacy.html>.
+The Play bundle is `Until-1.3.1.aab` (versionCode 6), signed with the upload key. The local APK passes 16 KB page-size alignment. The privacy policy is published at <https://aryankinha.github.io/Until/privacy.html>.
 
-Everything that can be prepared outside Play Console is in [`play/`](play/): listing copy, 512 px icon, 1024×500 feature graphic, four phone screenshots, data-safety and content-rating answers, signing notes, and the publishing checklist. The remaining steps need the developer account: $25 registration, identity and device verification, the 12-tester/14-day closed test for new personal accounts, production access, and rollout.
+Everything that can be prepared outside Play Console is in [`play/`](play/): listing copy, 512 px icon, 1024×500 feature graphic, six phone screenshots (24-bit RGB PNG, no alpha), data-safety and content-rating answers, signing notes, and the publishing checklist. The remaining steps need the developer account: $25 registration, identity and device verification, the 12-tester/14-day closed test for new personal accounts, production access, and rollout.
 
 To build it yourself:
 
@@ -86,7 +87,7 @@ Checks:
 
 - `testDebugUnitTest` — calendar days, weeks, DST, ordering, hours/minutes to a timed event, widget detail formats, prefix/number parts. All pass.
 - `lintDebug` — zero errors.
-- `assembleRelease` / `bundleRelease` — succeeds; version 1.3.0 (5) is signed with the upload key.
+- `assembleRelease` / `bundleRelease` — succeeds; version 1.3.1 (6) is signed with the upload key.
 - End-to-end: create/edit/delete, time picker and clearing, title on/off, prefix Unit/None/In, formats Days/Weeks/Hours/Minutes/Months, details Date/Month/Time/Date + time, background None/Frost/Paper, accent, alignment, S/M/L, live preview updates, 4×2 ↔ 2×2 resize, widget tap, midnight rollover, and a **minute tick** on a minutes-formatted widget (observed 160,634 → 160,633 with the next alarm scheduled a minute out).
 - A sub-day formatting crash (DateTimeException on a ZonedDateTime/Instant mix) was caught during emulator testing and fixed before the release; the regression is covered by a unit test.
 

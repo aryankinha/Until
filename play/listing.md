@@ -1,5 +1,7 @@
 # Until — Play Store listing
 
+Last verified: 14 December 2026 · version 1.3.1 (6).
+
 Paste these into Play Console → Grow users → Store presence → Main store listing.
 
 ## App name (30 max)
@@ -14,7 +16,7 @@ Until — Countdown Widget
 A quiet countdown widget for the dates that matter
 ```
 
-54 characters.
+50 characters.
 
 ## Full description (4,000 max)
 
@@ -27,7 +29,7 @@ Make it yours: title on or off, a unit or D– prefix, date or time details, a F
 
 The day itself reads Today; after it, the count becomes days since and the event moves to a quiet Past section. Nothing is deleted automatically. Three starting points (Number, Label, Date) make the widget configurator quick, and the pin sheet previews the real card before you place it.
 
-Until is local-first. No account, no ads, no analytics, no tracking, and no internet permission. Your countdowns stay on your device.
+Until is local-first. No account, no ads, no analytics, no tracking, and no internet permission. Your countdowns stay on your device. The privacy policy is available inside the app and online at https://aryankinha.github.io/Until/privacy.html.
 
 A home-screen widget is included, with four sizes and a live preview in the widget settings.
 
@@ -50,21 +52,19 @@ Upload from this folder:
 |---|---|---|
 | App icon | `play/icon-512.png` | 512×512, 32-bit PNG, ≤1 MB |
 | Feature graphic | `play/feature-1024x500.png` | 1024×500, 24-bit PNG/JPEG |
-| Phone screenshots | `play/screenshots/01-home.png` … `04-home-dark.png` | 1080×2400 each, PNG/JPEG |
+| Phone screenshots | `play/screenshots/01-home.png` … `06-privacy-contact.png` | 1080×2400 each, 24-bit RGB PNG (no alpha), ≤8 MB |
 
-Screenshots show the home list, the detail screen, the widget settings with secondary metrics, and the dark theme.
+Screenshots show the home list, the detail screen, the widget settings, the dark theme, the in-app privacy policy, and its contact details.
 
 ## Release notes (500 max)
 
 ```
-Until 1.3.
-• Today, N days since, and a quiet Past section.
-• Three widget starting points: Number, Label, Date.
-• Real-size pin preview and a placed confirmation.
-• Delete tells you how many widgets will ask for another event.
-• A count-only 2×1 and a readable 2×2 date + time.
+Until 1.3.1.
+• Read the privacy policy inside the app from Home → Privacy.
+• Direct privacy contact email and updated policy date.
+• Prepared for the Google Play release.
 ```
 
 ## Contact email
 
-The listing uses `aryankinha2@gmail.com`, the address in the repository's git config. Play requires a monitored address; change it here and in Play Console if you want a dedicated support inbox. The privacy policy also links to the GitHub issue tracker.
+The listing uses `aryankinha2@gmail.com`, the address in the repository's git config. Play requires a monitored address; change it here and in Play Console if you want a dedicated support inbox. The privacy policy lists the email and the GitHub issue tracker.

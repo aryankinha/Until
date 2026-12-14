@@ -32,18 +32,18 @@ keyPassword=…
 ```bash
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
 ./gradlew bundleRelease
-cp app/build/outputs/bundle/release/app-release.aab Until-1.3.0.aab
+cp app/build/outputs/bundle/release/app-release.aab Until-1.3.1.aab
 ```
 
-The AAB in the repository is `Until-1.3.0.aab` (versionCode 5, versionName 1.3.0). A local install APK is `Until-1.3.0.apk`.
+The AAB in the repository is `Until-1.3.1.aab` (versionCode 6, versionName 1.3.1). A local install APK is `Until-1.3.1.apk`.
 
 ## Play App Signing
 
 1. Play Console → your app → Test and release → Setup → App integrity.
 2. Choose **Play App Signing** with a Google-generated app signing key (recommended).
-3. Upload `Until-1.3.0.aab`; Play enrols the upload certificate on the first upload.
+3. Upload `Until-1.3.1.aab`; Play enrols the upload certificate on the first upload.
 4. Download and store the app signing certificate from App integrity for your records.
 
 ## Important: phone signature
 
-The phone currently has the debug-signed 1.2 (versionCode 3). A Play install is signed by Google's app signing key, so it will not update over that build — or over the upload-key-signed `Until-1.3.0.apk`. Uninstall Until on the phone before installing from Play. Local countdowns may be lost; Android backup may restore them, but do not rely on it.
+The phone currently has the debug-signed 1.2 (versionCode 3). A Play install is signed by Google's app signing key, so it will not update over that build — or over the upload-key-signed `Until-1.3.1.apk`. Uninstall Until on the phone before installing from Play. Local countdowns may be lost; Android backup may restore them, but do not rely on it.

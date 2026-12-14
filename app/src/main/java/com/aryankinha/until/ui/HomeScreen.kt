@@ -47,6 +47,7 @@ fun HomeScreen(
     onNew: () -> Unit,
     onOpen: (String) -> Unit,
     onAddWidget: () -> Unit,
+    onPrivacy: () -> Unit,
 ) {
     val colors = LocalUntilColors.current
     val context = LocalContext.current
@@ -54,7 +55,7 @@ fun HomeScreen(
     val firstPastIndex = countdowns.indexOfFirst { daysBetween(today, it.date) < 0 }
 
     if (countdowns.isEmpty()) {
-        EmptyHome(today = today, onNew = onNew)
+        EmptyHome(today = today, onNew = onNew, onPrivacy = onPrivacy)
         return
     }
 
@@ -138,11 +139,18 @@ fun HomeScreen(
         item {
             Spacer(Modifier.height(28.dp))
             Appear(delayMillis = 90 + countdowns.size * 35) {
-                TextAction(
-                    text = "Add home screen widget",
-                    onClick = onAddWidget,
-                    color = colors.secondary,
-                )
+                Column {
+                    TextAction(
+                        text = "Add home screen widget",
+                        onClick = onAddWidget,
+                        color = colors.secondary,
+                    )
+                    TextAction(
+                        text = "Privacy",
+                        onClick = onPrivacy,
+                        color = colors.secondary,
+                    )
+                }
             }
         }
     }
@@ -178,7 +186,7 @@ private fun HomeHeader(today: LocalDate, onNew: () -> Unit, showAdd: Boolean = t
 }
 
 @Composable
-private fun EmptyHome(today: LocalDate, onNew: () -> Unit) {
+private fun EmptyHome(today: LocalDate, onNew: () -> Unit, onPrivacy: () -> Unit) {
     val colors = LocalUntilColors.current
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -214,6 +222,13 @@ private fun EmptyHome(today: LocalDate, onNew: () -> Unit) {
                         PrimaryButton(text = "New countdown", onClick = onNew)
                     }
                 }
+            }
+            Box(Modifier.padding(bottom = 4.dp)) {
+                TextAction(
+                    text = "Privacy",
+                    onClick = onPrivacy,
+                    color = colors.secondary,
+                )
             }
         }
     }

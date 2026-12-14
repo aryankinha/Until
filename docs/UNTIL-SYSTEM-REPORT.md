@@ -1,10 +1,20 @@
 # Until — system report
 
-**Report date:** 13 December 2026  
+**Report date:** 14 December 2026  
 **Product:** Until, a local-first countdown app and home-screen widget for Android  
-**Version:** 1.3.0 (versionCode 5)  
-**Repository:** `main` at the 1.3.0 feature commit · <https://github.com/aryankinha/Until>  
+**Version:** 1.3.1 (versionCode 6)  
+**Repository:** `main` at the 1.3.1 Play-readiness commit · <https://github.com/aryankinha/Until>  
 **Project path:** `/Users/aryankinha/Downloads/Until`
+
+## 1.3.1 delta (Play readiness)
+
+The 1.3.1 build closes the Play policy and asset gaps found while preparing the listing:
+
+- **In-app privacy:** Home → Privacy opens a local, scrollable policy screen with what Until stores, what it does not collect, backup/deletion/permission sections, a direct contact email (`aryankinha2@gmail.com`), and a link to the full online policy. The privacy link is available in both populated and empty Home states; no network or permission was added.
+- **Policy page:** `docs/privacy.html` now lists the contact email and a 14 December 2026 date.
+- **Play screenshots:** six 1080×2400 screenshots in `play/screenshots/` (home, detail, widget settings, dark home, privacy, privacy contact) are 24-bit RGB PNGs with no alpha, meeting Play's preview-asset requirement.
+- **Release:** 1.3.1 (6), `Until-1.3.1.aab` / `Until-1.3.1.apk`; listing, release notes (`play/release-notes-6.txt`), checklist, data-safety, content-rating, and signing docs updated.
+- **Verification:** 14 unit tests, lint, debug/release builds, emulator light/dark, 1.0×/2.0×, 320 dp, empty and populated Home privacy links, privacy scroll and contact links, plus independent Play/UI/QA critics.
 
 ## 1.3.0 delta (research + feature pass)
 
@@ -49,7 +59,7 @@ This is the whole-system report: product, UI, design system, widget runtime, dat
 
 Until is a deliberately narrow Android app: one countdown list, one detail screen, one editor, and a responsive RemoteViews home-screen widget. It is built to feel like a quiet Apple widget on Android: warm paper, ink, Inter with tabular numerals, hairline rules, no cards, no shadows, one accent, and one dominant number.
 
-The current build is **1.3.0 (5)**. It is functionally complete for its scope, Play-ready in its technical packaging, and locally signed with a dedicated upload key. It is **not published on Google Play yet**: the personal developer account, identity/device verification, the 12-tester × 14-day closed test, production access, and the console upload are still owner-side steps.
+The current build is **1.3.1 (6)**. It is functionally complete for its scope, Play-ready in its technical packaging, and locally signed with a dedicated upload key. It is **not published on Google Play yet**: the personal developer account, identity/device verification, the 12-tester × 14-day closed test, production access, and the console upload are still owner-side steps.
 
 The December design pass fixed the most damaging UX defects found by the four-agent audit:
 
@@ -60,7 +70,7 @@ The December design pass fixed the most damaging UX defects found by the four-ag
 - Widget text has an 11 dp floor, contrast-safe Frost, and system corners.
 - The home list survives 2.0× font scale without overlapping rows.
 - Config edits survive rotation.
-- Past rows read “d ago”.
+- Past rows read “d since”.
 - Haptics and reduced-motion handling were added.
 
 The main remaining product opportunity is the **post-date state**: Today, the day after, and a quiet archive. It is the emotional peak of a countdown and the emptiest screen in the category.
@@ -537,13 +547,13 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
 
 | Artifact | Size | Status |
 |---|---|---|
-| `Until-1.3.0.aab` | 8.2 MB | signed with upload key; current feature pass |
-| `Until-1.3.0.apk` | 8.6 MB | sideload/test; signed with upload key |
+| `Until-1.3.1.aab` | 8.2 MB | signed with upload key; current Play-readiness build |
+| `Until-1.3.1.apk` | 8.6 MB | sideload/test; signed with upload key |
 | `play/icon-512.png` | 512×512 | Play icon |
 | `play/feature-1024x500.png` | 1024×500 | feature graphic |
-| `play/screenshots/01–04` | 1080×2400 | 1.3.0 phone screenshots (home, detail, config, dark home) |
+| `play/screenshots/01–06` | 1080×2400 | 1.3.1 phone screenshots, 24-bit RGB PNG no alpha (home, detail, widget settings, dark home, privacy, privacy contact) |
 
-The GitHub release has no 1.3.0 assets yet; use the root AAB/APK. The 1.2.1 release predates the design pass. Re-upload before distribution. The **Play screenshot set** now comes from the 1.3.0 build.
+The GitHub release has no 1.3.1 assets yet; use the root AAB/APK. The 1.2.1 release predates the design pass. Re-upload before distribution. The **Play screenshot set** now comes from the 1.3.1 build.
 
 ### 12.4 Play readiness
 
@@ -551,15 +561,15 @@ The GitHub release has no 1.3.0 assets yet; use the root AAB/APK. The 1.2.1 rele
 |---|---|
 | Package name | `com.aryankinha.until` (permanent) |
 | Target API 36 | compliant with the Aug 2026 requirement |
-| AAB + Play App Signing | AAB signed with upload key; console enrollment pending |
+| AAB + Play App Signing | `Until-1.3.1.aab` signed with upload key; console enrollment pending |
 | 16 KB alignment | verified on APK |
-| Privacy policy | live |
+| Privacy policy | live online and inside the app (Home → Privacy) |
 | Data safety | no data collected/shared; answers in `play/data-safety.md` |
 | Content rating | Everyone / 13+; answers in `play/content-rating.md` |
 | Ads / login | none / none |
 | DSA trader | non-trader (free personal app) |
 | Support email | `aryankinha2@gmail.com` |
-| Account | personal $25 account, ID + device verification pending |
+| Account | personal account logged in; check identity/device verification and Android developer verification before upload |
 | Closed test | 12 testers × 14 continuous days, not started |
 | Production access | not applied |
 | Published | **no** |
@@ -714,7 +724,7 @@ Accounts, sync, cloud, notifications/alarms, recurring events, calendar import, 
 - `play/PLAY_CHECKLIST.md` — owner-side steps.
 - `play/icon-512.png`, `play/feature-1024x500.png`, `play/screenshots/`.
 - `play/upload-certificate.pem`; `keystore.properties.example`; `.gitignore` protects the key.
-- `Until-1.3.0.aab`, `Until-1.3.0.apk`; the GitHub release still holds 1.2.1 artifacts.
+- `Until-1.3.1.aab`, `Until-1.3.1.apk`; the GitHub release still holds 1.2.1 artifacts.
 
 ---
 
@@ -731,4 +741,4 @@ Accounts, sync, cloud, notifications/alarms, recurring events, calendar import, 
 
 ## 18. Bottom line
 
-Until is a small, coherent, local-first product with a distinctive visual language and a genuinely useful widget. The design pass removed the dead ends and the worst platform mismatches. The remaining work is mostly product design (the day after the date, pin confirmation, presets) and operational (Play account, closed test, refreshed release artifacts). The codebase is lean enough to keep improving without a rewrite: 24 Kotlin files, five widget layouts, one test file, no network, no analytics, no debt-heavy abstractions.
+Until is a small, coherent, local-first product with a distinctive visual language and a genuinely useful widget. The 1.3.1 pass adds the in-app privacy policy, compliant Play screenshots, and updated release assets. The remaining work is operational (Play account, closed test, production rollout) and the disclosed roadmap. The codebase is lean enough to keep improving without a rewrite: 24 Kotlin files, five widget layouts, one test file, no network, no analytics, no debt-heavy abstractions.

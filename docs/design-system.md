@@ -257,3 +257,10 @@ The system above is the target. This pass implemented the highest-impact parts a
 - **Delete:** names the number of bound widgets in the confirmation.
 - **2×1 / 2×2:** 2×1 is count-only (title/date hidden) with a 24/36 dp numeral by height; 2×2 date+time is two 11 dp lines.
 - **Quality:** extras cap in `stateDescription`; swatches 48 dp; corrupt-row tolerance; Frost default for old widgets; seconds rebase fallback; XML type floor 11; 2.0× detail hero steps; RTL chevron/push; Start/End alignment labels; pin binds only after the success callback: exact ID when supplied, otherwise the newest unconfigured widget.
+
+
+## 13. 1.3.1 Play-readiness delta
+
+- **Home footer:** `Privacy` sits under `Add home screen widget` in the list and at the bottom of the empty state. It is a quiet `TextAction` with a 48 dp target, `secondary` ink, and no new container.
+- **Privacy screen:** back chevron, eyebrow `PRIVACY`, 32/38 hero title, existing `body` and `SectionLabel` roles, 24 dp margins, 560 dp max width, hairline before contact. Sections cover storage, non-collection, Android backup, deletion, children, permissions, changes, email link, online policy link, and date. No cards, shadows, accents, or new tokens.
+- **Play screenshot spec:** `play/screenshots/` uses 1080×2400 24-bit RGB PNG (no alpha), six files.

@@ -34,6 +34,7 @@ private sealed interface Screen {
     data object Home : Screen
     data class Detail(val id: String) : Screen
     data class Edit(val id: String?) : Screen
+    data object Privacy : Screen
 }
 
 private val Screen.depth: Int
@@ -41,6 +42,7 @@ private val Screen.depth: Int
         Screen.Home -> 0
         is Screen.Detail -> 1
         is Screen.Edit -> 2
+        Screen.Privacy -> 1
     }
 
 private val Screen.saveKey: String
@@ -48,6 +50,7 @@ private val Screen.saveKey: String
         Screen.Home -> "home"
         is Screen.Detail -> "detail:$id"
         is Screen.Edit -> "edit:${id.orEmpty()}"
+        Screen.Privacy -> "privacy"
     }
 
 private fun screenFromKey(key: String): Screen = when {
@@ -56,6 +59,7 @@ private fun screenFromKey(key: String): Screen = when {
     key.startsWith("edit:") -> Screen.Edit(
         key.removePrefix("edit:").takeIf { it.isNotEmpty() }
     )
+    key == "privacy" -> Screen.Privacy
     else -> Screen.Home
 }
 
@@ -124,6 +128,7 @@ fun UntilApp(
                         onNew = { stack.add(Screen.Edit(null)) },
                         onOpen = { stack.add(Screen.Detail(it)) },
                         onAddWidget = { onRequestWidget(sorted.firstOrNull()?.id) },
+                        onPrivacy = { stack.add(Screen.Privacy) },
                     )
 
                     is Screen.Detail -> DetailScreen(
@@ -145,6 +150,10 @@ fun UntilApp(
                             repository.save(screen.id, title, date, time, colorKey)
                             stack.removeAt(stack.lastIndex)
                         },
+                    )
+
+                    Screen.Privacy -> PrivacyScreen(
+                        onBack = { stack.removeAt(stack.lastIndex) },
                     )
                 }
             }

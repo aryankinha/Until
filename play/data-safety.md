@@ -1,5 +1,7 @@
 # Data safety declaration
 
+Last verified: 14 December 2026 · version 1.3.1 (6). The policy is also readable inside the app at Home → Privacy.
+
 Play Console → App content → Data safety.
 
 | Question | Answer |
@@ -8,7 +10,7 @@ Play Console → App content → Data safety.
 | Is all user data collected by your app encrypted in transit? | Not applicable — no data is collected |
 | Do you provide a way for users to request deletion of their data? | Not applicable — no server-side data |
 | Data types collected or shared | **None** |
-| Privacy policy | `https://aryankinha.github.io/Until/privacy.html` |
+| Privacy policy | `https://aryankinha.github.io/Until/privacy.html` — also inside the app at Home → Privacy |
 
 Expected store badge: **No data collected**.
 
