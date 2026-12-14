@@ -1,6 +1,6 @@
 # Until — Google Play policy compliance sheet
 
-Last verified: 14 December 2026 · app version 1.3.1 (6) · package `com.aryankinha.until`.
+Last verified: 14 December 2026 · app version 1.3.1 (6) · package `com.untilstudio.until`.
 
 This sheet maps each relevant Google Play requirement to Until's behavior and to the evidence in this repository. It is a working compliance checklist, not legal advice.
 
@@ -54,12 +54,12 @@ This sheet maps each relevant Google Play requirement to Until's behavior and to
 - **App content:** Privacy policy → Ads (No) → App access (all available without special access) → Target audience (13+) → Content rating → Data safety (No collection). Complete before closed testing.
 - **Store presence:** Productivity category; support email `aryankinha2@gmail.com`; website; listing copy; graphics.
 - **Release:** internal testing optional; closed testing with at least 12 testers opted in continuously for 14 days (personal account created after 13 Nov 2023); apply for production access; production review and rollout.
-- **Android developer verification:** after upload check Manage account → Android developer verification; register `com.aryankinha.until` if not auto-registered. The page states all Play packages must be registered by 30 September 2026.
+- **Android developer verification:** after upload check Manage account → Android developer verification; register `com.untilstudio.until` if not auto-registered. The page states all Play packages must be registered by 30 September 2026.
 
 ## 5. Open owner-side items before first upload
 
-1. **Brand/name decision.** Current package `com.aryankinha.until`, developer profile `aryankinha`, support email `aryankinha2@gmail.com`, and upload-key subject `O=Aryan Kinha` expose a personal handle/name. The package and upload key can still be changed **before** the first Play upload; after first upload the package is permanent. Decide the brand before uploading (see suggestions in the run report / final response).
-2. **Play Console form.** Create the app with name `Until — Countdown Widget`, package `com.aryankinha.until` (or chosen brand package), en-US, App, Free, and the three declarations.
+1. **Brand/package decision.** Package and source namespace are now **`com.untilstudio.until`** (Until Studio); app display name remains Until. Developer profile `aryankinha` and support email `aryankinha2@gmail.com` are intentionally unchanged. The upload-key subject is still `O=Aryan Kinha`; regenerating it under Until Studio is optional but must happen before the first upload. After the first upload the package and app-signing identity are permanent. See `docs/BRAND-NAME-OPTIONS.md`.
+2. **Play Console form.** Create the app with name `Until — Countdown Widget`, package `com.untilstudio.until`, en-US, App, Free, and the three declarations.
 3. **Account checks.** Confirm identity verification, device verification if prompted, and Android developer verification registration.
 4. **Closed testing.** Recruit 15–20 testers, run 14 continuous days, apply for production access.
 5. **Play signing backup.** Keep `~/keystores/until-upload.jks` and its credentials backed up outside the repo.

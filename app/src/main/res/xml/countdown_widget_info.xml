@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:configure="com.aryankinha.until.widget.WidgetConfigActivity"
+    android:configure="com.untilstudio.until.widget.WidgetConfigActivity"
     android:description="@string/widget_description"
     android:initialLayout="@layout/widget_wide"
     android:minHeight="110dp"

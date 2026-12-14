@@ -1,6 +1,6 @@
 # Until 1.2.1 — Codebase & UI Audit
 
-Read: all 26 Kotlin files, 4 widget layouts, drawables, theme/resources, six design docs. Live pass: Pixel 8 API 36 emulator, 1080×2400, 420 dpi (411×914 dp), light/dark, font scale 1.0/1.3, 320 dp. No app code changed. 23 captures in `artifacts/audit/`; `artifacts/store-*`/`v12b-*` reused for states no longer reproducible. Paths relative to `app/src/main/java/com/aryankinha/until/` unless prefixed `res/`.
+Read: all 26 Kotlin files, 4 widget layouts, drawables, theme/resources, six design docs. Live pass: Pixel 8 API 36 emulator, 1080×2400, 420 dpi (411×914 dp), light/dark, font scale 1.0/1.3, 320 dp. No app code changed. 23 captures in `artifacts/audit/`; `artifacts/store-*`/`v12b-*` reused for states no longer reproducible. Paths relative to `app/src/main/java/com/untilstudio/until/` unless prefixed `res/`.
 
 ## 1. Screen map
 
@@ -16,7 +16,7 @@ No Navigation-Compose. `UntilApp.kt:31-95` holds a saveable `mutableStateListOf<
 | Widget config | `WidgetConfigActivity.kt:85` (`APPWIDGET_CONFIGURE`, reconfigurable) | Live preview + 11 rows | `artifacts/store-config-light.png`; `artifacts/audit/11-widget-config-dark.png`, `artifacts/audit/12-widget-config-dark-bottom.png` |
 | Pin sheet | `MainActivity.kt:61` | Place 4×2 widget | `artifacts/audit/08-pin-sheet-dark.png`; `artifacts/audit/09-launcher-widget-dark.png` |
 | Widget | `WidgetRenderer.kt:112` → 4 layouts | Counts at four sizes | `artifacts/audit/09-launcher-widget-dark.png`; empty `artifacts/audit/23-widget-empty-dark.png`; 4×4 `artifacts/v12b-large-right.png` |
-| Debug lab | `app/src/debug/java/com/aryankinha/until/WidgetLabActivity.kt:51` (debug only) | All sizes over a wallpaper | `artifacts/v11-lab.png` |
+| Debug lab | `app/src/debug/java/com/untilstudio/until/WidgetLabActivity.kt:51` (debug only) | All sizes over a wallpaper | `artifacts/v11-lab.png` |
 
 ## 2. Component inventory
 

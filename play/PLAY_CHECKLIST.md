@@ -22,12 +22,12 @@
 - [x] Play Console account exists: personal account `aryankinha` (ID 5822936110590617619, non-trader; logged in 14 Dec 2026)
 - [ ] Confirm identity verification is complete in Developer account / Play Console mobile app
 - [ ] Device verification task (Play Console mobile app on a non-rooted Android 10+ phone, if Home shows it)
-- [ ] Create the app: name **Until — Countdown Widget**, package `com.aryankinha.until`, default language en-US, free, app (not game)
+- [ ] Create the app: name **Until — Countdown Widget**, package `com.untilstudio.until`, default language en-US, free, app (not game)
 - [ ] Enrol in Play App Signing and upload `Until-1.3.1.aab`
 - [ ] Store listing: copy from `play/listing.md`, upload graphics with alt text, add support email, privacy URL `https://aryankinha.github.io/Until/privacy.html`
 - [x] Live privacy page pushed and verified: 14 December 2026 + `aryankinha2@gmail.com` (GitHub Pages, 14 Dec 2026)
 - [ ] App content: privacy policy, data safety (no collection), content rating, target audience 13+, ads = no, app access = no login, account deletion = no account creation, other declarations no, trader = non-trader
-- [ ] Decide brand/package name before first upload; see `docs/BRAND-NAME-OPTIONS.md`; after the first upload `com.aryankinha.until` is permanent
+- [x] Brand/package set to **Until Studio** / `com.untilstudio.until`; app display name, support email, and developer name unchanged. Optional before upload: regenerate upload key subject under Until Studio (currently `O=Aryan Kinha`); package/app-signing identity becomes permanent after upload
 - [ ] Verify identity and register package names in Manage account → Android developer verification
 - [ ] Internal testing: optional sanity pass with the AAB
 - [ ] Closed testing: **12 testers opted in continuously for 14 days** (personal account created after 13 Nov 2023). Recruit 15 to allow dropouts.
@@ -39,7 +39,7 @@
 
 | Item | Value |
 |---|---|
-| Package | `com.aryankinha.until` (permanent) |
+| Package | `com.untilstudio.until` (permanent) |
 | Version | 1.3.1 (6) |
 | Min / target SDK | 26 / 36 |
 | Size | ~8.2 MB AAB, ~8.6 MB APK |

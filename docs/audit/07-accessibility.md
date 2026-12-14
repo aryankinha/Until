@@ -1,6 +1,6 @@
 # Until 1.2.1 — Accessibility & quality audit
 
-Scope: Compose screens/components, `WidgetRenderer`, four layouts, drawables, theme, resources; live pass on Pixel 8 API 36 (411×914 dp, 420 dpi) at font_scale 1.0 and 2.0, plus a placed 4×2 widget and its pin sheet. No app code changed. Paths are relative to `app/src/main/java/com/aryankinha/until/`, or to `app/src/main/res/` for XML resources.
+Scope: Compose screens/components, `WidgetRenderer`, four layouts, drawables, theme, resources; live pass on Pixel 8 API 36 (411×914 dp, 420 dpi) at font_scale 1.0 and 2.0, plus a placed 4×2 widget and its pin sheet. No app code changed. Paths are relative to `app/src/main/java/com/untilstudio/until/`, or to `app/src/main/res/` for XML resources.
 
 **Verdict.** Type is disciplined: every Compose style uses `sp` for size *and* line height, the palette clears 4.5:1, and `selectable`/`BackHandler` are correct. Failures cluster in two places — **widget surfaces whose ink follows the system theme rather than the surface** (worst case 1.49:1), and **widget settings, whose controls are 12–44 dp wide and ignore font scale**. Three P0, fifteen P1, six P2.
 

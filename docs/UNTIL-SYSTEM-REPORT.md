@@ -14,6 +14,7 @@ The 1.3.1 build closes the Play policy and asset gaps found while preparing the 
 - **Policy page:** `docs/privacy.html` lists the contact email, a 14 December 2026 date, and the Android backup/device-transfer disclosure.
 - **Play screenshots:** six 1080×2400 screenshots in `play/screenshots/` (home, detail, widget settings, dark home, privacy, privacy contact) are 24-bit RGB PNGs with no alpha, meeting Play's preview-asset requirement; all six are pixel-exact 1.3.1 captures.
 - **Release:** 1.3.1 (6), `Until-1.3.1.aab` / `Until-1.3.1.apk`; listing, release notes (`play/release-notes-6.txt`), checklist, data-safety, content-rating, and signing docs updated.
+- **Package identity:** `applicationId`/`namespace` are **`com.untilstudio.until`** (Until Studio), while the app display name remains Until. The support email and public developer name are unchanged. The upload-key subject remains `O=Aryan Kinha`; regeneration is optional before the first upload.
 - **Verification:** 14 unit tests, lint, debug/release builds, emulator light/dark, 1.0×/2.0×, 320 dp, empty and populated Home privacy links, privacy scroll/contact links, and rotation. Three independent critics returned **9.5/10 PASS** each after re-review (`docs/critic/play-readiness-round-1.md`, `round-2.md`).
 
 ## 1.3.0 delta (research + feature pass)
@@ -144,7 +145,7 @@ Out of scope by design: accounts, sync, cloud, notifications, alarms, recurring 
 
 | Package | Responsibility |
 |---|---|
-| `com.aryankinha.until` | `MainActivity`, `UntilApplication`, pin flow |
+| `com.untilstudio.until` | `MainActivity`, `UntilApplication`, pin flow |
 | `data` | `Countdown`, `CountdownStore`, `AppRepository`, display enums, `WidgetSettings`, `WidgetStore` |
 | `domain` | Civil-date math, formatting, sorting, countdown amounts, extras, live residual |
 | `ui` | Compose screens, components, theme, calendar, time, entrance, haptics |
@@ -530,7 +531,7 @@ Published at <https://aryankinha.github.io/Until/privacy.html> (HTTP 200, GitHub
 | compileSdk / targetSdk | 36 |
 | minSdk | 26 |
 | Compose BOM | 2025.10.01 |
-| Application id | `com.aryankinha.until` |
+| Application id | `com.untilstudio.until` |
 | Version | 1.3.1 (6) |
 
 ### 12.2 Commands
@@ -559,7 +560,7 @@ The GitHub release has no 1.3.1 assets yet; use the root AAB/APK. The 1.2.1 rele
 
 | Item | Status |
 |---|---|
-| Package name | `com.aryankinha.until` (permanent) |
+| Package name | `com.untilstudio.until` (permanent) |
 | Target API 36 | compliant with the Aug 2026 requirement |
 | AAB + Play App Signing | `Until-1.3.1.aab` signed with upload key; console enrollment pending |
 | 16 KB alignment | verified on APK |

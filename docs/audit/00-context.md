@@ -11,7 +11,7 @@ Filled from the repository, not from assumptions.
 | Widgets | XML RemoteViews (not Glance) |
 | Project | `/Users/aryankinha/Downloads/Until` |
 | Version | 1.2.1 (versionCode 4) |
-| App id | `com.aryankinha.until` |
+| App id | `com.untilstudio.until` |
 | Permissions | `RECEIVE_BOOT_COMPLETED` only; no `INTERNET` |
 | Design reference | Apple HIG, WidgetKit, iOS 17/18/26 |
 | Existing screenshots | `artifacts/` (store, phone, v12 widget states) |

@@ -125,14 +125,14 @@ unzip -l Until-1.2.1.apk | grep -E "lib/.*\.so$"                              # 
 
 # Font scale sweep (app + widget)
 adb shell settings put system font_scale 2.0
-adb shell am force-stop com.aryankinha.until
-adb shell am start -n com.aryankinha.until/.MainActivity
+adb shell am force-stop com.untilstudio.until
+adb shell am start -n com.untilstudio.until/.MainActivity
 adb exec-out screencap -p > artifacts/after/home-font200.png
 adb shell settings put system font_scale 1.0
 
 # RTL + pseudo-locale
 adb shell setprop persist.sys.locale ar
-adb shell am force-stop com.aryankinha.until && adb shell am start -n com.aryankinha.until/.MainActivity
+adb shell am force-stop com.untilstudio.until && adb shell am start -n com.untilstudio.until/.MainActivity
 adb shell setprop persist.sys.locale en-XA   # then re-check truncation
 adb shell setprop persist.sys.locale en-US
 
@@ -146,7 +146,7 @@ adb shell settings put secure enabled_accessibility_services com.google.android.
 adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml
 
 # Cold start (3 runs, release build on hardware)
-adb shell am start -W -n com.aryankinha.until/.MainActivity | grep TotalTime
+adb shell am start -W -n com.untilstudio.until/.MainActivity | grep TotalTime
 ```
 
 Do not run the font-scale and locale commands against the OnePlus; project rules reserve it for manual widget checks.

@@ -8,6 +8,7 @@ December 2026. Version 1.3.1 (6). This section supersedes the 1.3.0 section belo
 - **Policy page:** `docs/privacy.html` adds `aryankinha2@gmail.com` and updates the date to 14 December 2026.
 - **Play screenshots:** six 1080×2400 24-bit RGB PNGs (no alpha) in `play/screenshots/`: home, detail, widget settings, dark home, privacy, privacy contact. All six are current 1.3.1 captures.
 - **Version and docs:** 1.3.1 (6), `Until-1.3.1.aab` / `.apk`, updated listing, release notes 6, checklist, data safety, content rating, signing, system report, and feature spec.
+- **Package identity:** `applicationId`/`namespace` changed from `com.aryankinha.until` to **`com.untilstudio.until`** (Until Studio); app display name, support email, and developer name remain unchanged. Existing sideload data is not migrated because the package is new.
 - **Critic loop:** independent Play-compliance, UI/accessibility, and QA/release reviewers; their findings and fixes are recorded in `docs/critic/` and `docs/run/`.
 
 ## Verification

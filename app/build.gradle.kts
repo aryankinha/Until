@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.aryankinha.until"
+    namespace = "com.untilstudio.until"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.aryankinha.until"
+        applicationId = "com.untilstudio.until"
         minSdk = 26
         targetSdk = 36
         versionCode = 6
