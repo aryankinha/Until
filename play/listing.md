@@ -38,7 +38,7 @@ Until is a small personal tool for the dates you don't want to miss.
 
 ## Category and tags
 
-- Category: **Productivity**
+- Store category: **Productivity** (the content-rating questionnaire's own category is separate: **Utility**; the content answers are unchanged)
 - Tags: `countdown`, `widget`, `timer`, `reminder`
 - Contact email: `aryankinha2@gmail.com` (from git config; replace if you prefer a dedicated address)
 - Website: `https://github.com/aryankinha/Until`
@@ -53,8 +53,21 @@ Upload from this folder:
 | App icon | `play/icon-512.png` | 512×512, 32-bit PNG, ≤1 MB |
 | Feature graphic | `play/feature-1024x500.png` | 1024×500, 24-bit PNG/JPEG |
 | Phone screenshots | `play/screenshots/01-home.png` … `06-privacy-contact.png` | 1080×2400 each, 24-bit RGB PNG (no alpha), ≤8 MB |
+| Alt text | see below | required for accessibility; ≤140 characters each |
 
 Screenshots show the home list, the detail screen, the widget settings, the dark theme, the in-app privacy policy, and its contact details.
+
+
+## Alt text for Play graphics
+
+- **App icon:** `Until app icon: a black lowercase u on warm paper with a clay dot.`
+- **Feature graphic:** `Until wordmark with one date, one number, and a widget reading 281 days.`
+- **01-home:** `Until home list with Today Event, End Game, and a quiet Past section.`
+- **02-detail:** `Today Event detail reading Today, with the full date and time.`
+- **03-widget-settings:** `Widget configuration with Number, Label, and Date starting points.`
+- **04-home-dark:** `Until home list in the dark paper theme.`
+- **05-privacy:** `In-app privacy screen explaining that Until does not collect data.`
+- **06-privacy-contact:** `In-app privacy contact details with email and the full online policy.`
 
 ## Release notes (500 max)
 
@@ -62,7 +75,6 @@ Screenshots show the home list, the detail screen, the widget settings, the dark
 Until 1.3.1.
 • Read the privacy policy inside the app from Home → Privacy.
 • Direct privacy contact email and updated policy date.
-• Prepared for the Google Play release.
 ```
 
 ## Contact email

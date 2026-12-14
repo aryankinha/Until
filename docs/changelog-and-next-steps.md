@@ -4,9 +4,9 @@ December 2026. Version 1.3.1 (6). This section supersedes the 1.3.0 section belo
 
 ## What shipped
 
-- **In-app privacy policy:** Home → Privacy now opens a local policy screen with the data practices, a direct contact email, and a link to the full online policy. It is reachable from both populated and empty Home states. No network, account, permission, or SDK was added.
+- **In-app privacy policy:** Home → Privacy now opens a local policy screen with the data practices, backup/device-transfer detail, heading semantics, a direct contact email via canonical `ACTION_SENDTO`, and a link to the full online policy. It is reachable from both populated and empty Home states. No network, account, permission, or SDK was added.
 - **Policy page:** `docs/privacy.html` adds `aryankinha2@gmail.com` and updates the date to 14 December 2026.
-- **Play screenshots:** six 1080×2400 24-bit RGB PNGs (no alpha) in `play/screenshots/`: home, detail, widget settings, dark home, privacy, privacy contact.
+- **Play screenshots:** six 1080×2400 24-bit RGB PNGs (no alpha) in `play/screenshots/`: home, detail, widget settings, dark home, privacy, privacy contact. All six are current 1.3.1 captures.
 - **Version and docs:** 1.3.1 (6), `Until-1.3.1.aab` / `.apk`, updated listing, release notes 6, checklist, data safety, content rating, signing, system report, and feature spec.
 - **Critic loop:** independent Play-compliance, UI/accessibility, and QA/release reviewers; their findings and fixes are recorded in `docs/critic/` and `docs/run/`.
 

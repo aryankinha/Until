@@ -64,7 +64,7 @@ Version 6 / 1.3.1 is signed with the dedicated Play upload key, not the debug ke
 
 The Play bundle is `Until-1.3.1.aab` (versionCode 6), signed with the upload key. The local APK passes 16 KB page-size alignment. The privacy policy is published at <https://aryankinha.github.io/Until/privacy.html>.
 
-Everything that can be prepared outside Play Console is in [`play/`](play/): listing copy, 512 px icon, 1024×500 feature graphic, six phone screenshots (24-bit RGB PNG, no alpha), data-safety and content-rating answers, signing notes, and the publishing checklist. The remaining steps need the developer account: $25 registration, identity and device verification, the 12-tester/14-day closed test for new personal accounts, production access, and rollout.
+Everything that can be prepared outside Play Console is in [`play/`](play/): listing copy, 512 px icon, 1024×500 feature graphic, six phone screenshots (24-bit RGB PNG, no alpha), data-safety and content-rating answers, the policy compliance sheet (`play/POLICY_COMPLIANCE.md`), signing notes, and the publishing checklist. The remaining steps need the developer account: $25 registration, identity and device verification, the 12-tester/14-day closed test for new personal accounts, production access, and rollout.
 
 To build it yourself:
 

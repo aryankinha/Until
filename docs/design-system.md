@@ -262,5 +262,5 @@ The system above is the target. This pass implemented the highest-impact parts a
 ## 13. 1.3.1 Play-readiness delta
 
 - **Home footer:** `Privacy` sits under `Add home screen widget` in the list and at the bottom of the empty state. It is a quiet `TextAction` with a 48 dp target, `secondary` ink, and no new container.
-- **Privacy screen:** back chevron, eyebrow `PRIVACY`, 32/38 hero title, existing `body` and `SectionLabel` roles, 24 dp margins, 560 dp max width, hairline before contact. Sections cover storage, non-collection, Android backup, deletion, children, permissions, changes, email link, online policy link, and date. No cards, shadows, accents, or new tokens.
+- **Privacy screen:** back chevron, eyebrow `PRIVACY`, 32/38 hero title with `heading()` semantics, existing `body` and `SectionLabel` roles (section labels are headings), 24 dp margins, 560 dp max width, hairline before contact. Sections cover storage, non-collection, Android backup/device transfer, deletion, children, permissions, changes, email link (`ACTION_SENDTO`), online policy link, and date. No cards, shadows, accents, or new tokens.
 - **Play screenshot spec:** `play/screenshots/` uses 1080×2400 24-bit RGB PNG (no alpha), six files.

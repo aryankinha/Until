@@ -20,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aryankinha.until.ui.components.BackButton
@@ -39,7 +41,11 @@ fun PrivacyScreen(onBack: () -> Unit) {
     val context = LocalContext.current
 
     fun open(url: String) {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        val intent = if (url.startsWith("mailto:")) {
+            Intent(Intent.ACTION_SENDTO, Uri.parse(url))
+        } else {
+            Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        }
         runCatching { context.startActivity(intent) }
             .onFailure {
                 Toast.makeText(context, "No app available to open this link.", Toast.LENGTH_SHORT)
@@ -70,12 +76,13 @@ fun PrivacyScreen(onBack: () -> Unit) {
 
             Appear {
                 Column {
-                    SectionLabel("Privacy")
+                    SectionLabel("Privacy", Modifier.semantics { heading() })
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = "Your data stays here.",
                         style = UntilType.heroTitle.copy(fontSize = 32.sp, lineHeight = 38.sp),
                         color = colors.text,
+                        modifier = Modifier.semantics { heading() },
                     )
                     Spacer(Modifier.height(14.dp))
                     Text(
@@ -98,7 +105,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
             )
             PrivacySection(
                 title = "Android backup",
-                body = "If you have Android backup enabled, your device's operating system may include app data in a backup to your Google account. That backup is controlled by Android and Google, not by Until, and Until does not receive a copy of it. You can turn Android backup off in your device settings.",
+                body = "If you have Android backup enabled, your device's operating system may include app data in a backup to your Google account, or transfer it to a new device. That backup or transfer is controlled by Android and Google, not by Until, and Until does not receive a copy of it. You can turn Android backup off in your device settings.",
             )
             PrivacySection(
                 title = "Deleting your data",
@@ -121,8 +128,8 @@ fun PrivacyScreen(onBack: () -> Unit) {
             Hairline()
             Spacer(Modifier.height(20.dp))
 
-            SectionLabel("Contact")
-            Spacer(Modifier.height(6.dp))
+            SectionLabel("Contact", Modifier.semantics { heading() })
+            Spacer(Modifier.height(8.dp))
             TextAction(
                 text = "Email $PRIVACY_EMAIL",
                 onClick = { open("mailto:$PRIVACY_EMAIL") },
@@ -155,8 +162,8 @@ fun PrivacyScreen(onBack: () -> Unit) {
 private fun PrivacySection(title: String, body: String) {
     val colors = LocalUntilColors.current
     Column(Modifier.padding(bottom = 24.dp)) {
-        SectionLabel(title)
-        Spacer(Modifier.height(7.dp))
+        SectionLabel(title, Modifier.semantics { heading() })
+        Spacer(Modifier.height(8.dp))
         Text(
             text = body,
             style = UntilType.body,

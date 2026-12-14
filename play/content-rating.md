@@ -2,7 +2,7 @@
 
 Last verified: 14 December 2026 · version 1.3.1 (6).
 
-Play Console → App content → Content rating. Category: **Utility** (or Productivity).
+Play Console → App content → Content rating. IARC questionnaire category: **Utility** (distinct from the store category **Productivity** in `listing.md`).
 
 Answer **No** to all of these:
 

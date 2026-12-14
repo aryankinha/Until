@@ -138,7 +138,7 @@ fun HomeScreen(
         }
         item {
             Spacer(Modifier.height(28.dp))
-            Appear(delayMillis = 90 + countdowns.size * 35) {
+            Appear {
                 Column {
                     TextAction(
                         text = "Add home screen widget",

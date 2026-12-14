@@ -15,15 +15,18 @@
 - [x] Data safety answers: `play/data-safety.md`
 - [x] Content rating answers: `play/content-rating.md`
 - [x] Release notes: `play/release-notes-6.txt`
+- [x] Policy compliance sheet: `play/POLICY_COMPLIANCE.md`
 
 ## Still needs your account
 
-- [ ] Play Console account ($25, 18+, government ID + card in your name)
-- [ ] Device verification (Play Console mobile app on the OnePlus)
+- [x] Play Console account exists: personal account `aryankinha` (ID 5822936110590617619, non-trader; logged in 14 Dec 2026)
+- [ ] Confirm identity verification is complete in Developer account / Play Console mobile app
+- [ ] Device verification task (Play Console mobile app on a non-rooted Android 10+ phone, if Home shows it)
 - [ ] Create the app: name **Until — Countdown Widget**, package `com.aryankinha.until`, default language en-US, free, app (not game)
 - [ ] Enrol in Play App Signing and upload `Until-1.3.1.aab`
-- [ ] Store listing: copy from `play/listing.md`, upload graphics, add support email, privacy URL `https://aryankinha.github.io/Until/privacy.html`
-- [ ] App content: data safety, content rating, target audience 13+, ads = no, app access = no login, trader = non-trader
+- [ ] Store listing: copy from `play/listing.md`, upload graphics with alt text, add support email, privacy URL `https://aryankinha.github.io/Until/privacy.html`
+- [ ] Publish live privacy page (push to GitHub Pages) and re-verify the URL shows 14 December 2026 + `aryankinha2@gmail.com` before upload
+- [ ] App content: privacy policy, data safety (no collection), content rating, target audience 13+, ads = no, app access = no login, account deletion = no account creation, other declarations no, trader = non-trader
 - [ ] Decide brand/package name before first upload; after the first upload `com.aryankinha.until` is permanent
 - [ ] Verify identity and register package names in Manage account → Android developer verification
 - [ ] Internal testing: optional sanity pass with the AAB

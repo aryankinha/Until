@@ -47,7 +47,7 @@ Date: 14 December 2026. Target: 1.3.1 (versionCode 6).
 
 - `TextAction`/clickable rows use role Button and ≥48 dp targets.
 - Privacy screen is a single scrollable reading column; headings are text, reading order top-to-bottom.
-- Links have descriptive labels: `Email aryankinha2@gmail.com`, `Open privacy policy online`.
+- Links have descriptive labels: `Email aryankinha2@gmail.com`, `Open the full policy online`.
 - Supports 2.0× font scale, 320 dp width, RTL (no directional glyphs), dark theme, reduced motion.
 
 ## 7. Battery / privacy
@@ -59,8 +59,8 @@ Date: 14 December 2026. Target: 1.3.1 (versionCode 6).
 ## 8. Tests
 
 - Unit tests: existing 14 pass unchanged.
-- Manual emulator: Home → Privacy in light/dark, 1.0×/2.0×, 320 dp; Back returns; online link opens browser; email link resolves to `mailto:`.
-- Screenshots: refresh `artifacts/after/` for home/privacy and `play/screenshots/` as 24-bit RGB PNGs; verify 2–8 phone screenshots, 1080×2400, no alpha.
+- Manual emulator: Home → Privacy in light/dark, 1.0×/2.0×, 320 dp, empty/populated; Back returns; online link opens the browser; email link resolves via canonical `ACTION_SENDTO` to the system mail app; rotated screen preserves the route.
+- Screenshots: `artifacts/after/20-…34-…` captures and six `play/screenshots/` as 24-bit RGB PNGs; verify 2–8 phone screenshots, 1080×2400, no alpha.
 - Critic review: Play compliance, UI/accessibility, QA/release.
 
 ## 9. Rollback

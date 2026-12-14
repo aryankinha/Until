@@ -10,9 +10,9 @@
 
 The 1.3.1 build closes the Play policy and asset gaps found while preparing the listing:
 
-- **In-app privacy:** Home → Privacy opens a local, scrollable policy screen with what Until stores, what it does not collect, backup/deletion/permission sections, a direct contact email (`aryankinha2@gmail.com`), and a link to the full online policy. The privacy link is available in both populated and empty Home states; no network or permission was added.
-- **Policy page:** `docs/privacy.html` now lists the contact email and a 14 December 2026 date.
-- **Play screenshots:** six 1080×2400 screenshots in `play/screenshots/` (home, detail, widget settings, dark home, privacy, privacy contact) are 24-bit RGB PNGs with no alpha, meeting Play's preview-asset requirement.
+- **In-app privacy:** Home → Privacy opens a local, scrollable policy screen with what Until stores, what it does not collect, backup/device-transfer/deletion/permission sections, heading semantics, a direct contact email (`aryankinha2@gmail.com`) via canonical `ACTION_SENDTO`, and a link to the full online policy. The privacy link is available in both populated and empty Home states; no network or permission was added.
+- **Policy page:** `docs/privacy.html` lists the contact email, a 14 December 2026 date, and the Android backup/device-transfer disclosure.
+- **Play screenshots:** six 1080×2400 screenshots in `play/screenshots/` (home, detail, widget settings, dark home, privacy, privacy contact) are 24-bit RGB PNGs with no alpha, meeting Play's preview-asset requirement; all six are pixel-exact 1.3.1 captures.
 - **Release:** 1.3.1 (6), `Until-1.3.1.aab` / `Until-1.3.1.apk`; listing, release notes (`play/release-notes-6.txt`), checklist, data-safety, content-rating, and signing docs updated.
 - **Verification:** 14 unit tests, lint, debug/release builds, emulator light/dark, 1.0×/2.0×, 320 dp, empty and populated Home privacy links, privacy scroll and contact links, plus independent Play/UI/QA critics.
 
@@ -508,7 +508,7 @@ Published at <https://aryankinha.github.io/Until/privacy.html> (HTTP 200, GitHub
 
 ## 11. Performance and battery
 
-- 24 Kotlin files, ~4,223 lines; 5 widget layouts; Compose BOM 2025.10.01; only core-ktx, activity-compose, lifecycle-runtime-compose, Compose UI/foundation/material3, JUnit.
+- 27 main Kotlin files (~4,600 lines), 3 test files, 1 debug-only lab file; 5 widget layouts; Compose BOM 2025.10.01; only core-ktx, activity-compose, lifecycle-runtime-compose, Compose UI/foundation/material3, JUnit.
 - AAB 8.2 MB; APK 8.6 MB; no native libs beyond `androidx.graphics.path`; 16 KB page-size alignment verified on the APK.
 - `updatePeriodMillis=0`; no continuous work; one allow-while-idle alarm; `Chronometer` for seconds; no per-second RemoteViews updates.
 - Widget update receiver is short; no network, images, collections, or foreground service.
@@ -531,7 +531,7 @@ Published at <https://aryankinha.github.io/Until/privacy.html> (HTTP 200, GitHub
 | minSdk | 26 |
 | Compose BOM | 2025.10.01 |
 | Application id | `com.aryankinha.until` |
-| Version | 1.3.0 (5) |
+| Version | 1.3.1 (6) |
 
 ### 12.2 Commands
 
@@ -601,7 +601,7 @@ The personal-account rule applies to accounts created after 13 Nov 2023: a close
 ### 13.2 Manual
 
 - Pixel 8 API 36 emulator, 1080×2400, 420 dpi: light/dark, 1.0/2.0 font scale, 320 dp, resize, pin, empty widget, config extras, midnight/minute semantics.
-- OnePlus CPH2585, Android 16, 1080×2376, 480 dpi: v1.2 sideload and home widget; 1.3.0 not installed on the phone.
+- OnePlus CPH2585, Android 16, 1080×2376, 480 dpi: v1.2 sideload and home widget; 1.3.1 not installed on the phone.
 - Screenshots: `artifacts/audit/`, `artifacts/store-*`, `artifacts/phone/`.
 
 ---
@@ -741,4 +741,4 @@ Accounts, sync, cloud, notifications/alarms, recurring events, calendar import, 
 
 ## 18. Bottom line
 
-Until is a small, coherent, local-first product with a distinctive visual language and a genuinely useful widget. The 1.3.1 pass adds the in-app privacy policy, compliant Play screenshots, and updated release assets. The remaining work is operational (Play account, closed test, production rollout) and the disclosed roadmap. The codebase is lean enough to keep improving without a rewrite: 24 Kotlin files, five widget layouts, one test file, no network, no analytics, no debt-heavy abstractions.
+Until is a small, coherent, local-first product with a distinctive visual language and a genuinely useful widget. The 1.3.1 pass adds the in-app privacy policy, compliant Play screenshots, and updated release assets. The remaining work is operational (Play account, closed test, production rollout) and the disclosed roadmap. The codebase is lean enough to keep improving without a rewrite: 27 main Kotlin files, five widget layouts, three test files (14 tests), no network, no analytics, no debt-heavy abstractions.
